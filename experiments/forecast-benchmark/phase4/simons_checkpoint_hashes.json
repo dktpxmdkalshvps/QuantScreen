@@ -1,0 +1,14 @@
+{
+  "NOTICE.md": "f9ed7093a70f4853b26229ce6cf9b29d3905b454222a3d6fa515ddb8d3a41dd6",
+  "config.json": "ba3793bb64300650e14c71213a874cfed192f79a73aa5d1ccc5b2ec6a4ed3a6a",
+  "model.safetensors": "294b7ea09321f8634c8c8a942c8a34ba8992c4c0ff12b1a690c1eeb65652c8a9",
+  "LICENSE": "f6c1477d2ea06c32b1f4a7fea6cf78d47f6f7e29b42e8774a1086ab5d0c5f45d",
+  "README.md": "e02418fc5d3325dc097bc8b2f82ebaba4575f3c04ebf36900cc8f7ae6179ccc7",
+  ".gitattributes": "4dd4a39a65ac7578f0c67b5477a8976601643ce99801d4dee64c190a0d762352",
+  "assets/inference-time.png": "159f239d4fc427c915733ec86a6ac0c6b8d077462a4b8b1dddf9322d454da895",
+  "assets/benchmark-places-dark.png": "3aa5faaa9030e3f5df856c156d0000e9e9d9aeeb9e2186beadfecc3edbc1b66c",
+  "assets/abel-white.png": "a4c8793bee6905bca138dc48c6cb7e756fca0c5e5b346a70ad727d4f90000074",
+  "assets/abel-color.png": "3e6069b651cc1f50e505b9cf777063030946b61db1a3cab926b3bca8b3f7259b",
+  "assets/inference-time-dark.png": "4295d49ce4987b73f6ec1110d0cd8d2402a402f23d971678698092023100806c",
+  "assets/benchmark-places.png": "0b4defefb5a43613eb20123c127de04b347378b5ad6bab3027cc4354bdc1cc3b"
+}
