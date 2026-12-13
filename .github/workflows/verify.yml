@@ -63,3 +63,71 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Run temporal integrity and deterministic model tests
         run: python -m unittest discover -s . -p 'test_*.py' -v
+
+  postgres-integration:
+    name: PostgreSQL 16 integration and restore
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: qs_ci
+          POSTGRES_PASSWORD: qs_ci_ephemeral
+          POSTGRES_DB: qs_ci_source
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U qs_ci -d qs_ci_source"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      APP_ENV: ci
+      DATABASE_URL: postgresql://qs_ci:qs_ci_ephemeral@127.0.0.1:5432/qs_ci_source
+      QS_RESTORE_URL: postgresql://qs_ci:qs_ci_ephemeral@127.0.0.1:5432/qs_ci_restore
+      CORS_ORIGINS: http://localhost:3000
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install integration dependencies
+        run: python -m pip install -r requirements.txt httpx==0.28.1
+      - name: Verify fresh PostgreSQL and migrate
+        run: |
+          python ../tests/postgres_integration.py empty
+          python -m alembic upgrade head
+          python ../tests/postgres_integration.py migrated
+      - name: Seed and verify repeated seed behavior
+        run: |
+          python scripts/seed.py
+          python ../tests/postgres_integration.py snapshot
+          python scripts/seed.py
+          python ../tests/postgres_integration.py reseed
+      - name: Verify FastAPI contracts on PostgreSQL
+        run: python ../tests/postgres_integration.py api
+      - name: Dump and restore into independent database
+        env:
+          PGUSER: qs_ci
+          PGPASSWORD: qs_ci_ephemeral
+          PGDATABASE: qs_ci_source
+        run: |
+          set -euo pipefail
+          container_id="${{ job.services.postgres.id }}"
+          dump="$(mktemp)"
+          trap 'rm -f "$dump"' EXIT
+          docker exec "$container_id" pg_dump -Fc --no-owner --no-privileges > "$dump"
+          test -s "$dump"
+          docker exec "$container_id" createdb qs_ci_restore
+          docker exec -i "$container_id" pg_restore --exit-on-error --single-transaction --no-owner --no-privileges -d qs_ci_restore < "$dump"
+          python ../tests/postgres_integration.py compare
+      - name: Verify restored database through FastAPI
+        run: |
+          DATABASE_URL="$QS_RESTORE_URL" python ../tests/postgres_integration.py api
