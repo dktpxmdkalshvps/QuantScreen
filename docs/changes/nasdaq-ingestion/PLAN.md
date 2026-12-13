@@ -1,0 +1,8 @@
+# Phase 2: research ingestion
+Scope: authorized constituent CSV to dated manifest (SHA-256), explicit research collection-to-test-DB path, full-size offline fixture integration. No production changes or active scheduling.
+Source: Nasdaq official NDX overview https://indexes.nasdaq.com/index/Overview/NDX and official constituent list linked from https://www.nasdaq.com/newsroom/what-is-the-nasdaq-100-guide-to-one-of-the-worlds-most-watched-indexes . Obtain a licensed dated CSV with Symbol column; do not relabel QQQ holdings as official constituents. No actual current list is bundled. The user must verify effective date and rights. Personal-use yfinance only; https://github.com/ranaroussi/yfinance . No live provider data committed or retrieved by CI.
+From repo root: python pipeline/universe.py --csv INPUT.csv --effective-date YYYY-MM-DD --source SOURCE --output manifest.json
+During eligible session: python pipeline/market_pipeline.py --slot open --universe manifest.json --allow-personal-research --persist-test-db
+Set DATABASE_URL to the disposable CI database (loopback, qs_ci user, qs_ci_source database) and migrate it first. Close/early_close slots supported. Default CLI without persist validates only. 
+Acceptance: 101-symbol offline integration through collection and persistence on PG16/18, repeated writes, failed last ticker preserves previous batch, stale manifest and duplicate symbols rejected. Existing backup/restore checks retained.
+Remaining: authorized source acquisition/automation, actual provider smoke test, historical backfill, adjusted-price policy, production backup, activation approval. No claim of live execution.

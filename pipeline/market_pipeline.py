@@ -89,13 +89,42 @@ def write_batch(engine, symbols, day, phase, bars, now, source):
             VALUES (:job,'success',:message,:now,:finished)"""),
             dict(job="nasdaq_"+phase,message=f"{source}: {len(symbols)} bars; {day}",now=now,finished=datetime.now(timezone.utc)))
 
+def collect_batch(symbols, day, start, end, phase, now, provider=collect_yahoo, sleep=None):
+    import time
+    sleep=sleep or time.sleep
+    bars={}
+    for symbol in symbols:
+        for attempt in range(3):
+            try:
+                bars[symbol]=provider(symbol,day,start,end,phase,now)
+                break
+            except Exception:
+                if attempt==2:
+                    raise RuntimeError(f"Provider failed for {symbol}; no batch published") from None
+                sleep(2**attempt)
+        sleep(.25)
+    return bars
+
+def ingest(engine, symbols, day, start, end, phase, now, provider=collect_yahoo, sleep=None):
+    url=engine.url
+    if url.host!="127.0.0.1" or url.database!="qs_ci_source" or url.username!="qs_ci":
+        raise ValueError("Only disposable CI PostgreSQL is permitted")
+    bars=collect_batch(symbols,day,start,end,phase,now,provider,sleep)
+    expected=start+timedelta(minutes=5) if phase=="open" else end
+    if any(observed!=expected for _,observed in bars.values()):
+        raise ValueError("Unexpected session observation time")
+    write_batch(engine,symbols,day,phase,bars,now,"yahoo_research" if provider is collect_yahoo else "fixture_ingestion")
+    return len(bars)
+
 def main():
     import argparse
-    import time
+    import os
+    from sqlalchemy import create_engine
     p=argparse.ArgumentParser()
     p.add_argument("--slot",required=True,choices=["open","early_close","close"])
     p.add_argument("--universe",required=True)
     p.add_argument("--allow-personal-research",action="store_true")
+    p.add_argument("--persist-test-db",action="store_true")
     args=p.parse_args()
     if not args.allow_personal_research:
         p.error("Confirm provider rights before personal research")
@@ -107,18 +136,15 @@ def main():
     day,start,end=session
     symbols=load_universe(args.universe,day)
     phase="open" if args.slot=="open" else "close"
-    bars={}
-    for symbol in symbols:
-        for attempt in range(3):
-            try:
-                bars[symbol]=collect_yahoo(symbol,day,start,end,phase,now)
-                break
-            except Exception:
-                if attempt==2:
-                    raise RuntimeError(f"Provider failed for {symbol}; no batch published") from None
-                time.sleep(2**attempt)
-        time.sleep(.25)
-    print(json.dumps({"session":str(day),"phase":phase,"validated":len(bars)}))
+    if args.persist_test_db:
+        engine=create_engine(os.environ["DATABASE_URL"].replace("postgresql://","postgresql+psycopg://",1))
+        try:
+            count=ingest(engine,symbols,day,start,end,phase,now)
+        finally:
+            engine.dispose()
+    else:
+        count=len(collect_batch(symbols,day,start,end,phase,now))
+    print(json.dumps({"session":str(day),"phase":phase,"validated":count,"persisted":args.persist_test_db}))
 
 if __name__=="__main__":
     main()
