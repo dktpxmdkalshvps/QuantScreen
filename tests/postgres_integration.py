@@ -12,6 +12,7 @@ from alembic.config import Config
 from alembic.script import ScriptDirectory
 
 TABLES = ("stocks", "theme_snapshots", "market_calendar", "refresh_runs")
+PRICE_TABLES = ("opening_bars", "daily_prices")
 STATE = Path(tempfile.gettempdir()) / "qs-ci-seed-state.json"
 SOURCE = "qs_ci_source"
 RESTORE = "qs_ci_restore"
@@ -51,7 +52,7 @@ def check_seed(engine, runs):
         }
         require(counts["stocks"] == 15, "Expected 15 unique seeded stocks")
         require(counts["market_calendar"] == 8, "Expected eight seeded calendar rows")
-        require(counts["refresh_runs"] == runs, "Expected one refresh run per seed invocation")
+        require(conn.execute(text("select count(*) from refresh_runs where job_name='portfolio_seed'")).scalar_one() == runs, "Expected one refresh run per seed invocation")
         themes = conn.execute(text(
             "select theme_key, count(*) from theme_snapshots group by theme_key"
         )).all()
@@ -86,7 +87,7 @@ def compare(source, restore):
     with source.connect() as a, restore.connect() as b:
         migration_head(a)
         migration_head(b)
-        expected_tables = set(TABLES) | {"alembic_version"}
+        expected_tables = set(TABLES + PRICE_TABLES) | {"alembic_version"}
         require(set(inspect(a).get_table_names(schema="public")) ==
                 set(inspect(b).get_table_names(schema="public")) == expected_tables,
                 "Restored table set differs")
@@ -94,7 +95,7 @@ def compare(source, restore):
             require(get_rows(a, table) == get_rows(b, table), f"Restored rows differ: {table}")
             print(f"Full row comparison passed: {table}")
         # Verify restored sequence state and ownership for serial primary keys.
-        for table in TABLES:
+        for table in TABLES + PRICE_TABLES:
             seq_a = a.execute(text("select pg_get_serial_sequence(:table, 'id')"),
                               {"table": "public." + table}).scalar_one()
             seq_b = b.execute(text("select pg_get_serial_sequence(:table, 'id')"),
@@ -176,7 +177,7 @@ def main():
         elif mode == "migrated":
             with engine.connect() as conn:
                 migration_head(conn)
-                require(set(inspect(conn).get_table_names(schema="public")) == set(TABLES) | {"alembic_version"},
+                require(set(inspect(conn).get_table_names(schema="public")) == set(TABLES + PRICE_TABLES) | {"alembic_version"},
                         "Unexpected migration tables")
         elif mode == "snapshot":
             check_seed(engine, 1)

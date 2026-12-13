@@ -65,7 +65,11 @@ jobs:
         run: python -m unittest discover -s . -p 'test_*.py' -v
 
   postgres-integration:
-    name: PostgreSQL 16 integration and restore
+    name: PostgreSQL ${{ matrix.postgres }} integration and restore
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres: [16, 18]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -73,7 +77,7 @@ jobs:
         working-directory: backend
     services:
       postgres:
-        image: postgres:16
+        image: postgres:${{ matrix.postgres }}
         env:
           POSTGRES_USER: qs_ci
           POSTGRES_PASSWORD: qs_ci_ephemeral
@@ -113,6 +117,12 @@ jobs:
           python ../tests/postgres_integration.py reseed
       - name: Verify FastAPI contracts on PostgreSQL
         run: python ../tests/postgres_integration.py api
+      - name: Install pipeline research dependencies
+        run: python -m pip install -r ../pipeline/requirements.txt
+      - name: Test session clock and pipeline atomicity
+        run: |
+          python -m unittest discover -s ../pipeline -p 'test_*.py' -v
+          python ../pipeline/integration.py
       - name: Dump and restore into independent database
         env:
           PGUSER: qs_ci
