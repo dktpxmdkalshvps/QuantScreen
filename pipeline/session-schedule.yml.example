@@ -1,0 +1,11 @@
+# Inactive template; no production jobs or secrets.
+name: NASDAQ session research
+on:
+  schedule:
+    - cron: '50 9 * * 1-5'
+      timezone: America/New_York
+    - cron: '20 13 * * 1-5'
+      timezone: America/New_York
+    - cron: '20 16 * * 1-5'
+      timezone: America/New_York
+# Map the scheduled cron to open/early_close/close; only one close slot eligible.
