@@ -12,7 +12,7 @@ from alembic.config import Config
 from alembic.script import ScriptDirectory
 
 TABLES = ("stocks", "theme_snapshots", "market_calendar", "refresh_runs")
-PRICE_TABLES = ("opening_bars", "daily_prices")
+PRICE_TABLES = ("opening_bars", "daily_prices", "backfill_checkpoints")
 STATE = Path(tempfile.gettempdir()) / "qs-ci-seed-state.json"
 SOURCE = "qs_ci_source"
 RESTORE = "qs_ci_restore"
