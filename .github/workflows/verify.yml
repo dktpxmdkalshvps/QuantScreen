@@ -123,10 +123,10 @@ jobs:
           container_id="${{ job.services.postgres.id }}"
           dump="$(mktemp)"
           trap 'rm -f "$dump"' EXIT
-          docker exec "$container_id" pg_dump -Fc --no-owner --no-privileges > "$dump"
+          docker exec -e PGPASSWORD "$container_id" pg_dump -U qs_ci -d qs_ci_source -Fc --no-owner --no-privileges > "$dump"
           test -s "$dump"
-          docker exec "$container_id" createdb qs_ci_restore
-          docker exec -i "$container_id" pg_restore --exit-on-error --single-transaction --no-owner --no-privileges -d qs_ci_restore < "$dump"
+          docker exec -e PGPASSWORD "$container_id" createdb -U qs_ci --maintenance-db=qs_ci_source qs_ci_restore
+          docker exec -i -e PGPASSWORD "$container_id" pg_restore -U qs_ci --exit-on-error --single-transaction --no-owner --no-privileges -d qs_ci_restore < "$dump"
           python ../tests/postgres_integration.py compare
       - name: Verify restored database through FastAPI
         run: |
