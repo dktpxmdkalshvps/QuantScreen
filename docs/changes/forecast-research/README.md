@@ -115,3 +115,7 @@ Local checks: 19 pipeline tests, 4 cached-result validation tests, and 8 existin
 Phase 2 tests passed (31 total). GitHub CI status is reported separately.
 
 Execution packages: numpy 2.3.5, pandas 2.2.3, scipy 1.17.0, lightgbm 4.6.0, psutil 7.2.2, pandas-market-calendars 5.1.1.
+
+## Power-first protocol supersedes the preliminary replay design
+
+See [POWER_REPORT.md](../../../experiments/forecast-benchmark/validation/POWER_REPORT.md) for executed planning power sensitivity, null-calibration results, date-level cross-sectional aggregation, distinct operational/controlled-history experiments, and leakage positive/negative controls. The earlier fixed nonoverlap replay is not the final evaluation protocol. No actual QS power has yet been estimated.

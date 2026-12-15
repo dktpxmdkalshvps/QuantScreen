@@ -18,3 +18,4 @@ jobs:
       - run: python -m unittest discover -s pipeline -p 'test_*.py' -v
       - run: python -m unittest discover -s experiments/forecast-benchmark/phase4 -p 'test_validate_results.py' -v
       - run: python -m unittest discover -s experiments/forecast-benchmark/phase2 -p 'test_*.py' -v
+      - run: python -m unittest discover -s experiments/forecast-benchmark/validation -p 'test_*.py' -v
