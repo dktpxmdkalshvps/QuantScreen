@@ -12,9 +12,11 @@
     "Phase 2 SPY/QQQ/IWM/AAPL 2018-2025 result ledgers",
     "Risk Phase 3 results"
   ],
-  "pilot_status": "NOT_ACQUIRED",
+  "pilot_status": "YAHOO_DAILY_EXPLORATORY_BASELINE_PILOT_ACQUIRED",
   "pilot_panel": "QQQ/AAPL/MSFT/NVDA convenience panel; concentrated surviving growth exposure",
   "block_length": null,
-  "power_status": "NOT_EMPIRICALLY_ESTIMATED",
-  "next_gate": "close runtime/sync hazards, then acquire daily date-level loss pilot; freeze protocol before a new final holdout"
+  "power_status": "NOT_CALIBRATED_FOR_CANDIDATE_MODELS",
+  "next_gate": "deploy and verify runtime containment; calibrate daily paired candidate losses and supplier sensitivity; freeze protocol before a new final holdout",
+  "pilot_summary": "validation/daily_pilot_summary.json",
+  "provider_equivalence": "UNTESTED; Tiingo key unavailable"
 }

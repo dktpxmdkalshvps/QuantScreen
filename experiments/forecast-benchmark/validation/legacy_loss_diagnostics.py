@@ -59,7 +59,9 @@ def calculate(path):
                      'Three correlated ETFs and one stock; not NASDAQ-100 representation',
                      'One ACF lag means 40 sessions, NOT one trading day',
                      'Legacy log-loss conversion, not rerun of the new target/baselines',
-                     'No significance, power or generalization claim'],results=results)
+                     'No significance, power or generalization claim',
+                     'Prohibited as daily power input or justification of any post-hoc horizon choice',
+                     'Small-sample SD uncertainty is not quantified by this descriptive diagnostic'],results=results)
 
 
 def main():

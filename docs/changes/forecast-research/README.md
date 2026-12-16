@@ -86,7 +86,7 @@ changes, future-session rejection, immutable snapshots, credential boundaries,
 prefix-only models and target alignment. Existing pipeline/forecast temporal
 tests are rerun; CI repeats the tests without market credentials or network.
 
-Outstanding: supply a research API key, retrieve actual multi-year samples,
+Outstanding: supply a research Tiingo API key, retrieve independent multi-year samples,
 compare corporate actions and volume against an independent source, freeze the
 research panel/data hashes and an untouched prospective holdout, rerun all fixed
 models across assets, and evaluate costs/interval calibration if a trading rule
@@ -122,4 +122,4 @@ See [POWER_REPORT.md](../../../experiments/forecast-benchmark/validation/POWER_R
 
 ## Review correction: no preregistered primary horizon
 
-The five-session choice is post-hoc/unregistered; all existing result periods have been viewed. See `validation/research_choices.json`. Assumed Gaussian power tables are deferred to the power report appendix and cannot choose the horizon. No daily pilot exists. Legacy ledger SD/40-session ACF diagnostics are separate descriptive checks and are not a pilot substitute. Operational write/startup/sync hazards take priority over new research acquisition.
+The five-session choice is post-hoc/unregistered; all existing result periods have been viewed. See `validation/research_choices.json`. Assumed Gaussian power tables are deferred to the power report appendix and cannot choose the horizon. A daily Yahoo baseline pilot was acquired on 2026-12-16 (four symbols, 1,699 shared daily origins). See `validation/DAILY_PILOT_REPORT.md` and `daily_pilot_summary.json`; separate modes, date-first aggregation and model-specific variance limits apply. No final candidate-model power or provider equivalence has been established. Legacy ledger SD/40-session ACF diagnostics are separate descriptive checks and are not a pilot substitute. Operational write/startup/sync hazards take priority over new research acquisition.

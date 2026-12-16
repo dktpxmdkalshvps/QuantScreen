@@ -223,3 +223,12 @@ the disjoint dates in this particular DGP. Overlap is not a cure for low power.
 | 15% | 5% | 55.6 | 4.4 |
 | 30% | 3% | 618.3 | 49.1 |
 | 30% | 5% | 222.6 | 17.7 |
+
+## Review gate — legacy diagnostics cannot select a horizon
+
+The 40-session ledger diagnostic is descriptive only. Its SD is imprecise at
+44 dates and its ACF does not estimate daily overlap or short-lag dependence.
+Neither may be used as daily-power inputs or reused to justify the post-hoc
+five-session candidate. Daily pilot baseline contrasts estimate their own
+variance only; future candidate-model contrasts need their own paired ledger.
+Provider-return similarity alone does not establish loss-variance equivalence.
