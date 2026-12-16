@@ -83,7 +83,7 @@ QuantScreen은 테마별 주식 스크리닝·시장지수·일정·종목 상�
 
 ### 3.1 열린 변경과 병합된 배포 수정
 
-2026-12-16 연구 PR #10 리뷰 반영 head는 \`05991c3a7895e8d2e671bb5aa5ba4fbd343a9f2f\`이다. 위 2026-12-15 CI는 새 head의 CI 성공을 의미하지 않는다.
+2026-12-16 연구 PR #10 리뷰 반영 head는 `05991c3a7895e8d2e671bb5aa5ba4fbd343a9f2f`이다. 위 2026-12-15 CI는 새 head의 CI 성공을 의미하지 않는다.
 
 2026-12-16 추가 준비된 수정: QS_render `fix/readonly-runtime` / PR #2, QuantScreen `fix/safe-snapshot-sync` / PR #12. 각각 로컬 테스트 14개(기존 public-data 10+runtime 4), 10개(sync 6+runtime 4)가 통과했다. PR의 CI/배포 완료와는 별개이며 실제 적용 여부를 재조회해야 한다.
 
@@ -96,6 +96,14 @@ QuantScreen은 테마별 주식 스크리닝·시장지수·일정·종목 상�
 | [QS_render #1](https://github.com/dktpxmdkalshvps/QS_render/pull/1) | `fix/verified-market-data` | `c1f8ca44095f4310f3b3568506a839e6e4a19036` | 병합 완료: 2026-12-15 10:32 KST |
 
 #9와 #10은 같은 통합 main에서 분기했고, 독립 작업이다. 하나를 병합해도 다른 하나의 기능이 함께 반영되지 않는다. #10의 README는 운영 샘플 제거가 이미 통합되었다는 근거가 아니다.
+
+2026-12-16 보완 수정의 CI 증거(배포 증거 아님):
+
+| 대상 head | 확인한 CI | 결과 |
+|---|---|---|
+| QS_render #2 `29567b1d273e5922a2c57fe939f7b25b3a6a57dd` | [Public data integrity 49701894372](https://github.com/dktpxmdkalshvps/QS_render/actions/runs/49701894372) | 성공 |
+| 통합 #12 `10d59e59ccaaf33ae04caeb38346019c55196aa9` | [Safe snapshot sync 49701895914](https://github.com/dktpxmdkalshvps/QuantScreen/actions/runs/49701895914), [Verify 49701895843](https://github.com/dktpxmdkalshvps/QuantScreen/actions/runs/49701895843) | 성공 |
+| 연구 #10 `05991c3a7895e8d2e671bb5aa5ba4fbd343a9f2f` | [Forecast research data integrity 49702388217](https://github.com/dktpxmdkalshvps/QuantScreen/actions/runs/49702388217) | 성공. 별도 Verify는 조회 시 진행 중 |
 
 ### 3.2 2026-12-15 head 기준 CI — 과거 검증 기록
 
