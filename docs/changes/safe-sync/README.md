@@ -26,3 +26,28 @@ review git diff and recover on the feature branch. No deletion override exists.
 Six isolated git-fixture tests cover default CLI behavior, successful explicit
 apply, stale hashes, dirty sources, cross-project paths, symlinks, and preservation
 of unique migration files. No application snapshots were applied in this task.
+
+## Direction, ownership and legitimate deletion
+
+This bridge does not resolve two competing source repositories. During the
+transition QS_render owns deployed backend releases and QS_front owns deployed
+frontend releases; QuantScreen owns research/pipeline code. Never edit the same
+application behavior independently in both. Link deployment PRs to their mirrored
+monorepo PR and record source/release SHAs. A plan hash binds content, not intent;
+a reviewer still checks direction, scope, migrations and research preservation.
+
+A legitimate deletion uses an ordinary, explicit PR, not a script override:
+create a dedicated branch; list each exact tracked path and why it is obsolete;
+inspect dependants and research/migration ownership; run `git rm -- EXACT_PATH`
+for each reviewed path; inspect the diff; run relevant checks; obtain review and
+merge. Historical migrations require a separate migration-retention decision.
+Regenerate the dry-run after the deletion PR lands. Do not run rm/rsync to force
+a blocked apply through. If monorepo-only files are intended to stay, a deletion
+candidate means this bridge is unsuitable; reconcile through an ordinary scoped
+copy PR instead of treating it as deletion approval.
+
+Target architecture (proposal, NOT implemented): make QuantScreen canonical,
+point deployments at frontend/backend root directories, verify secrets/build and
+startup parity in previews, then disable split-repo auto deployment and archive
+bridge use. Switch production routing only after an explicit migration rollout.
+Until that cutover is verified, split repositories remain the deployment truth.
