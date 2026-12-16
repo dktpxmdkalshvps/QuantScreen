@@ -119,3 +119,7 @@ Execution packages: numpy 2.3.5, pandas 2.2.3, scipy 1.17.0, lightgbm 4.6.0, psu
 ## Power-first protocol supersedes the preliminary replay design
 
 See [POWER_REPORT.md](../../../experiments/forecast-benchmark/validation/POWER_REPORT.md) for executed planning power sensitivity, null-calibration results, date-level cross-sectional aggregation, distinct operational/controlled-history experiments, and leakage positive/negative controls. The earlier fixed nonoverlap replay is not the final evaluation protocol. No actual QS power has yet been estimated.
+
+## Review correction: no preregistered primary horizon
+
+The five-session choice is post-hoc/unregistered; all existing result periods have been viewed. See `validation/research_choices.json`. Assumed Gaussian power tables are deferred to the power report appendix and cannot choose the horizon. No daily pilot exists. Legacy ledger SD/40-session ACF diagnostics are separate descriptive checks and are not a pilot substitute. Operational write/startup/sync hazards take priority over new research acquisition.

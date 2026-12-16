@@ -1,0 +1,20 @@
+{
+  "status": "UNREGISTERED_POSTHOC_CANDIDATE",
+  "primary_horizon": null,
+  "candidate_horizon": 5,
+  "selection_context": "Proposed after existing horizon results and assumed-power calculations were viewed",
+  "frozen_commit": null,
+  "holdout_start": null,
+  "holdout_end": null,
+  "holdout_hash": null,
+  "viewed_data": [
+    "AAPL 2015-2017 PATH and terminal replays",
+    "Phase 2 SPY/QQQ/IWM/AAPL 2018-2025 result ledgers",
+    "Risk Phase 3 results"
+  ],
+  "pilot_status": "NOT_ACQUIRED",
+  "pilot_panel": "QQQ/AAPL/MSFT/NVDA convenience panel; concentrated surviving growth exposure",
+  "block_length": null,
+  "power_status": "NOT_EMPIRICALLY_ESTIMATED",
+  "next_gate": "close runtime/sync hazards, then acquire daily date-level loss pilot; freeze protocol before a new final holdout"
+}

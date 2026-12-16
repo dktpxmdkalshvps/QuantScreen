@@ -28,30 +28,17 @@ promotion rule (estimated mean improvement >=5% AND lower CI >0). At a true 5%
 effect, the estimate-exceeds-5% component alone need not approach 80% power.
 A final minimum-useful-effect and promotion policy must be frozen separately.
 
-## Five-year sensitivity, hypothetical 5% mean improvement
+## Interpretation after review
+The assumed 15%/30% relative SD has NO empirical calibration for a daily QS pilot.
+Heavy tails, volatility clustering and regime shifts can invalidate both the
+Gaussian reference and bootstrap behavior. These numbers are optimistic planning
+references only, not formal universal upper bounds and not evidence for choosing
+a horizon. The old reference tables are quarantined in Appendix A and must not
+appear as estimated power in handoff summaries. The useful result so far is null
+size distortion, not a claim that five-day forecasts have adequate power.
 
-Known-variance analytical reference; not a deployable real-market test.
-
-| Horizon | Daily origins | Nonoverlap origins | N_eff under assumed overlap | Power if relative SD=15% | Power if relative SD=30% |
-|---|---:|---:|---:|---:|---:|
-| 1 | 1260 | 1260 | 1260.00 | 100.0% | 100.0% |
-| 5 | 1260 | 252 | 252.32 | 100.0% | 84.2% |
-| 7 | 1260 | 180 | 180.33 | 99.8% | 72.3% |
-| 20 | 1260 | 63 | 63.33 | 84.3% | 37.5% |
-
-The key result is sensitivity: a 20-session endpoint can have adequate planning
-power in the lower-variance assumption, yet fail badly under the higher-variance
-assumption. Daily overlapping dates provide little additional information over
-the disjoint dates in this particular DGP. Overlap is not a cure for low power.
-
-## Required effective dates, analytical 80% power
-
-| Date-level relative SD | True mean improvement | Required effective dates | Approximate out-of-sample years at horizon 20 |
-|---|---|---:|---:|
-| 15% | 3% | 154.6 | 12.3 |
-| 15% | 5% | 55.6 | 4.4 |
-| 30% | 3% | 618.3 | 49.1 |
-| 30% | 5% | 222.6 | 17.7 |
+A new daily-origin, date-aggregated pilot is required before selecting the primary
+horizon or replacing these assumptions. That pilot has not been acquired.
 
 ## Monte Carlo null calibration comes BEFORE power ranking
 1,000 replicates per date-count/horizon and 499 circular-bootstrap draws per
@@ -103,8 +90,9 @@ is ever added, purge/embargo rules need an explicit new protocol.
 - Retire the unconditional statement that nonoverlap is the main evaluation.
 - Daily-origin evaluation with DATE-block inference is the operational candidate;
   nonoverlap remains a fixed-phase sensitivity check. Do not choose its phase
-  after seeing performance. Five sessions is the predeclared primary horizon
-  candidate; 1/7/20 are secondary. This is not a claim of actual sufficient power.
+  after seeing performance. Five sessions is a POST-HOC candidate, proposed after viewing existing results.
+  There is no registered primary horizon for the new experiment. No performance
+  or synthetic power result can retroactively make the choice predeclared.
 - First obtain an independent pilot/development loss panel. Estimate date-level
   paired loss SD, autocorrelation and regime sensitivity from it, not the final
   holdout. Run null-calibration/power stress tests against that dependence.
@@ -162,3 +150,76 @@ python -m unittest discover -s experiments/forecast-benchmark/validation -p 'tes
 ```
 
 Local validation: 38 tests passed (19 pipeline, 4 cached-result checks, 8 Phase 2 checks, 7 power/design checks). The horizon-20 Monte Carlo scenario was reproduced exactly. Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0. No production or live-data changes.
+
+## Viewed data and panel-selection record
+
+The 2015–2017 AAPL sample, Phase 2's 2018–2025 four-asset results, risk results,
+and new terminal replay have all been viewed. None is an untouched final holdout
+for the revised protocol. The four-asset historical panel has only 44 shared
+origins per horizon, not 176 independent dates; three assets are correlated ETFs.
+The proposed QQQ/AAPL/MSFT/NVDA panel concentrates surviving large growth winners.
+It is an engineering convenience sample, not an index-wide research population.
+Beating baselines there does not establish generalization; failing to beat them
+without adequate power also does not prove equivalence or universal failure.
+
+The -3.09/+2.40/+1.63/+3.52% ARIMA figures belong to the legacy 10-origin terminal
+replay, not Phase 2's 44-origin experiment. Both were viewed, so neither supports
+retroactive horizon preregistration. Freeze the choice at a future commit before
+opening a genuinely new evaluation set. Record selection rationale, primary
+contrast, holdout dates and dataset hashes; currently these remain unset.
+
+## Existing-ledger diagnostic (not the requested new pilot)
+
+`legacy_loss_diagnostics.json` computes date-first log-loss differences from saved
+Phase 2 prediction ledgers. It checks identical dates/targets/actual values and
+uses one cross-sectional mean per origin. Its ACF lag is **40 trading sessions**,
+not one day. It cannot estimate daily overlapping-loss dependence or current
+NASDAQ-100 pilot SD, and must not replace the planning tables with purported live
+power. It is evidence of model/target-specific variation only.
+
+| Legacy horizon | Model | Date-level SD / mean Naive log loss | ACF at one origin step (40 sessions) |
+|---|---|---:|---:|
+| 1 | arima_css | 0.081 | 0.017 |
+| 1 | lgb_lags | 0.182 | -0.187 |
+| 1 | lgb_technical | 0.204 | -0.464 |
+| 5 | arima_css | 0.033 | -0.277 |
+| 5 | lgb_lags | 0.250 | 0.030 |
+| 5 | lgb_technical | 0.355 | 0.258 |
+| 7 | arima_css | 0.031 | -0.328 |
+| 7 | lgb_lags | 0.217 | -0.143 |
+| 7 | lgb_technical | 0.291 | -0.132 |
+| 20 | arima_css | 0.023 | -0.134 |
+| 20 | lgb_lags | 0.227 | -0.167 |
+| 20 | lgb_technical | 0.319 | -0.316 |
+
+No significance or power calculation is reported from these 44 sparse dates.
+
+## Appendix A — deferred, uncalibrated Gaussian reference
+
+Retained for reproducibility only. Not actual pilot power, not a decision rule,
+and not a guaranteed upper bound under unknown market losses.
+
+## Five-year sensitivity, hypothetical 5% mean improvement
+
+Known-variance analytical reference; not a deployable real-market test.
+
+| Horizon | Daily origins | Nonoverlap origins | N_eff under assumed overlap | Power if relative SD=15% | Power if relative SD=30% |
+|---|---:|---:|---:|---:|---:|
+| 1 | 1260 | 1260 | 1260.00 | 100.0% | 100.0% |
+| 5 | 1260 | 252 | 252.32 | 100.0% | 84.2% |
+| 7 | 1260 | 180 | 180.33 | 99.8% | 72.3% |
+| 20 | 1260 | 63 | 63.33 | 84.3% | 37.5% |
+
+The key result is sensitivity: a 20-session endpoint can have adequate planning
+power in the lower-variance assumption, yet fail badly under the higher-variance
+assumption. Daily overlapping dates provide little additional information over
+the disjoint dates in this particular DGP. Overlap is not a cure for low power.
+
+## Required effective dates, analytical 80% power
+
+| Date-level relative SD | True mean improvement | Required effective dates | Approximate out-of-sample years at horizon 20 |
+|---|---|---:|---:|
+| 15% | 3% | 154.6 | 12.3 |
+| 15% | 5% | 55.6 | 4.4 |
+| 30% | 3% | 618.3 | 49.1 |
+| 30% | 5% | 222.6 | 17.7 |
