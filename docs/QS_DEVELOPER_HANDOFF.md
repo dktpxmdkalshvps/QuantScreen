@@ -1,6 +1,7 @@
 # QuantScreen 개발·운영·연구 인수인계서
 
-- 문서 버전: 1.0
+- 문서 버전: 1.1
+- 리뷰 반영: 2026-12-16 KST. 통계 수치의 사용 제한, 사후 선택 기록, 표본 한계, 운영 차단/동기화 가드 PR을 보완했다. 아래 2026-12-15 운영 스냅샷은 역사 기록이며 현재 차단 완료를 뜻하지 않는다.
 - 상태 확인 기준: 2026-12-15 18:42 KST부터 시작한 GitHub API·저장소 파일·공개 HTTP 응답 조회
 - 문서 생성 시각: 2026-12-15T18:49:07+09:00
 - 대상: 새 공동개발자, 코드 리뷰어, 운영 인수자
@@ -31,6 +32,11 @@
 
 ## 1. 처음 읽을 요약
 
+**리뷰 후 우선순위:** 공개 쓰기 경로와 시작 시 스키마 변경, 삭제 동기화의 위험을 먼저 해소한다. [QS_render #2](https://github.com/dktpxmdkalshvps/QS_render/pull/2)는 쓰기 요청을 DB 접근 전에 405로 차단하고 자동 시작 마이그레이션을 제거하는 수정이다. [통합 #12](https://github.com/dktpxmdkalshvps/QuantScreen/pull/12)는 같은 런타임 수정과 기본 dry-run/자동 삭제 금지 가드를 포함한다. **두 PR은 아직 미병합·미배포이므로 운영 차단이 완료됐다고 말할 수 없다.**
+
+2026-12-16 GET `/openapi.json` 재조회에서 관리용 POST 4개가 security 요구사항 없이 선언된 것을 확인했다. 외부 게이트웨이 차단 여부는 여전히 미확인이다. 유효한 운영 POST를 전송해 시험하지 않았다.
+
+
 QuantScreen은 테마별 주식 스크리닝·시장지수·일정·종목 상세와 예측 연구를 포함한 프로젝트다. 초기 코스피100 수급 스캐너 구상에서 **NASDAQ-100 중심의 일봉 기반 예측 검증**으로 개발 우선순위가 이동했다. 현재 예측 서비스가 완성되어 운영 중인 것은 아니다. 모든 과거 대화나 비공개 플랫폼 로그를 전수 조사한 문서는 아니며, 확인 가능한 Git 이력·현재 코드·이 세션의 결정과 미확인 사항을 인수 범위로 정리했다.
 
 인수자가 먼저 알아야 할 사실:
@@ -41,7 +47,7 @@ QuantScreen은 테마별 주식 스크리닝·시장지수·일정·종목 상�
 4. NASDAQ 수집·2년 백필 코드는 통합 `main`에 있지만, DB 적재 대상은 **일회용 CI DB로 제한**된다. 실제 운영 수집 스케줄을 활성화하지 않았다.
 5. Tiingo 수집 경로는 PR #10에 구현되어 있으나 이 실행 환경에 키가 없어 **실제 Tiingo 취득·공급원 교차 검증은 미실행**이다. 유료 구독도 시작하지 않았다.
 6. 예측 연구의 우선순위는 공급원 교체보다 **평가 명세·검정력·Naive/Drift/Ridge 기준선·누수 검증**이다. 최종 평가기는 아직 통합되지 않았다.
-7. 최신 연구 SHA의 두 CI는 통과했다. 그러나 CI는 합성 fixture와 저장된 연구 자료를 이용하며, 실제 데이터 품질·운영 백업·모델 수익성을 증명하지 않는다.
+7. 2026-12-15 확인한 연구 SHA의 두 CI는 통과했다. 이후 리뷰 반영 head는 별도 확인해야 한다. 그러나 CI는 합성 fixture와 저장된 연구 자료를 이용하며, 실제 데이터 품질·운영 백업·모델 수익성을 증명하지 않는다.
 8. 디자인 개선은 보류했다. 정확한 데이터와 검증 체계를 먼저 완성한다.
 
 ## 2. 저장소와 실제 서비스
@@ -77,6 +83,11 @@ QuantScreen은 테마별 주식 스크리닝·시장지수·일정·종목 상�
 
 ### 3.1 열린 변경과 병합된 배포 수정
 
+2026-12-16 연구 PR #10 리뷰 반영 head는 \`05991c3a7895e8d2e671bb5aa5ba4fbd343a9f2f\`이다. 위 2026-12-15 CI는 새 head의 CI 성공을 의미하지 않는다.
+
+2026-12-16 추가 준비된 수정: QS_render `fix/readonly-runtime` / PR #2, QuantScreen `fix/safe-snapshot-sync` / PR #12. 각각 로컬 테스트 14개(기존 public-data 10+runtime 4), 10개(sync 6+runtime 4)가 통과했다. PR의 CI/배포 완료와는 별개이며 실제 적용 여부를 재조회해야 한다.
+
+
 | 저장소/PR | 브랜치 | 원격 feature head SHA | 상태·주의 |
 |---|---|---|---|
 | [QuantScreen #9](https://github.com/dktpxmdkalshvps/QuantScreen/pull/9) | `fix/verified-market-data` | `00db3d33ba630e21378d4bb8b69a83826b069a79` | 열린 초안. 통합 소스의 샘플 제거 변경 |
@@ -86,7 +97,7 @@ QuantScreen은 테마별 주식 스크리닝·시장지수·일정·종목 상�
 
 #9와 #10은 같은 통합 main에서 분기했고, 독립 작업이다. 하나를 병합해도 다른 하나의 기능이 함께 반영되지 않는다. #10의 README는 운영 샘플 제거가 이미 통합되었다는 근거가 아니다.
 
-### 3.2 현재 head 기준 CI
+### 3.2 2026-12-15 head 기준 CI — 과거 검증 기록
 
 | 대상 | 실행 | 결과 |
 |---|---|---|
@@ -117,7 +128,7 @@ QuantScreen은 테마별 주식 스크리닝·시장지수·일정·종목 상�
 
 GitHub 조회 결과 위 브랜치의 `protected`는 false였다. 이는 모든 ruleset/조직 정책까지 검사했다는 뜻은 아니다. 공동개발 시 main 직접 push 방지와 필수 CI/리뷰 정책을 별도 설정할 필요가 있다. 이 작업에서 보호 규칙은 변경하지 않았다.
 
-### 3.4 이 세션의 로컬 작업본 주의
+### 3.4 2026-12-15 세션의 로컬 작업본 주의
 
 | 로컬 작업본 | 관찰 상태 |
 |---|---|
@@ -210,7 +221,7 @@ SHA가 다른 이유는 CLI push 인증이 없어 연결된 GitHub 도구로 동
 
 `/api/stocks`, `/api/themes/{theme_key}/snapshots`, `/api/market-calendar`, `/api/refresh-runs`의 기존 읽기/쓰기 라우트는 public 호환 API와 별개다. 샘플 제거 수정은 이 CRUD를 삭제하거나 인증을 추가하지 않았다.
 
-확인한 앱 코드에서 해당 POST 라우트에 별도 사용자 인증 dependency가 보이지 않는다. 외부 게이트웨이 제한 여부는 이번에 확인하지 않았다. **운영 공개 확대 전에 관리용 쓰기 경로의 인증·권한·네트워크 노출을 점검해야 한다.** CORS는 인증이 아니다. 이번 인계 작업에서 POST나 데이터 변경으로 취약성을 시험하지 않았다.
+2026-12-16 수정 전 main 코드에서 해당 POST 라우트에 별도 사용자 인증 dependency가 보이지 않는다. 외부 게이트웨이 제한 여부는 이번에 확인하지 않았다. **운영 공개 확대 전에 관리용 쓰기 경로의 인증·권한·네트워크 노출을 점검해야 한다.** CORS는 인증이 아니다. 이번 인계 작업에서 POST나 데이터 변경으로 취약성을 시험하지 않았다. 보안 PR은 모든 비조회 HTTP method를 전역적으로 405 처리하며 예외 token/환경변수 우회를 두지 않는다. 로컬에서 DB dependency가 호출되지 않는지 검증했다. 배포 후 실제 denial을 확인하기 전에는 위험이 해소됐다고 표시하지 않는다.
 
 ## 7. DB 스키마·마이그레이션·백업
 
@@ -237,7 +248,7 @@ SHA가 다른 이유는 CLI push 인증이 없어 연결된 GitHub 도구로 동
 - PG16/18 CI는 합성 데이터로 dump → 독립 DB restore → 스키마·전체 행·시퀀스·API를 검증했다.
 - 이 성공은 **운영 DB 백업 파일이 있다는 증거가 아니다.** 이번 작업에서 운영 backup URI·시각·체크섬·복원 결과를 확보하지 않았다.
 - 운영 DB 교체·마이그레이션·seed·백필 적재 전에는 운영 연결 대상을 식별하고 별도 백업과 복원 검증을 먼저 확보한다. 기존 종목 보존과 백업 실패 시 변경 중단이라는 사용자 조건을 유지한다.
-- `backend/start.sh`가 시작 시 `alembic upgrade head`를 실행한다. 운영 배포가 스키마 변경을 수반할 수 있으므로 “코드 배포만”이라고 가정하지 않는다.
+- 배포용 main과 통합 main의 `backend/start.sh`가 시작 시 `alembic upgrade head`를 실행한다. 미배포 보안 PR #2/#12에서는 이를 제거했지만 운영 적용은 미확인이다. 운영 배포가 스키마 변경을 수반할 수 있으므로 “코드 배포만”이라고 가정하지 않는다.
 - seed는 샘플을 넣는 도구다. 최신 시세 수집기가 아니다. 공개 화면을 채우려고 운영 seed를 다시 실행하지 않는다.
 
 ## 8. 수집 파이프라인
@@ -288,7 +299,7 @@ SHA가 다른 이유는 CLI push 인증이 없어 연결된 GitHub 도구로 동
 |---|---|---|
 | 해상도 | 확정 일봉 중심 | 수집·재현 코드 존재. live 취득 미완료 |
 | 예측 타깃 | 분할 보정 가격 기반 미래 로그수익률, 배당 재투자 제외 | 기존 terminal replay와 새 log-return 평가 명세는 아직 완전히 통합되지 않음 |
-| horizon | 5일이 사전 지정 주 평가 후보, 1/7/20은 보조 | 최종 통계 검정/검정력 확보 후 freeze 필요 |
+| horizon | 5일은 기존 결과를 본 뒤 제안한 **사후 후보**. 주 horizon 미등록 | pilot에 근거해 선택 사유를 기록하고, 새 최종 평가 자료를 열기 전에 freeze 필요 |
 | Naive | 예측 수익률 0 | 기존 가격 반복 baseline 구현 |
 | Drift | 학습 구간 평균 로그수익률 | **기존 Phase 2 Drift는 평균 가격 변화량**이므로 새 명세와 다름 |
 | Ridge | 사전 고정 lag/변동성/거래량, 학습 구간 내부 scaling·튜닝 | primitive와 대조군 테스트만 추가. 전체 runner 연결 미완료 |
@@ -325,14 +336,9 @@ outer walk-forward와 내부 튜닝 모두 과거만 사용한다. 같은 fold�
 - 종목 수는 독립 표본 수에 넣지 않았다. 날짜별 횡단 평균이 이미 집계 단위다.
 - “5년”은 학습·warm-up 이후 평가용 날짜다. 원시 가격 5년만 있으면 평가 5년을 얻는다는 뜻이 아니다.
 
-가정 효과 5%, SD=baseline mean의 30%, 평가 날짜 1,260개에서의 **알려진 분산을 쓰는 참고 검정력**:
+기존 horizon별 참고 검정력 표는 이 인계 문서에서 제거했다. SD를 baseline 평균 loss의 15%/30%로 가정한 데 실제 일별 pilot 근거가 없고, 두꺼운 꼬리·변동성 군집·regime 변화도 충분히 반영하지 못한다. 해당 표는 재현을 위한 연구 보고서 부록으로만 보관하며 **낙관적 가정 참고치**로 취급한다. 실제 시장 분포에서 보장되는 수학적 상한도 아니며 horizon 선정·모델 승격 근거로 사용하지 않는다.
 
-| horizon | 가정하의 실효 날짜 수 | 참고 검정력 |
-|---|---:|---:|
-| 1 | 1,260 | 약 100% |
-| 5 | 252.3 | 84.2% |
-| 7 | 180.3 | 72.3% |
-| 20 | 63.3 | 37.5% |
+현재 가장 유용한 결과는 검출력 숫자보다 **오탐률이 보정되지 않았다는 관찰**이다.
 
 20일 horizon에서 block=20의 오탐률은 9.4%, block=80도 7.0%로 명목 5%보다 높았다. 큰 block이 자동 정답은 아니고, 작은 block의 높은 “검출력”을 좋은 성능으로 선택해서도 안 된다. **최종 block 길이와 주 추론 방식은 아직 승인하지 않았다.**
 
@@ -345,9 +351,12 @@ outer walk-forward와 내부 튜닝 모두 과거만 사용한다. 같은 fold�
 - 최종 holdout과 별도의 개발용 pilot에서 날짜별 paired loss SD·자기상관·regime 민감도를 추정해야 한다.
 - 후보 block은 최소 h 이상이지만 h/2h/4h는 초기 점검 격자일 뿐이다. 시간 의존성 범위·장기분산·block 수·오탐률을 기준으로 선택 규칙을 개발 자료에서 고정한다.
 - 어느 길이도 보정되지 않으면 “유의하지 않음/정보 부족”으로 보고한다. 일수를 늘려도 독립 정보가 그만큼 늘어난다고 가정하지 않는다.
-- 검정력이 낮은 비유의 결과를 baseline과 동등함의 증거로 해석하지 않는다.
+- 검정력이 낮은 비유의 결과를 baseline과 동등함의 증거로 해석하지 않는다. 현재 주 horizon·block 길이·최종 holdout은 미확정이다. `validation/research_choices.json`에 primary_horizon/holdout/frozen_commit을 null로 기록했다.
 
 ### 10.4 횡단 상관·baseline·공급원 비교
+
+**사후 선택/평가 오염 기록:** 2015~2017 AAPL과 2018~2025 Phase 2/리스크 결과를 이미 열람했다. 이 자료를 새 명세의 untouched 최종 holdout으로 재사용하지 않는다. 5일 선택은 기존 결과와 가정 기반 계산 이후에 제안됐으므로 과거로 소급해 사전 지정이라고 부를 수 없다. 새 평가를 열기 전에 선정 이유·주 contrast·기간·데이터 hash·freeze commit을 기록해야 한다.
+
 
 1. dollar MAE를 여러 종목에서 그대로 평균하지 않고, 같은 정의의 로그수익률 절대오차를 사용한다.
 2. 당시 구성 종목과 사전 지정 가중치(기본: eligible 종목 동일가중)를 고정한다. 관측 누락으로 유리한 종목만 남기는 조용한 교집합 처리는 금지한다.
@@ -378,6 +387,14 @@ outer walk-forward와 내부 튜닝 모두 과거만 사용한다. 같은 fold�
 | Risk Phase 3 | 같은 4개 자산의 5/20일 미래 변동성·낙폭 | 가격 종가 예측과 다른 문제. 데이터 복원 필요 |
 | #10 terminal replay | 기존 AAPL CSV 재사용, horizon별 10개 origin | 코드 재현·호환성 검사. 신규 실데이터 검증 아님 |
 | #10 power | 합성 날짜별 오차 과정 | 계획 민감도/오탐 점검. 실제 QS 검정력 아님 |
+
+### 기존 표본 구조의 제약
+
+Phase 2의 4자산×44 origin은 독립 표본 176개가 아니다. 동일 44개 날짜를 공유하고 SPY·QQQ·IWM 세 ETF는 공통 시장 요인에 노출된다. 새 panel QQQ·AAPL·MSFT·NVDA도 생존한 대형 성장주/승자에 집중되어 있다. baseline을 이겨도 NASDAQ-100·상장폐지 종목·다른 regime으로 일반화할 근거가 약하다. 충분한 검정력 없이 못 이겼다는 결과를 일반적인 모델 무효나 동등성으로 단정할 수도 없다.
+
+리뷰 중 제시된 ARIMA -3.09/+2.40/+1.63/+3.52%는 Phase 2가 아니라 #10의 10-origin legacy terminal replay 수치다. 구분은 필요하지만 **둘 다 이미 열람한 결과**라는 점은 같다.
+
+`validation/legacy_loss_diagnostics.json`에 기존 저장 예측을 날짜별로 평균한 로그손실 차이의 SD와 ACF를 추가했다. 입력은 이미 본 Phase 2 ledger이며 실제 원시 시세를 새로 취득한 것이 아니다. ACF 한 lag는 **40거래일**이고 44개 공유 origin뿐이므로, 요청한 일별 overlapping pilot의 SD/자기상관 추정이나 검정력 표 대체 자료가 아니다. 실제 일별 pilot은 여전히 미확보다.
 
 ### 기존 CPU 후보 결과
 
@@ -516,7 +533,10 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python pipeline/forecast_replay.py --sn
 
 ### 현재 동기화 충돌 가능성
 
-운영 QS_render에는 샘플 제거가 먼저 반영됐지만, 수집 가격 테이블 마이그레이션은 통합 저장소 쪽에만 있다. `scripts/sync_from_split_repos.sh`는 `rsync --delete`를 사용한다. **이를 지금 무검토 실행하면 통합 저장소의 연구/DB 확장 파일을 삭제하거나 이전 코드로 되돌릴 수 있다.** 복사 방향·대상 SHA·고유 파일 diff를 검토한 뒤 부분 동기화 또는 명시적 통합 PR을 사용해야 한다.
+운영 QS_render에는 샘플 제거가 먼저 반영됐지만, 수집 가격 테이블 마이그레이션은 통합 저장소 쪽에만 있다. 통합 main의 기존 `scripts/sync_from_split_repos.sh`는 `rsync --delete`를 사용한다. **#12가 반영되기 전에는 실행을 보류한다.** 삭제 경고를 문서에만 두는 상태는 충분하지 않다.
+
+#12에서는 rsync 호출을 없애고 Python stdlib 기반 committed-snapshot planner로 바꿨다. 기본 실행은 파일·디렉터리·manifest를 쓰지 않는 dry-run이다. `--apply --plan-hash`를 명시해도 삭제 후보가 하나라도 있으면 전체 적용을 거부한다. 출처 repo·clean 상태·feature branch·symlink·계획 변경을 검사하고 삭제 override는 제공하지 않는다. 적용 시에도 자동 commit/push/deploy는 하지 않는다. 여러 파일 복사는 트랜잭션이 아니므로 중단 시 부분 수정은 feature branch에서 diff로 복구한다. 실제 저장소에 apply를 실행하지 않았다.
+
 
 `SYNC_MANIFEST.md`에는 구체적 최신 배포 SHA가 아직 반영되어 있지 않고 “final diff 필요” 식의 오래된 문구가 있다. 실제 동기화 후 갱신해야 한다. 이 인계 문서는 동기화를 수행한 기록이 아니다.
 
@@ -531,9 +551,10 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python pipeline/forecast_replay.py --sn
 
 | 우선순위 | 항목 | 현재 상태/필요 조치 |
 |---|---|---|
-| P0 | 관리용 POST 인증·권한 | 앱 코드에 별도 인증 미확인. 외부 차단 여부와 실제 접근 정책 점검 |
-| P0 | 운영 백업 증거 | CI backup만 확인. 운영 백업·복원 증거 확보 필요 |
-| P0 | 최신 시장 데이터 미연결 | 운영 API는 의도적으로 unavailable. 진짜 데이터가 나온다고 안내하면 안 됨 |
+| P0 최우선 | 공개 관리 쓰기 경로 | 운영 OpenAPI에 POST 4개가 무인증 선언. 외부 차단 미확인. QS_render #2의 실제 read-only 배포·검증 완료 전 미해소 |
+| P0 최우선 | 자동 시작 마이그레이션·운영 백업 | 운영 main에 auto-migrate 존재. #2/#12에서 웹 시작 migration 제거 준비. 실제 플랫폼 명령·배포 SHA와 운영 backup/restore 증거 확인 필요 |
+| P0 최우선 | 삭제 동기화 | main은 rsync --delete. #12의 기본 dry-run·삭제 금지 가드 병합 전 실행 보류 |
+| P1 (운영 위험 해소 뒤) | 최신 시장 데이터 미연결 | 운영 API는 의도적으로 unavailable. 진짜 데이터가 나온다고 안내하면 안 됨 |
 | P1 | 통합/배포 저장소 불일치 | #9 초안과 두 배포용 main을 기준으로 안전하게 동기화 |
 | P1 | 실제 연구 pilot 미확보 | API 키·권한·샘플 취득·공급원 비교·기업행위 검증 필요 |
 | P1 | 새 평가기 미완료 | Naive/새 Drift/Ridge 통합, nested validation, cutoff 메타데이터·multiplicity 처리 |
@@ -551,6 +572,13 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python pipeline/forecast_replay.py --sn
 공개 서비스에 예측·추천을 내보내는 문제와 데이터 라이선스는 별개다. “연구용” 표시나 면책 문구만으로 둘 다 해결되었다고 판단하지 않는다. 공식 법령/금융위 자료는 18절에 연결했으며 이 문서는 정식 법률 의견을 대신하지 않는다.
 
 ## 16. 다음 작업과 완료 기준
+
+### 단계 0 — 운영·도구 위험 차단
+
+- 공개 쓰기 차단을 운영에 실제 적용하고 denial/읽기 회귀를 확인한다. 준비된 코드와 실제 containment를 구분한다.
+- 시작 명령 override에 auto-migration이 없는지 확인한다. 보안 패치 자체는 schema/seed 변경이 없지만 다른 배포와 migration은 운영 backup 증거 없이 묶지 않는다.
+- #12의 동기화 가드를 반영하기 전 기존 삭제 스크립트 실행을 보류한다.
+- 완료 증거: 대상 commit의 CI·플랫폼 명령/배포 SHA·요청 차단 관찰·읽기 회귀·가드 기본 dry-run 동작. 아직 완료되지 않았다.
 
 ### 단계 A — 인수 준비와 기준선 동결
 
@@ -618,9 +646,9 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python pipeline/forecast_replay.py --sn
 
 - GitHub REST: 세 저장소의 branches, pulls(all), Actions runs 및 최신 Verify jobs 조회.
 - 운영 HTTP: 2절에 기재한 GET만 실행. 이번 문서 작업에서 운영 write·migration·seed·배포·계정 초대는 수행하지 않음.
-- 연구 SHA 고정 소스: [#10 tree](https://github.com/dktpxmdkalshvps/QuantScreen/tree/879e58199dfa2f0bb4ce035b6f1fb1c0ed8cd77d).
-- 새 평가 결과: [POWER_REPORT.md](https://github.com/dktpxmdkalshvps/QuantScreen/blob/879e58199dfa2f0bb4ce035b6f1fb1c0ed8cd77d/experiments/forecast-benchmark/validation/POWER_REPORT.md), 같은 폴더 `power_sensitivity.json`·`design.py`·테스트.
-- 새 수집/재현의 제한: [연구 변경 README](https://github.com/dktpxmdkalshvps/QuantScreen/blob/879e58199dfa2f0bb4ce035b6f1fb1c0ed8cd77d/docs/changes/forecast-research/README.md).
+- 연구 SHA 고정 소스: [#10 tree](https://github.com/dktpxmdkalshvps/QuantScreen/tree/05991c3a7895e8d2e671bb5aa5ba4fbd343a9f2f).
+- 새 평가 결과: [POWER_REPORT.md](https://github.com/dktpxmdkalshvps/QuantScreen/blob/05991c3a7895e8d2e671bb5aa5ba4fbd343a9f2f/experiments/forecast-benchmark/validation/POWER_REPORT.md), 같은 폴더 `power_sensitivity.json`·`design.py`·테스트.
+- 새 수집/재현의 제한: [연구 변경 README](https://github.com/dktpxmdkalshvps/QuantScreen/blob/05991c3a7895e8d2e671bb5aa5ba4fbd343a9f2f/docs/changes/forecast-research/README.md).
 - 기존 데이터 manifest: `experiments/forecast-benchmark/phase2/data/manifest.json`. manifest 존재와 실제 cache 존재를 구분한다.
 - Tiingo 필드/취득 시각 공식 문서: https://www.tiingo.com/documentation/end-of-day . 현재 계획의 근거이며 실제 제공 품질 검증을 대신하지 않음.
 - 공개 서비스 검토용 공식 자료: [자본시장법 제101조](https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1026828667), [금융위원회 안내](https://www.fsc.go.kr/no010101/82887). 관할·서비스 형태별 적용 검토는 미완료.
