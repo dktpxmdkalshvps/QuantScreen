@@ -23,6 +23,30 @@ When a deployment repository changes:
 3. Update `SYNC_MANIFEST.md` with the source commit or sync note.
 4. Commit the monorepo update with a clear message.
 
+## Automatic drift check
+
+Step 1 above is verified by a machine, not by memory:
+
+- `.github/workflows/sync-drift.yml` runs `scripts/check_sync_drift.py` on a pull request that
+touches `backend/` or `frontend/`, on every push to `main`, and once a day at 06:00 KST.
+- The check compares the committed `backend/` and `frontend/` trees with `QS_render` and
+  `QS_front` and exits non-zero when a file is missing, differs in content, or exists only in
+  the monorepo. Line endings are ignored. Duplicated trees such as `backend/backend/` or
+  `.github/.github/` are always drift: the repository has no such layer.
+- A difference that is intended to stay is listed in `scripts/sync_drift_allow.txt` with a
+  reason, and nowhere else. Every line needs a reason, and the line is deleted once it no
+  longer holds. `scripts/sync_snapshot.py` reads the same file, so it never plans to create or
+  delete an allowed path.
+
+Run the same check locally with the two deployment repositories cloned beside this one:
+
+```bash
+QS_FRONT_PATH=../QS_front QS_RENDER_PATH=../QS_render python3 scripts/check_sync_drift.py
+```
+
+A failure means this monorepo is stale. Fix the snapshot (or the allowance) rather than
+merging the pull request with the check red.
+
 ## Why deployment remains split for now
 
 The Vercel frontend and Render backend deployments were already validated independently. Changing CI/CD root directories immediately before portfolio submission would add unnecessary deployment risk.

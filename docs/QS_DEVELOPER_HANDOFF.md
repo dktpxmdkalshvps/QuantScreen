@@ -1,9 +1,10 @@
 # QuantScreen 개발·운영·연구 인수인계서
 
-- 문서 버전: 1.1
+- 문서 버전: 1.2
+- 2026-12-17 갱신: 병합 반영(통합 #9·#10, QS_render #4), 중복 사본 삭제, 동기화 드리프트 자동 검사 추가, 운영 HTTP 재실측
 - 리뷰 반영: 2026-12-16 KST. 통계 수치의 사용 제한, 사후 선택 기록, 표본 한계, 운영 차단/동기화 가드 PR을 보완했다. 아래 2026-12-15 운영 스냅샷은 역사 기록이며 현재 차단 완료를 뜻하지 않는다.
-- 상태 확인 기준: 2026-12-15 18:42 KST부터 시작한 GitHub API·저장소 파일·공개 HTTP 응답 조회
-- 문서 생성 시각: 2026-12-15T18:49:07+09:00
+- 상태 확인 기준: 2026-12-17 18:20 KST 공개 HTTP 응답 재조회, 2026-12-17 GitHub PR·브랜치·워크플로 조회
+- 문서 생성 시각: 2026-12-15T18:49:07+09:00 (2026-12-17 갱신)
 - 대상: 새 공동개발자, 코드 리뷰어, 운영 인수자
 - 범위: QuantScreen, QS_front, QS_render 및 이 세션에서 확인한 예측 연구·데이터 파이프라인
 - 원칙: **코드 구현, 테스트 통과, 병합, 실제 배포, 실제 데이터 취득은 서로 다른 상태다.**
@@ -32,9 +33,9 @@
 
 ## 1. 처음 읽을 요약
 
-**리뷰 후 우선순위:** 공개 쓰기 경로와 시작 시 스키마 변경, 삭제 동기화의 위험을 먼저 해소한다. [QS_render #2](https://github.com/dktpxmdkalshvps/QS_render/pull/2)는 쓰기 요청을 DB 접근 전에 405로 차단하고 자동 시작 마이그레이션을 제거하는 수정이다. [통합 #12](https://github.com/dktpxmdkalshvps/QuantScreen/pull/12)는 같은 런타임 수정과 기본 dry-run/자동 삭제 금지 가드를 포함한다. **두 PR은 아직 미병합·미배포이므로 운영 차단이 완료됐다고 말할 수 없다.**
+**리뷰 후 우선순위:** 공개 쓰기 경로와 시작 시 스키마 변경, 삭제 동기화의 위험을 먼저 해소한다. [QS_render #2](https://github.com/dktpxmdkalshvps/QS_render/pull/2)는 쓰기 요청을 DB 접근 전에 405로 차단하고 자동 시작 마이그레이션을 제거하는 수정이다. [통합 #12](https://github.com/dktpxmdkalshvps/QuantScreen/pull/12)는 같은 런타임 수정과 기본 dry-run/자동 삭제 금지 가드를 포함한다. **두 PR은 2026-12-16에 모두 병합됐다**(QS_render #2 → `21cf554`, 통합 #12 → `4400670`). 2026-12-17 18:20 KST 운영 실측에서 `GET /health`는 200(`database: ok`), `POST /`는 405 `PUBLIC_WRITES_DISABLED`로 응답했다.
 
-2026-12-16 GET `/openapi.json` 재조회에서 관리용 POST 4개가 security 요구사항 없이 선언된 것을 확인했다. 외부 게이트웨이 차단 여부는 여전히 미확인이다. 유효한 운영 POST를 전송해 시험하지 않았다.
+2026-12-16과 2026-12-17에 `GET /openapi.json`을 재조회한 결과 관리용 POST 4개가 여전히 security 요구사항 없이 선언되어 있다. 즉 **런타임에는 405로 막히지만 계약 문서에는 쓰기 경로가 남아 있다.** 외부 게이트웨이의 별도 차단 여부는 확인하지 않았고, 유효한 운영 POST를 전송해 시험하지도 않았다(405 응답만 확인).
 
 
 QuantScreen은 테마별 주식 스크리닝·시장지수·일정·종목 상세와 예측 연구를 포함한 프로젝트다. 초기 코스피100 수급 스캐너 구상에서 **NASDAQ-100 중심의 일봉 기반 예측 검증**으로 개발 우선순위가 이동했다. 현재 예측 서비스가 완성되어 운영 중인 것은 아니다. 모든 과거 대화나 비공개 플랫폼 로그를 전수 조사한 문서는 아니며, 확인 가능한 Git 이력·현재 코드·이 세션의 결정과 미확인 사항을 인수 범위로 정리했다.
@@ -43,11 +44,11 @@ QuantScreen은 테마별 주식 스크리닝·시장지수·일정·종목 상�
 
 1. `QuantScreen`은 통합 리뷰·연구 저장소다. 실배포 연결은 **프론트 QS_front → Vercel, 백엔드 QS_render → Render**로 분리되어 있다. 통합 저장소 병합만으로 운영 화면이 바뀌지 않는다.
 2. 배포용 두 저장소의 샘플 제거 PR #1은 모두 병합됐다. 재조회한 운영 API는 현재 빈 데이터/`DATA_UNAVAILABLE`을 반환한다. 이는 최신 데이터가 채워졌다는 의미가 아니라 **샘플을 실제 값처럼 보여주지 않도록 수정한 상태**다.
-3. 통합 저장소의 샘플 제거 PR #9와 예측 연구 PR #10은 **열린 초안, 미병합**이다. 통합 `main`에는 여전히 이전 샘플 API가 남아 있다.
+3. 통합 저장소의 샘플 제거 PR #9(2026-12-17 13:06 KST 병합)와 예측 연구 PR #10(2026-12-17 13:27 KST 병합)이 모두 병합됐다. 통합 `main`은 `a44e73e`이며, 이전 샘플 API는 `main`에서 제거됐다.
 4. NASDAQ 수집·2년 백필 코드는 통합 `main`에 있지만, DB 적재 대상은 **일회용 CI DB로 제한**된다. 실제 운영 수집 스케줄을 활성화하지 않았다.
 5. Tiingo 수집 경로는 PR #10에 구현되어 있으나 이 실행 환경에 키가 없어 **실제 Tiingo 취득·공급원 교차 검증은 미실행**이다. 유료 구독도 시작하지 않았다.
 6. 예측 연구의 우선순위는 공급원 교체보다 **평가 명세·검정력·Naive/Drift/Ridge 기준선·누수 검증**이다. 최종 평가기는 아직 통합되지 않았다.
-7. 2026-12-15 확인한 연구 SHA의 두 CI는 통과했다. 이후 리뷰 반영 head는 별도 확인해야 한다. 그러나 CI는 합성 fixture와 저장된 연구 자료를 이용하며, 실제 데이터 품질·운영 백업·모델 수익성을 증명하지 않는다.
+7. 병합된 #9·#10의 검증 근거는 각 PR head의 CI다(3.2). 병합 커밋 자체를 검사한 실행은 없고, CI는 합성 fixture와 저장된 연구 자료를 이용하므로 실제 데이터 품질·운영 백업·모델 수익성을 증명하지 않는다.
 8. 디자인 개선은 보류했다. 정확한 데이터와 검증 체계를 먼저 완성한다.
 
 ## 2. 저장소와 실제 서비스
@@ -56,24 +57,32 @@ QuantScreen은 테마별 주식 스크리닝·시장지수·일정·종목 상�
 
 | 저장소 | 역할 | 실제 배포와의 관계 | 원격 main SHA |
 |---|---|---|---|
-| [QuantScreen](https://github.com/dktpxmdkalshvps/QuantScreen) | 통합 소스·문서·CI·연구·수집 코드 | 현재 운영의 직접 배포 원본 아님 | `4ee0f3c20f2df56646283a6499e6e32ae710a9c3` |
+| [QuantScreen](https://github.com/dktpxmdkalshvps/QuantScreen) | 통합 소스·문서·CI·연구·수집 코드 | 현재 운영의 직접 배포 원본 아님 | `a44e73e746c697d106fa2b8f93a45c85f016b45a` |
 | [QS_front](https://github.com/dktpxmdkalshvps/QS_front) | Next.js 프론트 | Vercel 배포용 | `90f77118be4fa700021a7c34dad608fd6d4e7bb5` |
-| [QS_render](https://github.com/dktpxmdkalshvps/QS_render) | FastAPI 백엔드 | Render 배포용 | `6c63886e0492cafc156b9b5ed20163bdd2d4799f` |
+| [QS_render](https://github.com/dktpxmdkalshvps/QS_render) | FastAPI 백엔드 | Render 배포용 | `ca657480e040207cf401147af68af11e63a36406` |
+
+SHA는 2026-12-17 `git ls-remote --heads origin`으로 재조회한 값이다. QS_render `main`은 12-17 13:27 KST에 병합된 #4(운영 스키마 호환 revert)이고, QS_front `main`은 12-15 #1 병합 그대로다.
 
 ### 공개 HTTP 재확인 결과
 
-| 주소/경로 | 관찰 결과 | 해석 |
-|---|---|---|
-| [프론트](https://qs-front-psi.vercel.app/) | HTTP 200, QuantScreen HTML | 접속 가능. 이번 인계 작업에서 브라우저 인터랙션 전체를 재검증한 것은 아님 |
-| [이전 별칭](https://qsscreen.vercel.app/) | HTTP 404 | 유효한 서비스 주소로 안내하지 말 것. Vercel 도메인 설정 확인 필요 |
-| [백엔드 health](https://quant-backend-e82y.onrender.com/health) | HTTP 200, `database: ok`, `app_env: production` | DB `SELECT 1` 성공. 스키마·종목 수·최신성·백업 성공을 의미하지 않음 |
-| `/api/stocks?limit=500` | HTTP 200, 종목 15개, market은 KRX/NASDAQ/NYSE 혼재 | 현재 registry가 NASDAQ-100 전체가 아님. 가격 데이터 최신성은 별개 |
-| `/market/banner` | HTTP 200, 지수·환율 빈 배열, `lastUpdated: null`, `dataStatus: unavailable` | 실제 지수/환율 공급 미연결 |
-| `/theme/growth_momentum` | HTTP 200, `stocks: []`, `dataStatus: unavailable` | 검증된 스크리닝 결과 미연결 |
-| `/market/calendar?days=10` | HTTP 200, `data: []` | 출처 없는 기존 일정·가상 미래 일정은 미표시 |
-| `/stocks/AAPL?period=1y` | HTTP 503 | 검증 데이터/설정이 없는 상태에서 값을 생성하지 않음 |
+2026-12-17 18:20 KST에 동일 경로를 다시 조회한 결과다. 아래 2026-12-15 관찰은 역사 기록으로 함께 둔다.
 
-운영 백엔드 응답 timestamp는 2026-12-15 09:43 UTC대에 확인했다. 서버는 샘플 제거 코드의 동작과 일치했다. 다만 Vercel/Render 관리화면에서 **실제 배포 커밋 SHA·리소스 ID·자동배포 설정**까지 조회한 것은 아니므로 저장소 병합 SHA와 런타임 배포 SHA가 같다고 단정하지 않는다.
+| 주소/경로 | 2026-12-17 관찰 | 해석 |
+|---|---|---|
+| [프론트](https://qs-front-psi.vercel.app/) | HTTP 200 | 접속 가능. 브라우저 인터랙션 전체 재검증은 아님 |
+| [이전 별칭](https://qsscreen.vercel.app/) | HTTP 404 | 유효한 서비스 주소로 안내하지 말 것. README에서는 별칭 표기를 정리했다 |
+| [백엔드 health](https://quant-backend-e82y.onrender.com/health) | HTTP 200, `database: ok`, `app_env: production` | DB `SELECT 1` 성공. 스키마·백업 성공을 의미하지 않음 |
+| `POST /` | HTTP 405 `{"code":"PUBLIC_WRITES_DISABLED"}` | 공개 쓰기 차단이 런타임에 실제로 작동 |
+| `/openapi.json` | POST 4개(`/api/stocks`, `/api/themes/{theme_key}/snapshots`, `/api/market-calendar`, `/api/refresh-runs`)가 security 없이 선언 | 경로 계약에 관리용 쓰기가 남아 있음. 런타임 차단과 별개 |
+| `/api/stocks?limit=5` | HTTP 200, KRX/NASDAQ 혼재 종목 반환 | registry가 여전히 NASDAQ-100 전체가 아님 |
+| `/market/banner` | HTTP 200, 빈 배열, `dataStatus: unavailable` | 실제 지수/환율 공급 미연결 |
+| `/theme/growth_momentum` | HTTP 200, `stocks: []`, `dataStatus: unavailable` | 검증된 스크리닝 결과 미연결 |
+| `/market/calendar?days=10` | HTTP 200, `data: []` | 출처 없는 일정 미표시 |
+| `/stocks/AAPL?period=1y` | HTTP 503 `DATA_UNAVAILABLE` | 검증 데이터가 없으면 값을 생성하지 않음 |
+| `/analysis/AAPL/technical` | HTTP 503 `DATA_UNAVAILABLE` | 동일 |
+| `/analysis/AAPL/forecast?model=both&days=7` | HTTP 503 `DATA_UNAVAILABLE` | 동일 |
+
+2026-12-15 관찰은 위와 같았다. 바뀐 것은 `POST /`의 405 확인과 별칭 주소의 404 재확인이다. 다만 Vercel/Render 관리화면에서 **실제 배포 커밋 SHA·리소스 ID·자동배포 설정**을 조회한 것은 아니므로, QS_render `main` `ca65748`이 운영에 배포된 SHA라고 단정하지 않는다. 405 동작은 그 코드가 최소한 배포되어 있음을 보여주는 근거로만 쓴다.
 
 운영 DB의 실제 서비스 제공자·버전·현재 플랜·접속 문자열은 이번 작업에서 조회하지 않았다. 저장소 `render.yaml`은 Render PostgreSQL을 선언하지만 실제 환경변수의 현재 연결 대상까지 증명하지 않는다.
 
@@ -81,21 +90,23 @@ QuantScreen은 테마별 주식 스크리닝·시장지수·일정·종목 상�
 
 이 인계 문서는 별도의 `docs/developer-handoff` 브랜치에서 작성했다. 아래 스냅샷은 문서 브랜치를 만들기 전 조회한 제품·연구 브랜치 상태다. 문서 작성 자체는 main 병합이나 서비스 배포를 수행하지 않는다.
 
-### 3.1 열린 변경과 병합된 배포 수정
+### 3.1 병합된 변경과 열린 변경
 
-2026-12-16 연구 PR #10 리뷰 반영 head는 `05991c3a7895e8d2e671bb5aa5ba4fbd343a9f2f`이다. 위 2026-12-15 CI는 새 head의 CI 성공을 의미하지 않는다.
+2026-12-17 조회 기준으로 **세 저장소 모두 열린 PR이 0건**이다. 2026-12-16~17에 병합된 PR은 아래와 같다.
 
-2026-12-16 추가 준비된 수정: QS_render `fix/readonly-runtime` / PR #2, QuantScreen `fix/safe-snapshot-sync` / PR #12. 각각 로컬 테스트 14개(기존 public-data 10+runtime 4), 10개(sync 6+runtime 4)가 통과했다. PR의 CI/배포 완료와는 별개이며 실제 적용 여부를 재조회해야 한다.
-
-
-| 저장소/PR | 브랜치 | 원격 feature head SHA | 상태·주의 |
+| 저장소/PR | 브랜치 | 병합 시각(KST) | 병합 커밋 |
 |---|---|---|---|
-| [QuantScreen #9](https://github.com/dktpxmdkalshvps/QuantScreen/pull/9) | `fix/verified-market-data` | `00db3d33ba630e21378d4bb8b69a83826b069a79` | 열린 초안. 통합 소스의 샘플 제거 변경 |
-| [QuantScreen #10](https://github.com/dktpxmdkalshvps/QuantScreen/pull/10) | `feat/forecast-research-data` | `879e58199dfa2f0bb4ce035b6f1fb1c0ed8cd77d` | 열린 초안. Tiingo 준비·기존 결과 분석·검정력 실험·새 평가 primitives |
-| [QS_front #1](https://github.com/dktpxmdkalshvps/QS_front/pull/1) | `fix/verified-market-data` | `1007c7521a3658baa3eb67e8b4a77f0db1237631` | 병합 완료: 2026-12-15 10:34 KST |
-| [QS_render #1](https://github.com/dktpxmdkalshvps/QS_render/pull/1) | `fix/verified-market-data` | `c1f8ca44095f4310f3b3568506a839e6e4a19036` | 병합 완료: 2026-12-15 10:32 KST |
+| [QuantScreen #12](https://github.com/dktpxmdkalshvps/QuantScreen/pull/12) | `fix/safe-snapshot-sync` | 2026-12-16 12:29 | `4400670` |
+| [QuantScreen #11](https://github.com/dktpxmdkalshvps/QuantScreen/pull/11) | `docs/developer-handoff` | 2026-12-16 12:30 | `7490ca9` |
+| [QuantScreen #9](https://github.com/dktpxmdkalshvps/QuantScreen/pull/9) | `fix/verified-market-data` | 2026-12-17 13:06 | `9243ac0` |
+| [QuantScreen #10](https://github.com/dktpxmdkalshvps/QuantScreen/pull/10) | `feat/forecast-research-data` | 2026-12-17 13:27 | `a44e73e` |
+| [QS_render #2](https://github.com/dktpxmdkalshvps/QS_render/pull/2) | `fix/readonly-runtime` | 2026-12-16 12:27 | `21cf554` |
+| [QS_render #3](https://github.com/dktpxmdkalshvps/QS_render/pull/3) | 수집·마이그레이션 포팅 | 2026-12-17 11:23 | `e327d4f` |
+| [QS_render #4](https://github.com/dktpxmdkalshvps/QS_render/pull/4) | 운영 스키마 호환 revert | 2026-12-17 13:27 | `ca65748` |
 
-#9와 #10은 같은 통합 main에서 분기했고, 독립 작업이다. 하나를 병합해도 다른 하나의 기능이 함께 반영되지 않는다. #10의 README는 운영 샘플 제거가 이미 통합되었다는 근거가 아니다.
+이전 표에 "열린 초안"으로 적혔던 #9·#10은 병합됐다. #10의 연구 코드(수집·재현·검정력 실험)는 이제 통합 `main`에 있고, #9의 public-data 테스트도 `main`에 들어왔다. 다만 **병합과 실제 운영 배포·실데이터 취득은 여전히 다르다**. QS_render #3이 올린 가격 테이블 마이그레이션은 #4에서 운영 스키마(`202605150001`) 호환을 위해 되돌려졌다(7절 참조).
+
+2026-12-15 head 기준 CI는 아래 3.2에 역사 기록으로 남긴다. 병합된 코드의 검증 근거는 각 PR head의 체크이며, 병합 커밋 자체를 검사한 실행은 없다(`Verify`는 `pull_request`·`workflow_dispatch` 트리거만 갖는다).
 
 2026-12-16 보완 수정의 CI 증거(배포 증거 아님):
 
@@ -119,7 +130,15 @@ QuantScreen은 테마별 주식 스크리닝·시장지수·일정·종목 상�
 
 ### 3.3 남아 있는 원격 브랜치
 
-통합 저장소에는 `main`, `fix/verified-market-data`, `feat/forecast-research-data` 외에도 아래 브랜치가 남아 있다.
+2026-12-17 `git ls-remote --heads origin` 조회 결과는 다음과 같다.
+
+| 저장소 | 남아 있는 브랜치 |
+|---|---|
+| QuantScreen | `main`(`a44e73e`), `feature/research-forecast-contract-v1`(#2 닫힘·미병합) |
+| QS_render | `main`(`ca65748`) |
+| QS_front | `main`(`90f7711`) |
+
+2026-12-15에 나열했던 병합 완료 브랜치(`ci/*`, `feat/nasdaq-*`, `experiment/*`, `fix-package-json-*` 등)와 배포용 두 저장소의 `fix/verified-market-data`는 이후 삭제됐다. 아래 표는 그때의 이력 기록이다.
 
 | 브랜치 | 연결 이력 |
 |---|---|
@@ -132,7 +151,7 @@ QuantScreen은 테마별 주식 스크리닝·시장지수·일정·종목 상�
 | `feature/research-forecast-contract-v1` | #2 닫힘, **미병합** |
 | `fix-package-json-2499125539509293893` | #1 병합 |
 
-배포용 두 저장소에는 `main`, `fix/verified-market-data`가 남아 있다. 병합된 feature 브랜치도 삭제하지 않았다. 브랜치 목록은 이후 변할 수 있으므로 최신 목록은 `git ls-remote --heads origin`으로 조회한다.
+배포용 두 저장소에는 이제 `main`만 남아 있다. 병합된 feature 브랜치도 삭제됐다(2026-12-17 확인). 브랜치 목록은 이후 변할 수 있으므로 최신 목록은 `git ls-remote --heads origin`으로 조회한다.
 
 GitHub 조회 결과 위 브랜치의 `protected`는 false였다. 이는 모든 ruleset/조직 정책까지 검사했다는 뜻은 아니다. 공동개발 시 main 직접 push 방지와 필수 CI/리뷰 정책을 별도 설정할 필요가 있다. 이 작업에서 보호 규칙은 변경하지 않았다.
 
@@ -163,8 +182,14 @@ SHA가 다른 이유는 CLI push 인증이 없어 연결된 GitHub 도구로 동
 | 2026-12-13 | [#6](https://github.com/dktpxmdkalshvps/QuantScreen/pull/6) 장 시작/마감 수집 기반 | 병합, 달력·일봉/시초 구분. 실제 운영 스케줄 미활성 |
 | 2026-12-13 | [#7](https://github.com/dktpxmdkalshvps/QuantScreen/pull/7) 구성 종목 manifest·연구 적재 | 병합, 승인된 CSV가 입력. 실제 현행 목록은 미제공 |
 | 2026-12-13 | [#8](https://github.com/dktpxmdkalshvps/QuantScreen/pull/8) 2년 백필 | 병합, 기업행위 필드·체크포인트·부분 실패·재개 |
-| 2026-12-15 | 배포용 두 #1, 통합 #9 | 샘플 수치를 실제 데이터처럼 제공하던 문제 수정. 배포용은 병합, 통합은 초안 |
-| 2026-12-15 | 통합 #10 | Tiingo 연구 입력, 기존 예측 재검증, 검정력·평가 목적 분리 보완. 초안 |
+| 2026-12-15 | 배포용 두 #1, 통합 #9 | 샘플 수치를 실제 데이터처럼 제공하던 문제 수정. 배포용은 12-15 병합, 통합 #9는 12-17 13:06 병합 |
+| 2026-12-15 | 통합 #10 | Tiingo 연구 입력, 기존 예측 재검증, 검정력·평가 목적 분리 보완. 12-17 13:27 병합 |
+| 2026-12-16 | [통합 #12](https://github.com/dktpxmdkalshvps/QuantScreen/pull/12) | 안전한 스냅샷 브리지·런타임/스키마 소유권 명시. `rsync --delete` 제거, 기본 dry-run. 병합 |
+| 2026-12-16 | [QS_render #2](https://github.com/dktpxmdkalshvps/QS_render/pull/2) | 공개 API 읽기 전용화(GET/HEAD/OPTIONS 외 405 `PUBLIC_WRITES_DISABLED`), 기동 시 자동 마이그레이션 제거, 스키마 게이트 `202605150001`. 병합 |
+| 2026-12-16 | [통합 #11](https://github.com/dktpxmdkalshvps/QuantScreen/pull/11) | 개발·운영·연구 인수인계서 v1.1. 병합 |
+| 2026-12-17 | [QS_render #3](https://github.com/dktpxmdkalshvps/QS_render/pull/3) | NASDAQ 수집·가격 마이그레이션 포팅(일회용 DB 검증). 병합 |
+| 2026-12-17 | [QS_render #4](https://github.com/dktpxmdkalshvps/QS_render/pull/4) | 운영 스키마(`202605150001`) 호환 revert. 마이그레이션은 배포 레포에서 제거되고 통합 저장소에만 남았다. 병합 |
+| 2026-12-17 | 통합 정리 PR | 중복 사본 32개(`backend/backend/`, `.github/.github/`) 삭제, README·인수인계서 현행화, `Sync drift` 자동 검사 추가. 이 문서 v1.2가 그 PR에 포함된다 |
 
 ### 4.2 대화에서 결정했지만 구현 완료와 다른 사항
 
@@ -184,22 +209,25 @@ SHA가 다른 이유는 CLI push 인증이 없어 연결된 GitHub 도구로 동
 | 백엔드 | `backend/app/main.py`, `routers/`, `models.py`, `schemas.py` | FastAPI·SQLAlchemy·Pydantic. 실제 실행 root는 `backend/` |
 | DB | `backend/alembic/versions/` | 추가형 마이그레이션 3개 |
 | 원래 연구 수집 | `pipeline/market_pipeline.py`, `universe.py`, `backfill.py` | Yahoo 연구·CI 제한 적재 |
-| 새 연구 입력 | `pipeline/tiingo_research.py`, `forecast_replay.py` | #10에만 존재. 로컬 연구 snapshot·재현 |
+| 새 연구 입력 | `pipeline/tiingo_research.py`, `forecast_replay.py` | 12-17 #10 병합으로 `main`에 있음. 로컬 연구 snapshot·재현 |
 | 기본 예측 실험 | `experiments/forecast-benchmark/benchmark.py` | 오래된 AAPL 7거래일 경로 실험 |
 | Phase 2 | `experiments/forecast-benchmark/phase2/` | 4개 자산·terminal close·다중 horizon |
 | 후보 모델 | `experiments/forecast-benchmark/phase4/` | CPU 모델 비교, 기존 PATH 결과와 별도 terminal replay |
 | 리스크 실험 | `experiments/risk-benchmark/phase3/` | 미래 변동성·최대낙폭. 가격 예측과 별도 타깃 |
 | 새 평가 설계 | `experiments/forecast-benchmark/validation/` | #10. power 실험, 날짜 단위 집계, 경계/Ridge primitive·테스트 |
 | PostgreSQL 통합 | `tests/postgres_integration.py`, `pipeline/*integration.py` | CI 전용 적재·백업/복원 |
-| public 데이터 테스트 | `tests/test_public_data.py` | 통합에서는 #9에만 존재. 배포 백엔드에는 병합 |
-| CI | `.github/workflows/verify.yml`, `forecast-research.yml` | 후자는 #10에만 존재 |
-| 기존 운영 문서 | `docs/`, `SYNC_MANIFEST.md` | 일부는 현재 운영/분기 상태보다 오래됨 |
+| public 데이터 테스트 | `tests/test_public_data.py` | 12-17 #9 병합으로 `main`에 있음. 배포 백엔드에도 병합 완료 |
+| 동기화 검사 | `scripts/check_sync_drift.py`, `scripts/sync_drift_allow.txt`, `tests/test_sync_drift.py`, `.github/workflows/sync-drift.yml` | 12-17 추가. 드리프트 자동 검사와 의도적 차이 목록 |
+| CI | `.github/workflows/verify.yml`, `forecast-research.yml`, `safe-sync.yml`, `sync-drift.yml` | 네 워크플로 모두 `main`에 있다 |
+| 기존 운영 문서 | `docs/`, `SYNC_MANIFEST.md` | `SYNC_MANIFEST.md`는 12-17 현행화. 다른 문서는 일부가 현재 상태보다 오래됨 |
 
-### 중복 경로·오래된 문서
+### 중복 경로
 
-현재 추적 파일에는 **`backend/backend/`와 `.github/.github/workflows/verify.yml`이 실제로 존재**한다. 과거 `docs/changes/risk-phase3/PLAN.md`의 “중복 경로가 없다”는 기록은 당시 checkout 기준이며 지금 상태에 적용하면 안 된다.
+**2026-12-17에 중복 사본 32개를 삭제했다.** `backend/backend/` 31개 파일과 `.github/.github/workflows/verify.yml` 1개다. 삭제 전에 31개 파일 모두 `backend/` 본체에 같은 이름의 파일이 있는 것을 확인했다. 같은 내용 21개는 그대로 사라졌고, 나머지는 `backend/` 쪽이 더 새로운 버전이었다(`app/main.py`·`app/routers/compat.py`·`start.sh`가 구버전, `app/read_only.py`·`app/schema_check.py`와 구 마이그레이션 2개는 사본에 없었다).
 
-중복 디렉터리 삭제는 아직 수행하지 않았다. unique 파일과 배포 root를 비교한 후 정리해야 한다. `.github/.github/workflows/verify.yml`은 정상 workflow root가 아니다. 새 코드는 `backend/app/`와 `.github/workflows/`를 기준으로 작성한다.
+`.github/.github/workflows/verify.yml`은 정상 workflow root가 아니라 GitHub이 실행하지 않는 죽은 파일이었고, 내용은 현재 `.github/workflows/verify.yml`의 옛 부분집합이었다. 새 코드는 `backend/app/`와 `.github/workflows/`를 기준으로 작성한다.
+
+이 정리는 일회성으로 끝나지 않는다. `scripts/check_sync_drift.py`는 `backend/backend/`·`.github/.github/` 같은 중첩 사본을 파일 단위로 드리프트로 보고하고, `Sync drift` 워크플로가 이를 매번 검사한다. 과거 `docs/changes/risk-phase3/PLAN.md`의 “중복 경로가 없다”는 기록은 당시 checkout 기준의 역사 기록이다.
 
 `experiments/forecast-benchmark/requirements.lock.txt`는 현재 0바이트다. 의존성 잠금/환경 재현 근거로 사용할 수 없다. 자동 삭제도 하지 않았다.
 
@@ -229,7 +257,9 @@ SHA가 다른 이유는 CLI push 인증이 없어 연결된 GitHub 도구로 동
 
 `/api/stocks`, `/api/themes/{theme_key}/snapshots`, `/api/market-calendar`, `/api/refresh-runs`의 기존 읽기/쓰기 라우트는 public 호환 API와 별개다. 샘플 제거 수정은 이 CRUD를 삭제하거나 인증을 추가하지 않았다.
 
-2026-12-16 수정 전 main 코드에서 해당 POST 라우트에 별도 사용자 인증 dependency가 보이지 않는다. 외부 게이트웨이 제한 여부는 이번에 확인하지 않았다. **운영 공개 확대 전에 관리용 쓰기 경로의 인증·권한·네트워크 노출을 점검해야 한다.** CORS는 인증이 아니다. 이번 인계 작업에서 POST나 데이터 변경으로 취약성을 시험하지 않았다. 보안 PR은 모든 비조회 HTTP method를 전역적으로 405 처리하며 예외 token/환경변수 우회를 두지 않는다. 로컬에서 DB dependency가 호출되지 않는지 검증했다. 배포 후 실제 denial을 확인하기 전에는 위험이 해소됐다고 표시하지 않는다.
+2026-12-16 수정 전 main 코드에서 해당 POST 라우트에 별도 사용자 인증 dependency가 보이지 않는다. CORS는 인증이 아니다. [QS_render #2](https://github.com/dktpxmdkalshvps/QS_render/pull/2)는 모든 비조회 HTTP method를 DB 접근 전에 405 `PUBLIC_WRITES_DISABLED`로 막는 미들웨어를 추가했고, 2026-12-17 18:20 KST 운영 `POST /` 실측에서 405가 확인됐다. 따라서 **운영에서는 현재 쓰기가 거부되는 것을 관찰했다.**
+
+남은 간극은 계약 문서다. 같은 날 조회한 `/openapi.json`에는 위 POST 4개가 security 요구사항 없이 여전히 선언되어 있다. 런타임 차단이 우회되거나 미들웨어가 제거되면 무인증 쓰기 경로가 그대로 노출된다는 뜻이므로, OpenAPI에서 관리용 라우트를 분리하거나 인증을 선언하는 일은 별도 과제로 남긴다. 이번 작업에서 실제 데이터 변경을 일으키는 POST를 시험하지 않았다(405 응답만 확인).
 
 ## 7. DB 스키마·마이그레이션·백업
 
@@ -249,14 +279,14 @@ SHA가 다른 이유는 CLI push 인증이 없어 연결된 GitHub 도구로 동
 | `202612130001` | opening_bars·daily_prices, OHLCV/시각 제약 |
 | `202612130002` | adjusted_close·dividends·stock_splits·capital_gains·checkpoint |
 
-위 2개 가격 마이그레이션은 통합 저장소에 있다. 배포용 QS_render에 동일하게 반영·적용되었다는 확인은 없다. 운영 public API에 조회 코드가 생겼어도 운영 DB에 가격 테이블이 있는지는 별도 확인해야 한다.
+위 2개 가격 마이그레이션은 2026-12-17 현재 **통합 저장소에만** 있다. QS_render #3이 잠시 올렸지만 #4가 운영 스키마(`202605150001`) 호환을 위해 되돌렸고, 그 사실은 `scripts/sync_drift_allow.txt`의 `extra` 항목 2건으로 명문화되어 있다. 따라서 운영 DB가 가격 테이블을 갖고 있다고 추정하지 않는다. 운영 public API에 조회 코드가 생겼어도 운영 DB에 값이 있는지는 별도 확인 대상이다.
 
 ### 백업 상태를 혼동하지 말 것
 
 - PG16/18 CI는 합성 데이터로 dump → 독립 DB restore → 스키마·전체 행·시퀀스·API를 검증했다.
 - 이 성공은 **운영 DB 백업 파일이 있다는 증거가 아니다.** 이번 작업에서 운영 backup URI·시각·체크섬·복원 결과를 확보하지 않았다.
 - 운영 DB 교체·마이그레이션·seed·백필 적재 전에는 운영 연결 대상을 식별하고 별도 백업과 복원 검증을 먼저 확보한다. 기존 종목 보존과 백업 실패 시 변경 중단이라는 사용자 조건을 유지한다.
-- 배포용 main과 통합 main의 `backend/start.sh`가 시작 시 `alembic upgrade head`를 실행한다. 미배포 보안 PR #2/#12에서는 이를 제거했지만 운영 적용은 미확인이다. 운영 배포가 스키마 변경을 수반할 수 있으므로 “코드 배포만”이라고 가정하지 않는다.
+- 배포용 main과 통합 main의 `backend/start.sh`에는 2026-12-17 현재 `alembic upgrade head`가 없다. 웹 시작은 스키마를 바꾸지 않고, 마이그레이션은 별도 검토 후 실행하는 것이 계약이다. 운영 `POST /` 405는 #2의 런타임 코드가 배포됐다는 근거이고, #2가 같은 변경에서 시작 스크립트의 마이그레이션 실행을 제거했다. 다만 Render 관리화면의 배포 SHA를 조회해 start 명령을 직접 확인한 것은 아니므로, **다른 배포 경로**로 시작 명령이 override 되어 있지 않다는 것까지 확정하진 않는다. 운영 배포가 스키마 변경을 수반할 수 있으므로 “코드 배포만”이라고 가정하지 않는다.
 - seed는 샘플을 넣는 도구다. 최신 시세 수집기가 아니다. 공개 화면을 채우려고 운영 seed를 다시 실행하지 않는다.
 
 ## 8. 수집 파이프라인
@@ -425,13 +455,11 @@ Foundation-model code/weight/data의 라이선스는 각각 다르다. 기존 �
 ```bash
 git clone https://github.com/dktpxmdkalshvps/QuantScreen.git
 cd QuantScreen
-git fetch origin
-git switch --track origin/feat/forecast-research-data
 git rev-parse HEAD
 git status --short
 ```
 
-읽기 전용의 완전한 재현은 위 head `879e581…`을 detached checkout해도 된다. 수정할 때는 별도 feature 브랜치를 만든다. 배포용 두 저장소는 별도로 clone하고 각 main을 기준으로 작업한다.
+읽기 전용의 완전한 재현은 위 출력의 main 커밋(`a44e73e…` 등)을 detached checkout해도 된다. 수정할 때는 별도 feature 브랜치를 만든다. 배포용 두 저장소는 별도로 clone하고 각 main을 기준으로 작업한다. 2026-12-17 이전 문서에 있던 `feat/forecast-research-data`·`fix/verified-market-data` 브랜치는 병합 후 삭제되어 더 이상 fetch되지 않는다.
 
 ```bash
 git clone https://github.com/dktpxmdkalshvps/QS_front.git
@@ -455,7 +483,7 @@ python -m alembic upgrade head
 python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-SQLite는 간단한 로컬 확인용이며 PostgreSQL 16/18 통합 테스트를 대체하지 않는다. `scripts/seed.py`는 필요 시 로컬 샘플 실험에만 사용한다. 연구 브랜치의 백엔드는 #9 미포함이므로 로컬에서 여전히 샘플 호환 API를 실행할 수 있다. 샘플 제거 동작 검증은 `fix/verified-market-data` 또는 QS_render main을 사용한다.
+SQLite는 간단한 로컬 확인용이며 PostgreSQL 16/18 통합 테스트를 대체하지 않는다. `scripts/seed.py`는 필요 시 로컬 샘플 실험에만 사용한다. 통합 `main`의 백엔드는 #9를 포함하므로 샘플 호환 API가 빠진 동작(검증 데이터 없으면 503, 비조회 요청 405)을 로컬에서도 그대로 재현한다.
 
 ### 12.3 프론트
 
@@ -479,7 +507,7 @@ python -m unittest discover -s experiments/forecast-benchmark/phase2 -p 'test_*.
 python -m unittest discover -s experiments/forecast-benchmark/validation -p 'test_*.py' -v
 ```
 
-#10에서 19+4+8+7=38개 로컬 테스트가 통과했고 최신 CI도 성공했다. 다른 브랜치에는 추가 파일이 없으므로 그대로 실행하면 안 된다. root unittest 전체 탐색은 각 실험의 같은 이름 `benchmark.py` import 충돌 가능성이 있으므로 위처럼 분리된 프로세스로 실행한다.
+#10에서 19+4+8+7=38개 로컬 테스트가 통과했고 최신 CI도 성공했다. 해당 파일들은 12-17 병합으로 `main`에 있으므로 위 명령을 `main`에서 그대로 실행할 수 있다. root unittest 전체 탐색은 각 실험의 같은 이름 `benchmark.py` import 충돌 가능성이 있으므로 위처럼 분리된 프로세스로 실행한다.
 
 #9/QS_render main의 public-data 테스트는 다음과 같다. 배포용 저장소에서는 `httpx==0.28.1`이 추가로 필요하다.
 
@@ -539,14 +567,17 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python pipeline/forecast_replay.py --sn
 4. 플랫폼의 실제 배포 SHA/로그를 확인하고 public HTTP/API/UI를 점검한다. 자동배포 켜짐 여부를 추정하지 않는다.
 5. 운영 상태와 통합 저장소의 차이를 명시적으로 반영한다.
 
-### 현재 동기화 충돌 가능성
+### 현재 동기화 상태
 
-운영 QS_render에는 샘플 제거가 먼저 반영됐지만, 수집 가격 테이블 마이그레이션은 통합 저장소 쪽에만 있다. 통합 main의 기존 `scripts/sync_from_split_repos.sh`는 `rsync --delete`를 사용한다. **#12가 반영되기 전에는 실행을 보류한다.** 삭제 경고를 문서에만 두는 상태는 충분하지 않다.
+운영 QS_render에는 샘플 제거가 먼저 반영됐지만, 수집 가격 테이블 마이그레이션은 통합 저장소 쪽에만 있다(#4 revert). 이 차이는 의도된 것이고 `scripts/sync_drift_allow.txt`에 사유와 함께 적혀 있다.
 
-#12에서는 rsync 호출을 없애고 Python stdlib 기반 committed-snapshot planner로 바꿨다. 기본 실행은 파일·디렉터리·manifest를 쓰지 않는 dry-run이다. `--apply --plan-hash`를 명시해도 삭제 후보가 하나라도 있으면 전체 적용을 거부한다. 출처 repo·clean 상태·feature branch·symlink·계획 변경을 검사하고 삭제 override는 제공하지 않는다. 적용 시에도 자동 commit/push/deploy는 하지 않는다. 여러 파일 복사는 트랜잭션이 아니므로 중단 시 부분 수정은 feature branch에서 diff로 복구한다. 실제 저장소에 apply를 실행하지 않았다.
+통합 main의 `scripts/sync_from_split_repos.sh`는 이제 `rsync --delete`를 쓰지 않는다. #12(2026-12-16 병합)에서 rsync 호출을 없애고 Python stdlib 기반 committed-snapshot planner(`scripts/sync_snapshot.py`)로 바꿨다. 기본 실행은 파일·디렉터리·manifest를 쓰지 않는 dry-run이다. `--apply --plan-hash`를 명시해도 삭제 후보가 하나라도 있으면 전체 적용을 거부한다. 출처 repo·clean 상태·feature branch·symlink·계획 변경을 검사하고 삭제 override는 제공하지 않는다. 적용 시에도 자동 commit/push/deploy는 하지 않는다. 여러 파일 복사는 트랜잭션이 아니므로 중단 시 부분 수정은 feature branch에서 diff로 복구한다.
 
+`SYNC_MANIFEST.md`는 2026-12-17에 실제 소스 커밋(`QS_front 90f7711`, `QS_render ca65748`)과 검사 명령으로 갱신했다. 2026-12-17 로컬 실행에서 `check`는 드리프트 0건(허용 10건), `sync_snapshot.py --dry-run`은 계획 변경 0건이었다.
 
-`SYNC_MANIFEST.md`에는 구체적 최신 배포 SHA가 아직 반영되어 있지 않고 “final diff 필요” 식의 오래된 문구가 있다. 실제 동기화 후 갱신해야 한다. 이 인계 문서는 동기화를 수행한 기록이 아니다.
+### 드리프트 자동 검사
+
+`scripts/check_sync_drift.py`가 `backend/`·`frontend/`의 커밋된 스냅샷을 QS_render·QS_front와 비교한다. `.github/workflows/sync-drift.yml`이 이것을 PR(`backend/**`·`frontend/**`·스크립트 변경), `main` 푸시, 매일 06:00 KST, 수동 실행에 걸어 돌린다. 의도적 차이는 `scripts/sync_drift_allow.txt`에만 적고 이유를 필수로 받는다. 현재 허용 목록은 10건이다(가격 마이그레이션 2건 `extra`, 배포 레포에만 있는 테스트 3건, 통합된 data-integrity 워크플로·문서 4건 `missing`, `frontend/.env.example` 1건 `missing`). 마지막 항목은 모노레포가 실제 Render 주소를 문서화하고 QS_front는 죽은 예시 주소를 아직 가지고 있어서 생기는 차이다. **QS_front를 고치면 그 줄을 지운다.** `backend/.env.example`과 `backend/docs/READ_ONLY_ROLLOUT.md`는 QS_render에서 그대로 가져와 차이 자체를 없앴다.
 
 ### 롤백
 
@@ -559,19 +590,19 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python pipeline/forecast_replay.py --sn
 
 | 우선순위 | 항목 | 현재 상태/필요 조치 |
 |---|---|---|
-| P0 최우선 | 공개 관리 쓰기 경로 | 운영 OpenAPI에 POST 4개가 무인증 선언. 외부 차단 미확인. QS_render #2의 실제 read-only 배포·검증 완료 전 미해소 |
-| P0 최우선 | 자동 시작 마이그레이션·운영 백업 | 운영 main에 auto-migrate 존재. #2/#12에서 웹 시작 migration 제거 준비. 실제 플랫폼 명령·배포 SHA와 운영 backup/restore 증거 확인 필요 |
-| P0 최우선 | 삭제 동기화 | main은 rsync --delete. #12의 기본 dry-run·삭제 금지 가드 병합 전 실행 보류 |
+| P0 최우선 | 공개 관리 쓰기 경로 | 런타임은 `POST /` 405 `PUBLIC_WRITES_DISABLED`(2026-12-17 실측). 다만 `/openapi.json`에 POST 4개가 무인증 선언으로 남아 있어 계약 수준의 인증·경로 분리는 미완 |
+| P0 최우선 | 자동 시작 마이그레이션·운영 백업 | `backend/start.sh`에서 마이그레이션 실행 없음(#2·#12 병합 반영). 운영은 플랫폼 시작 명령·배포 SHA를 직접 조회하진 않음. 운영 backup/restore 증거는 여전히 없음 |
+| P0 최우선 | 삭제 동기화 | rsync `--delete` 제거, 기본 dry-run, 삭제 후보 시 적용 거부(#12 병합). 2026-12-17 dry-run 변경 0건 확인 |
 | P1 (운영 위험 해소 뒤) | 최신 시장 데이터 미연결 | 운영 API는 의도적으로 unavailable. 진짜 데이터가 나온다고 안내하면 안 됨 |
-| P1 | 통합/배포 저장소 불일치 | #9 초안과 두 배포용 main을 기준으로 안전하게 동기화 |
+| P1 | 통합/배포 저장소 불일치 | 2026-12-17 드리프트 0건. 이후는 `Sync drift` 워크플로·일일 06:00 KST 검사가 감시 |
 | P1 | 실제 연구 pilot 미확보 | API 키·권한·샘플 취득·공급원 비교·기업행위 검증 필요 |
 | P1 | 새 평가기 미완료 | Naive/새 Drift/Ridge 통합, nested validation, cutoff 메타데이터·multiplicity 처리 |
 | P1 | 검정력·block 보정 | 합성 sensitivity만 실행. 실제 날짜 loss pilot 기반 추정 필요 |
-| P1 | 종목 registry와 수집 universe 정합 | 현재 15개 registry와 NASDAQ-100+QQQ 목표가 다름. 표준 ticker/market과 공급자 symbol mapping·신규 종목 등록 필요 |
+| P1 | 종목 registry와 수집 universe 정합 | 현재 KRX/NASDAQ 혼재 registry와 NASDAQ-100+QQQ 목표가 다름. 표준 ticker/market과 공급자 symbol mapping·신규 종목 등록 필요 |
 | P1 | 상장폐지·역사 구성·티커 매핑 | 미완료. 현행 생존 종목으로 index-wide 주장을 하면 안 됨 |
-| P1 | 별칭 도메인 404 | `qsscreen.vercel.app` 설정·README 링크 정리 |
+| P1 | 별칭 도메인 404 | README·API 표기 정리 완료(2026-12-17, 실측 404). Vercel 도메인 재연결은 선택 사항 |
 | P1 | 운영 배포 식별 | 플랫폼 배포 SHA, 연결 repo/branch, DB 제공자·버전·플랜 확인 |
-| P2 | 중복 디렉터리·빈 lockfile | 현재 실제 존재. 고유 내용 비교 후 별도 정리 |
+| P2 | 빈 lockfile | `experiments/forecast-benchmark/requirements.lock.txt` 0바이트. 중복 디렉터리는 2026-12-17 정리 완료 |
 | P2 | cache 부재 | Phase 2/리스크 전체 재현용 extracted CSV 복원·권리/해시 재확인 |
 | P2 | dependency 재현성 | Python 직접 요구사항 일부 범위 지정. 완전한 플랫폼별 lock 미완성 |
 | 보류 | 디자인 | 데이터·평가 체계 이후 진행 |
@@ -583,10 +614,10 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python pipeline/forecast_replay.py --sn
 
 ### 단계 0 — 운영·도구 위험 차단
 
-- 공개 쓰기 차단을 운영에 실제 적용하고 denial/읽기 회귀를 확인한다. 준비된 코드와 실제 containment를 구분한다.
-- 시작 명령 override에 auto-migration이 없는지 확인한다. 보안 패치 자체는 schema/seed 변경이 없지만 다른 배포와 migration은 운영 backup 증거 없이 묶지 않는다.
-- #12의 동기화 가드를 반영하기 전 기존 삭제 스크립트 실행을 보류한다.
-- 완료 증거: 대상 commit의 CI·플랫폼 명령/배포 SHA·요청 차단 관찰·읽기 회귀·가드 기본 dry-run 동작. 아직 완료되지 않았다.
+- 공개 쓰기 차단을 운영에 실제 적용하고 denial/읽기 회귀를 확인한다. 2026-12-17 `POST /` 405와 GET 200을 확인했다. 남은 것은 무인증 POST가 OpenAPI 계약에 남은 부분의 정리다.
+- 시작 명령 override에 auto-migration이 없는지 확인한다. 저장소의 `start.sh`에는 마이그레이션이 없다. 보안 패치 자체는 schema/seed 변경이 없지만 다른 배포와 migration은 운영 backup 증거 없이 묶지 않는다.
+- 동기화는 기본 dry-run·삭제 금지 가드로 실행한다(#12 병합). `Sync drift` 검사가 0건인 상태를 기준선으로 쓴다.
+- 완료 증거: 대상 commit의 CI·요청 차단 관찰·읽기 회귀·가드 기본 dry-run 동작이다. 플랫폼 배포 SHA와 backup/restore 증거는 아직 없다.
 
 ### 단계 A — 인수 준비와 기준선 동결
 
@@ -627,7 +658,7 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python pipeline/forecast_replay.py --sn
 
 - [ ] 프로젝트 소유자와 역할·리뷰·merge·배포 책임자를 정한다.
 - [ ] 세 저장소 접근을 확인하고 새 clone을 만든다.
-- [ ] #9/#10과 배포용 #1의 상태 및 SHA를 다시 조회한다.
+- [ ] 열린 PR이 0건인지, 세 저장소 `main` SHA를 다시 조회한다.
 - [ ] 의존성 설치 후 담당 브랜치의 테스트를 재현한다.
 - [ ] 실제 데이터/원본 cache/모델 가중치/계정 접근의 보유 여부를 확인한다.
 - [ ] 비밀값 없이 환경변수 이름과 제공 주체만 문서화한다.
@@ -654,9 +685,11 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python pipeline/forecast_replay.py --sn
 
 - GitHub REST: 세 저장소의 branches, pulls(all), Actions runs 및 최신 Verify jobs 조회.
 - 운영 HTTP: 2절에 기재한 GET만 실행. 이번 문서 작업에서 운영 write·migration·seed·배포·계정 초대는 수행하지 않음.
-- 연구 SHA 고정 소스: [#10 tree](https://github.com/dktpxmdkalshvps/QuantScreen/tree/05991c3a7895e8d2e671bb5aa5ba4fbd343a9f2f).
-- 새 평가 결과: [POWER_REPORT.md](https://github.com/dktpxmdkalshvps/QuantScreen/blob/05991c3a7895e8d2e671bb5aa5ba4fbd343a9f2f/experiments/forecast-benchmark/validation/POWER_REPORT.md), 같은 폴더 `power_sensitivity.json`·`design.py`·테스트.
-- 새 수집/재현의 제한: [연구 변경 README](https://github.com/dktpxmdkalshvps/QuantScreen/blob/05991c3a7895e8d2e671bb5aa5ba4fbd343a9f2f/docs/changes/forecast-research/README.md).
+- 연구 SHA 고정 소스: [통합 `main` tree](https://github.com/dktpxmdkalshvps/QuantScreen/tree/a44e73e746c697d106fa2b8f93a45c85f016b45a). 2026-12-17 이전 문서에 있던 PR head `05991c3…`는 병합·브랜치 삭제 후 저장소에서 조회되지 않는다.
+- 새 평가 결과: [POWER_REPORT.md](https://github.com/dktpxmdkalshvps/QuantScreen/blob/a44e73e746c697d106fa2b8f93a45c85f016b45a/experiments/forecast-benchmark/validation/POWER_REPORT.md), 같은 폴더 `power_sensitivity.json`·`design.py`·테스트.
+- 새 수집/재현의 제한: [연구 변경 README](https://github.com/dktpxmdkalshvps/QuantScreen/blob/a44e73e746c697d106fa2b8f93a45c85f016b45a/docs/changes/forecast-research/README.md).
+- 운영 HTTP 재실측: 2026-12-17 18:20 KST `GET /health` 200, `POST /` 405 `PUBLIC_WRITES_DISABLED`, `/openapi.json` POST 4개 security 없음, `/stocks/AAPL`·`/analysis/*` 503.
+- 동기화 검사: 2026-12-17 로컬 `check_sync_drift.py` 드리프트 0건(허용 10건), `sync_snapshot.py --dry-run` 변경 0건, `test_safe_sync.py` 7개·`test_sync_drift.py` 8개 통과.
 - 기존 데이터 manifest: `experiments/forecast-benchmark/phase2/data/manifest.json`. manifest 존재와 실제 cache 존재를 구분한다.
 - Tiingo 필드/취득 시각 공식 문서: https://www.tiingo.com/documentation/end-of-day . 현재 계획의 근거이며 실제 제공 품질 검증을 대신하지 않음.
 - 공개 서비스 검토용 공식 자료: [자본시장법 제101조](https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1026828667), [금융위원회 안내](https://www.fsc.go.kr/no010101/82887). 관할·서비스 형태별 적용 검토는 미완료.

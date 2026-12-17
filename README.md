@@ -4,7 +4,7 @@
 
 ### 테마 기반 주식 스크리닝 · 시장 배너 · 증시 캘린더 · 기술 분석 대시보드
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-qsscreen.vercel.app-00C853?style=plastic&logo=vercel&logoColor=white)](https://qs-front-psi.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-qs--front--psi.vercel.app-00C853?style=plastic&logo=vercel&logoColor=white)](https://qs-front-psi.vercel.app/)
 [![Backend API](https://img.shields.io/badge/API-Render%20FastAPI-46E3B7?style=plastic&logo=render&logoColor=white)](https://quant-backend-e82y.onrender.com/health)
 [![Repository](https://img.shields.io/badge/Repo-QuantScreen-181717?style=plastic&logo=github&logoColor=white)](https://github.com/dktpxmdkalshvps/QuantScreen)
 
@@ -29,7 +29,7 @@
 </div>
 
 
-QuantScreen은 테마 기반 주식 스크리닝, 시장 배너, 증시 캘린더, 종목 상세 분석, 기술 분석 및 예측 샘플 데이터를 제공하는 포트폴리오용 퀀트 대시보드입니다.
+QuantScreen은 테마 기반 주식 스크리닝, 시장 배너, 증시 캘린더, 종목 상세 분석, 기술 분석·예측 API와 연구 파이프라인을 포함한 포트폴리오용 퀀트 대시보드입니다.
 
 ## Portfolio Repository Notice
 
@@ -45,10 +45,11 @@ QuantScreen은 테마 기반 주식 스크리닝, 시장 배너, 증시 캘린�
 
 | 구분 | URL |
 |---|---|
-| Frontend | `https://qsscreen.vercel.app` |
-| Vercel Preview/Origin | `https://qs-front-psi.vercel.app` |
+| Frontend | `https://qs-front-psi.vercel.app` |
 | Backend API | `https://quant-backend-e82y.onrender.com` |
 | Backend Health Check | `https://quant-backend-e82y.onrender.com/health` |
+
+이전 별칭 `https://qsscreen.vercel.app`은 2026-12-17 확인 시 HTTP 404입니다(도메인 재연결은 선택 사항).
 
 ## Product Preview
 
@@ -111,7 +112,7 @@ QuantScreen/
 
 - PostgreSQL
 - Alembic migration
-- Seed script 기반 포트폴리오 샘플 데이터
+- 검증된 저장 데이터만 노출(샘플 미표시)
 - `stocks`, `theme_snapshots`, `market_calendar`, `refresh_runs` 테이블 구조
 
 ## Main Features
@@ -120,8 +121,8 @@ QuantScreen/
 - 시장 지수/환율 배너
 - 증시 캘린더
 - 종목 상세 정보
-- 기술 분석 샘플 데이터
-- 예측 샘플 데이터
+- 기술 분석 API (검증된 데이터가 없으면 503 `DATA_UNAVAILABLE`)
+- 예측 API (검증된 추론 결과가 없으면 503 `DATA_UNAVAILABLE`)
 - PostgreSQL 기반 데이터 저장
 - Alembic 기반 마이그레이션 관리
 
@@ -135,8 +136,10 @@ QuantScreen/
 | GET | `/market/calendar?days=10` | 증시 캘린더 조회 |
 | GET | `/theme/{theme_key}` | 테마별 종목 조회 |
 | GET | `/stocks/{ticker}?period=1y` | 종목 상세 조회 |
-| GET | `/analysis/{ticker}/technical?period=1y` | 기술 분석 샘플 조회 |
-| GET | `/analysis/{ticker}/forecast?model=both&days=7` | 예측 샘플 조회 |
+| GET | `/analysis/{ticker}/technical?period=1y` | 기술 분석 조회. 검증된 데이터가 없으면 503 `DATA_UNAVAILABLE` |
+| GET | `/analysis/{ticker}/forecast?model=both&days=7` | 예측 조회. 검증된 추론 결과가 없으면 503 `DATA_UNAVAILABLE` |
+
+비조회 요청(POST·PUT·PATCH·DELETE)은 운영 백엔드에서 405 `PUBLIC_WRITES_DISABLED`로 차단됩니다. 운영 계약 상세는 [`docs/QS_DEVELOPER_HANDOFF.md`](docs/QS_DEVELOPER_HANDOFF.md) 6절과 [`backend/docs/READ_ONLY_ROLLOUT.md`](backend/docs/READ_ONLY_ROLLOUT.md)를 참고하세요.
 
 자세한 응답 계약은 [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md)를 참고하세요.
 
@@ -210,6 +213,12 @@ Render PostgreSQL
 git status --short
 ```
 
+동기화 드리프트는 `Sync drift` 워크플로가 PR·`main` 푸시·매일 06:00 KST에 자동으로 검사합니다. 로컬에서는 아래처럼 같은 검사를 실행합니다.
+
+```bash
+QS_FRONT_PATH=../QS_front QS_RENDER_PATH=../QS_render python3 scripts/check_sync_drift.py
+```
+
 `sync_from_split_repos.sh`는 기본적으로 상위 경로의 `../QS_front`, `../QS_render`를 읽습니다. 경로가 다르면 아래처럼 지정합니다.
 
 ```bash
@@ -246,8 +255,7 @@ QS_FRONT_PATH=/path/to/QS_front QS_RENDER_PATH=/path/to/QS_render ./scripts/sync
 - [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
 - [`docs/CI_CD_NOTICE.md`](docs/CI_CD_NOTICE.md)
 - [`docs/CODE_SYNC_POLICY.md`](docs/CODE_SYNC_POLICY.md)
-- [`docs/QA_CHECKLIST.md`](docs/QA_CHECKLIST.md)
 - [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md)
-- [`docs/SCREENSHOT_GUIDE.md`](docs/SCREENSHOT_GUIDE.md)
-- [`docs/PORTFOLIO_SUBMISSION_CHECKLIST.md`](docs/PORTFOLIO_SUBMISSION_CHECKLIST.md)
-- [`docs/REPOSITORY_STRATEGY.md`](docs/REPOSITORY_STRATEGY.md)
+- [`docs/QS_DEVELOPER_HANDOFF.md`](docs/QS_DEVELOPER_HANDOFF.md)
+- [`backend/docs/QA_CHECKLIST.md`](backend/docs/QA_CHECKLIST.md)
+- [`backend/docs/READ_ONLY_ROLLOUT.md`](backend/docs/READ_ONLY_ROLLOUT.md)

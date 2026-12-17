@@ -22,8 +22,16 @@ if eval "$LIST_CMD" | grep -E '(^|/)(\.env|\.env\..+|local\.db|quantscreen\.db|.
 fi
 
 echo "[check] scanning for common secret tokens..."
+
+# Connection strings that point at a loopback host are CI/local fixtures, not secrets.
+LOCAL_ONLY='://[^[:space:]]*@(127\.0\.0\.1|localhost)([:/])'
+
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-  if git grep -n -I -E '(postgresql://[^ ]+:[^ ]+@|DATABASE_URL=.*@|SECRET_KEY=.+|API_KEY=.+|PASSWORD=.+)' -- . ':!**/.env.example' ':!README.md' ':!docs/**' ':!scripts/verify_no_sensitive_files.sh'; then
+  if git grep -n -I -E '(postgresql://[^ ]+:[^ ]+@|DATABASE_URL=.*@|SECRET_KEY=.+|API_KEY=.+|PASSWORD=.+)' -- . \
+    ':(exclude,glob)**/.env.example' \
+    ':(exclude,glob)**/README.md' \
+    ':(exclude)scripts/verify_no_sensitive_files.sh' \
+    | grep -v -E "$LOCAL_ONLY"; then
     echo "[fail] possible secret detected"
     FAILED=1
   fi
@@ -37,7 +45,8 @@ else
     --exclude-dir='docs' \
     --exclude-dir='node_modules' \
     --exclude-dir='__pycache__' \
-    --exclude-dir='.venv'; then
+    --exclude-dir='.venv' \
+    | grep -v -E "$LOCAL_ONLY"; then
     echo "[fail] possible secret detected"
     FAILED=1
   fi

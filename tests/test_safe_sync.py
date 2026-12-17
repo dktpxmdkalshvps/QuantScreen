@@ -4,6 +4,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 SPEC=importlib.util.spec_from_file_location('sync_snapshot',Path(__file__).parents[1]/'scripts/sync_snapshot.py')
 S=importlib.util.module_from_spec(SPEC); SPEC.loader.exec_module(S)
@@ -79,6 +80,27 @@ class SyncTests(unittest.TestCase):
         (self.root/'frontend/package.json').unlink();(self.root/'frontend/package.json').symlink_to(outside)
         with self.assertRaisesRegex(ValueError,'Symlink'): self.plan()
         self.assertEqual(outside.read_text(),'keep')
+
+    def test_allowed_divergence_is_neither_copied_nor_deleted(self):
+        self.write(self.root,'frontend/.env.example','local value\n');self.commit(self.root)
+        self.write(self.front,'.env.example','upstream value\n');self.commit(self.front)
+        allow=self.root/'scripts'/'sync_drift_allow.txt'
+        allow.parent.mkdir(exist_ok=True);allow.write_text('missing frontend/.env.example documents the live origin\n')
+        self.commit(self.root)
+        plan=self.plan()
+        self.assertEqual([c for c in plan['changes'] if c['path']=='frontend/.env.example'],[])
+        S.apply(self.root,self.front,self.back,plan['plan_hash'])
+        self.assertEqual((self.root/'frontend/.env.example').read_text(),'local value\n')
+
+    def test_allowed_divergence_is_neither_copied_nor_deleted(self):
+        self.write(self.root,'frontend/.env.example','local value\n');self.commit(self.root)
+        self.write(self.front,'.env.example','upstream value\n');self.commit(self.front)
+        allow=self.base/'allow.txt';allow.write_text('missing frontend/.env.example documents the live origin\n')
+        with mock.patch.object(S,'ALLOW_FILE',allow):
+            plan=self.plan()
+            self.assertEqual([c for c in plan['changes'] if c['path']=='frontend/.env.example'],[])
+            S.apply(self.root,self.front,self.back,plan['plan_hash'])
+        self.assertEqual((self.root/'frontend/.env.example').read_text(),'local value\n')
 
     def test_cli_default_is_dry_run(self):
         scripts=self.root/'scripts';scripts.mkdir()
