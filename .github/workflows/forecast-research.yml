@@ -1,0 +1,21 @@
+name: Forecast research data integrity
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r pipeline/requirements.txt -r experiments/forecast-benchmark/phase2/requirements.txt
+      - run: python -m unittest discover -s pipeline -p 'test_*.py' -v
+      - run: python -m unittest discover -s experiments/forecast-benchmark/phase4 -p 'test_validate_results.py' -v
+      - run: python -m unittest discover -s experiments/forecast-benchmark/phase2 -p 'test_*.py' -v
+      - run: python -m unittest discover -s experiments/forecast-benchmark/validation -p 'test_*.py' -v

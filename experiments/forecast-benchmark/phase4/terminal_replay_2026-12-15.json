@@ -1,0 +1,2126 @@
+{
+  "target": "legacy AAPL terminal close; no new corporate-action data available",
+  "point_in_time": false,
+  "production_promotion": false,
+  "results": {
+    "1": {
+      "naive": {
+        "runs": [
+          {
+            "origin": "2016-05-11",
+            "target": "2016-05-12",
+            "actual": 90.339996,
+            "origin_close": 92.510002,
+            "prediction": 92.510002,
+            "wall_s": 0.0013051850000067589,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 119119872,
+            "rss_increase_bytes": 40960
+          },
+          {
+            "origin": "2016-06-09",
+            "target": "2016-06-10",
+            "actual": 98.830002,
+            "origin_close": 99.650002,
+            "prediction": 99.650002,
+            "wall_s": 0.0005741669999963506,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 119128064,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2016-07-08",
+            "target": "2016-07-11",
+            "actual": 96.980003,
+            "origin_close": 96.68,
+            "prediction": 96.68,
+            "wall_s": 0.0025531240000020716,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 119128064,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-08-05",
+            "target": "2016-08-08",
+            "actual": 108.370003,
+            "origin_close": 107.480003,
+            "prediction": 107.480003,
+            "wall_s": 0.0010022730000116553,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 119128064,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-09-02",
+            "target": "2016-09-06",
+            "actual": 107.699997,
+            "origin_close": 107.730003,
+            "prediction": 107.730003,
+            "wall_s": 0.0038245130000120753,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 119132160,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-10-03",
+            "target": "2016-10-04",
+            "actual": 113.0,
+            "origin_close": 112.519997,
+            "prediction": 112.519997,
+            "wall_s": 0.0017925759999855018,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 119132160,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-10-31",
+            "target": "2016-11-01",
+            "actual": 111.489998,
+            "origin_close": 113.540001,
+            "prediction": 113.540001,
+            "wall_s": 0.0004430489999833753,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 119136256,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2016-11-29",
+            "target": "2016-11-30",
+            "actual": 110.519997,
+            "origin_close": 111.459999,
+            "prediction": 111.459999,
+            "wall_s": 0.00048092500000507243,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 119136256,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-12-28",
+            "target": "2016-12-29",
+            "actual": 116.730003,
+            "origin_close": 116.760002,
+            "prediction": 116.760002,
+            "wall_s": 0.00039142699998251373,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 119136256,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2017-01-27",
+            "target": "2017-01-30",
+            "actual": 121.629997,
+            "origin_close": 121.949997,
+            "prediction": 121.949997,
+            "wall_s": 0.0003793120000068484,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 119140352,
+            "rss_increase_bytes": 0
+          }
+        ],
+        "aggregate": {
+          "count": 10,
+          "mae": 0.8030021999999988,
+          "rmse": 1.0809323327620468,
+          "smape_pct": 0.7745180506040431,
+          "mean_wall_s": 0.0012746550999992224,
+          "total_wall_s": 0.012746550999992223,
+          "mean_cpu_s": 0.0,
+          "total_cpu_s": 0.0,
+          "peak_rss_bytes": 119140352
+        }
+      },
+      "arima_css": {
+        "runs": [
+          {
+            "origin": "2016-05-11",
+            "target": "2016-05-12",
+            "actual": 90.339996,
+            "origin_close": 92.510002,
+            "prediction": 92.62837358304168,
+            "wall_s": 1.6290881140000124,
+            "cpu_s": 1.64,
+            "peak_rss_bytes": 171905024,
+            "rss_increase_bytes": 52756480
+          },
+          {
+            "origin": "2016-06-09",
+            "target": "2016-06-10",
+            "actual": 98.830002,
+            "origin_close": 99.650002,
+            "prediction": 99.66193195263891,
+            "wall_s": 0.005411838999975771,
+            "cpu_s": 0.010000000000000231,
+            "peak_rss_bytes": 171905024,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-07-08",
+            "target": "2016-07-11",
+            "actual": 96.980003,
+            "origin_close": 96.68,
+            "prediction": 96.70491600629134,
+            "wall_s": 0.004356866000023274,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 171909120,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2016-08-05",
+            "target": "2016-08-08",
+            "actual": 108.370003,
+            "origin_close": 107.480003,
+            "prediction": 107.46601810335335,
+            "wall_s": 0.0033228160000078333,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 171913216,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2016-09-02",
+            "target": "2016-09-06",
+            "actual": 107.699997,
+            "origin_close": 107.730003,
+            "prediction": 107.69262450438461,
+            "wall_s": 0.0049312140000097315,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 171913216,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-10-03",
+            "target": "2016-10-04",
+            "actual": 113.0,
+            "origin_close": 112.519997,
+            "prediction": 112.39963745835874,
+            "wall_s": 0.008323012999994717,
+            "cpu_s": 0.010000000000000231,
+            "peak_rss_bytes": 171917312,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-10-31",
+            "target": "2016-11-01",
+            "actual": 111.489998,
+            "origin_close": 113.540001,
+            "prediction": 113.53942420762809,
+            "wall_s": 0.0066985509999994974,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 171921408,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2016-11-29",
+            "target": "2016-11-30",
+            "actual": 110.519997,
+            "origin_close": 111.459999,
+            "prediction": 111.44405937269225,
+            "wall_s": 0.009104643000000578,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 171925504,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2016-12-28",
+            "target": "2016-12-29",
+            "actual": 116.730003,
+            "origin_close": 116.760002,
+            "prediction": 116.77557463343142,
+            "wall_s": 0.00577891300000033,
+            "cpu_s": 0.010000000000000231,
+            "peak_rss_bytes": 171929600,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2017-01-27",
+            "target": "2017-01-30",
+            "actual": 121.629997,
+            "origin_close": 121.949997,
+            "prediction": 121.9822075017452,
+            "wall_s": 0.0059511129999805235,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 171933696,
+            "rss_increase_bytes": 4096
+          }
+        ],
+        "aggregate": {
+          "count": 10,
+          "mae": 0.8278385178789491,
+          "rmse": 1.1118587388552386,
+          "smape_pct": 0.7983199011281421,
+          "mean_wall_s": 0.16829670820000048,
+          "total_wall_s": 1.6829670820000047,
+          "mean_cpu_s": 0.169,
+          "total_cpu_s": 1.6900000000000002,
+          "peak_rss_bytes": 171933696,
+          "mae_improvement_pct": -3.0929327315604382,
+          "win_rate_pct": 40.0,
+          "ties": 0,
+          "paired_bootstrap_improvement_95pct": [
+            -7.788717019725922,
+            0.528492018575899
+          ]
+        }
+      },
+      "lgb_lags": {
+        "runs": [
+          {
+            "origin": "2016-05-11",
+            "target": "2016-05-12",
+            "actual": 90.339996,
+            "origin_close": 92.510002,
+            "prediction": 92.36704945491977,
+            "wall_s": 0.9705287529999964,
+            "cpu_s": 0.9700000000000002,
+            "peak_rss_bytes": 201314304,
+            "rss_increase_bytes": 29040640
+          },
+          {
+            "origin": "2016-06-09",
+            "target": "2016-06-10",
+            "actual": 98.830002,
+            "origin_close": 99.650002,
+            "prediction": 99.74635219046215,
+            "wall_s": 0.02751144100000147,
+            "cpu_s": 0.020000000000000018,
+            "peak_rss_bytes": 202182656,
+            "rss_increase_bytes": 868352
+          },
+          {
+            "origin": "2016-07-08",
+            "target": "2016-07-11",
+            "actual": 96.980003,
+            "origin_close": 96.68,
+            "prediction": 96.36991033970845,
+            "wall_s": 0.011357445000015787,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202186752,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-08-05",
+            "target": "2016-08-08",
+            "actual": 108.370003,
+            "origin_close": 107.480003,
+            "prediction": 107.6216784835684,
+            "wall_s": 0.019035953000013706,
+            "cpu_s": 0.020000000000000462,
+            "peak_rss_bytes": 202199040,
+            "rss_increase_bytes": 16384
+          },
+          {
+            "origin": "2016-09-02",
+            "target": "2016-09-06",
+            "actual": 107.699997,
+            "origin_close": 107.730003,
+            "prediction": 107.89788943549279,
+            "wall_s": 0.024437223000006725,
+            "cpu_s": 0.019999999999999574,
+            "peak_rss_bytes": 202211328,
+            "rss_increase_bytes": 12288
+          },
+          {
+            "origin": "2016-10-03",
+            "target": "2016-10-04",
+            "actual": 113.0,
+            "origin_close": 112.519997,
+            "prediction": 112.36181474528688,
+            "wall_s": 0.01853808100000265,
+            "cpu_s": 0.020000000000000462,
+            "peak_rss_bytes": 202227712,
+            "rss_increase_bytes": 20480
+          },
+          {
+            "origin": "2016-10-31",
+            "target": "2016-11-01",
+            "actual": 111.489998,
+            "origin_close": 113.540001,
+            "prediction": 114.5109800238895,
+            "wall_s": 0.0248025049999967,
+            "cpu_s": 0.020000000000000462,
+            "peak_rss_bytes": 202231808,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-11-29",
+            "target": "2016-11-30",
+            "actual": 110.519997,
+            "origin_close": 111.459999,
+            "prediction": 111.8084435009635,
+            "wall_s": 0.022771847000001344,
+            "cpu_s": 0.03999999999999915,
+            "peak_rss_bytes": 202240000,
+            "rss_increase_bytes": 12288
+          },
+          {
+            "origin": "2016-12-28",
+            "target": "2016-12-29",
+            "actual": 116.730003,
+            "origin_close": 116.760002,
+            "prediction": 116.77333158035516,
+            "wall_s": 0.023588539999991553,
+            "cpu_s": 0.020000000000000462,
+            "peak_rss_bytes": 202252288,
+            "rss_increase_bytes": 16384
+          },
+          {
+            "origin": "2017-01-27",
+            "target": "2017-01-30",
+            "actual": 121.629997,
+            "origin_close": 121.949997,
+            "prediction": 122.19288930182186,
+            "wall_s": 0.021092559999999594,
+            "cpu_s": 0.019999999999999574,
+            "peak_rss_bytes": 202260480,
+            "rss_increase_bytes": 8192
+          }
+        ],
+        "aggregate": {
+          "count": 10,
+          "mae": 1.0053547919341,
+          "rmse": 1.3203196482628519,
+          "smape_pct": 0.9547073061630901,
+          "mean_wall_s": 0.1163664348000026,
+          "total_wall_s": 1.163664348000026,
+          "mean_cpu_s": 0.11600000000000002,
+          "total_cpu_s": 1.1600000000000001,
+          "peak_rss_bytes": 202260480,
+          "mae_improvement_pct": -25.19950654358125,
+          "win_rate_pct": 20.0,
+          "ties": 0,
+          "paired_bootstrap_improvement_95pct": [
+            -51.75970899809702,
+            -4.776960876169682
+          ]
+        }
+      },
+      "lgb_technical": {
+        "runs": [
+          {
+            "origin": "2016-05-11",
+            "target": "2016-05-12",
+            "actual": 90.339996,
+            "origin_close": 92.510002,
+            "prediction": 92.82580905303178,
+            "wall_s": 0.02059917500000097,
+            "cpu_s": 0.020000000000000462,
+            "peak_rss_bytes": 202285056,
+            "rss_increase_bytes": 24576
+          },
+          {
+            "origin": "2016-06-09",
+            "target": "2016-06-10",
+            "actual": 98.830002,
+            "origin_close": 99.650002,
+            "prediction": 100.14096531895818,
+            "wall_s": 0.03516410499997846,
+            "cpu_s": 0.02999999999999936,
+            "peak_rss_bytes": 202289152,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-07-08",
+            "target": "2016-07-11",
+            "actual": 96.980003,
+            "origin_close": 96.68,
+            "prediction": 97.18712477089846,
+            "wall_s": 0.028672821000014892,
+            "cpu_s": 0.03000000000000025,
+            "peak_rss_bytes": 202297344,
+            "rss_increase_bytes": 12288
+          },
+          {
+            "origin": "2016-08-05",
+            "target": "2016-08-08",
+            "actual": 108.370003,
+            "origin_close": 107.480003,
+            "prediction": 107.27974983721131,
+            "wall_s": 0.03247837899999695,
+            "cpu_s": 0.040000000000000036,
+            "peak_rss_bytes": 202297344,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2016-09-02",
+            "target": "2016-09-06",
+            "actual": 107.699997,
+            "origin_close": 107.730003,
+            "prediction": 107.56058474201697,
+            "wall_s": 0.02917431699998474,
+            "cpu_s": 0.03000000000000025,
+            "peak_rss_bytes": 202309632,
+            "rss_increase_bytes": 16384
+          },
+          {
+            "origin": "2016-10-03",
+            "target": "2016-10-04",
+            "actual": 113.0,
+            "origin_close": 112.519997,
+            "prediction": 112.49277570510539,
+            "wall_s": 0.02543360199999256,
+            "cpu_s": 0.020000000000000462,
+            "peak_rss_bytes": 202317824,
+            "rss_increase_bytes": 12288
+          },
+          {
+            "origin": "2016-10-31",
+            "target": "2016-11-01",
+            "actual": 111.489998,
+            "origin_close": 113.540001,
+            "prediction": 113.01564820211534,
+            "wall_s": 0.06721643500000596,
+            "cpu_s": 0.08999999999999897,
+            "peak_rss_bytes": 202321920,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-11-29",
+            "target": "2016-11-30",
+            "actual": 110.519997,
+            "origin_close": 111.459999,
+            "prediction": 111.6274687577485,
+            "wall_s": 0.059223472000013544,
+            "cpu_s": 0.0600000000000005,
+            "peak_rss_bytes": 202326016,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-12-28",
+            "target": "2016-12-29",
+            "actual": 116.730003,
+            "origin_close": 116.760002,
+            "prediction": 116.64471386150761,
+            "wall_s": 0.07027177999998457,
+            "cpu_s": 0.07999999999999918,
+            "peak_rss_bytes": 202391552,
+            "rss_increase_bytes": 69632
+          },
+          {
+            "origin": "2017-01-27",
+            "target": "2017-01-30",
+            "actual": 121.629997,
+            "origin_close": 121.949997,
+            "prediction": 121.96670761440741,
+            "wall_s": 0.03741796500000305,
+            "cpu_s": 0.040000000000000924,
+            "peak_rss_bytes": 202403840,
+            "rss_increase_bytes": 12288
+          }
+        ],
+        "aggregate": {
+          "count": 10,
+          "mae": 0.879590957131839,
+          "rmse": 1.1437178636647967,
+          "smape_pct": 0.8541627204468559,
+          "mean_wall_s": 0.04056520509999757,
+          "total_wall_s": 0.4056520509999757,
+          "mean_cpu_s": 0.04400000000000004,
+          "total_cpu_s": 0.4400000000000004,
+          "peak_rss_bytes": 202403840,
+          "mae_improvement_pct": -9.537801656314304,
+          "win_rate_pct": 20.0,
+          "ties": 0,
+          "paired_bootstrap_improvement_95pct": [
+            -33.87981538371383,
+            9.936605612990764
+          ]
+        }
+      }
+    },
+    "5": {
+      "naive": {
+        "runs": [
+          {
+            "origin": "2016-05-11",
+            "target": "2016-05-18",
+            "actual": 94.559998,
+            "origin_close": 92.510002,
+            "prediction": 92.510002,
+            "wall_s": 0.0005740119999870785,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202399744,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-06-09",
+            "target": "2016-06-16",
+            "actual": 97.550003,
+            "origin_close": 99.650002,
+            "prediction": 99.650002,
+            "wall_s": 0.001040492000015547,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202399744,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-07-08",
+            "target": "2016-07-15",
+            "actual": 98.779999,
+            "origin_close": 96.68,
+            "prediction": 96.68,
+            "wall_s": 0.0004683570000167947,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202399744,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-08-05",
+            "target": "2016-08-12",
+            "actual": 108.18,
+            "origin_close": 107.480003,
+            "prediction": 107.480003,
+            "wall_s": 0.0007181850000108625,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202403840,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-09-02",
+            "target": "2016-09-12",
+            "actual": 105.440002,
+            "origin_close": 107.730003,
+            "prediction": 107.730003,
+            "wall_s": 0.00040748600000029,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202403840,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-10-03",
+            "target": "2016-10-10",
+            "actual": 116.050003,
+            "origin_close": 112.519997,
+            "prediction": 112.519997,
+            "wall_s": 0.0012455109999791603,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202403840,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-10-31",
+            "target": "2016-11-07",
+            "actual": 110.410004,
+            "origin_close": 113.540001,
+            "prediction": 113.540001,
+            "wall_s": 0.00042582300000049145,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202407936,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-11-29",
+            "target": "2016-12-06",
+            "actual": 109.949997,
+            "origin_close": 111.459999,
+            "prediction": 111.459999,
+            "wall_s": 0.003268066000003955,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202407936,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-12-28",
+            "target": "2017-01-05",
+            "actual": 116.610001,
+            "origin_close": 116.760002,
+            "prediction": 116.760002,
+            "wall_s": 0.0023470360000032997,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202412032,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2017-01-27",
+            "target": "2017-02-03",
+            "actual": 129.080002,
+            "origin_close": 121.949997,
+            "prediction": 121.949997,
+            "wall_s": 0.0004721630000119603,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202412032,
+            "rss_increase_bytes": 0
+          }
+        ],
+        "aggregate": {
+          "count": 10,
+          "mae": 2.4690003000000003,
+          "rmse": 3.068452000603938,
+          "smape_pct": 2.232514717252246,
+          "mean_wall_s": 0.0010967131000029439,
+          "total_wall_s": 0.01096713100002944,
+          "mean_cpu_s": 0.0019999999999999575,
+          "total_cpu_s": 0.019999999999999574,
+          "peak_rss_bytes": 202412032
+        }
+      },
+      "arima_css": {
+        "runs": [
+          {
+            "origin": "2016-05-11",
+            "target": "2016-05-18",
+            "actual": 94.559998,
+            "origin_close": 92.510002,
+            "prediction": 93.0432603315374,
+            "wall_s": 0.011171335000000227,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202412032,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-06-09",
+            "target": "2016-06-16",
+            "actual": 97.550003,
+            "origin_close": 99.650002,
+            "prediction": 99.70457419272864,
+            "wall_s": 0.008549213000009104,
+            "cpu_s": 0.010000000000000675,
+            "peak_rss_bytes": 202420224,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2016-07-08",
+            "target": "2016-07-15",
+            "actual": 98.779999,
+            "origin_close": 96.68,
+            "prediction": 96.79328651786072,
+            "wall_s": 0.006904429999991635,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202424320,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2016-08-05",
+            "target": "2016-08-12",
+            "actual": 108.18,
+            "origin_close": 107.480003,
+            "prediction": 107.4512914142849,
+            "wall_s": 0.007427898999992522,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202432512,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2016-09-02",
+            "target": "2016-09-12",
+            "actual": 105.440002,
+            "origin_close": 107.730003,
+            "prediction": 107.63316031654085,
+            "wall_s": 0.013630128000016839,
+            "cpu_s": 0.010000000000000675,
+            "peak_rss_bytes": 202440704,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-10-03",
+            "target": "2016-10-10",
+            "actual": 116.050003,
+            "origin_close": 112.519997,
+            "prediction": 112.42621927040005,
+            "wall_s": 0.00730167899999401,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202444800,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-10-31",
+            "target": "2016-11-07",
+            "actual": 110.410004,
+            "origin_close": 113.540001,
+            "prediction": 113.53955300858618,
+            "wall_s": 0.014158507000018972,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202448896,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2016-11-29",
+            "target": "2016-12-06",
+            "actual": 109.949997,
+            "origin_close": 111.459999,
+            "prediction": 111.44752404742228,
+            "wall_s": 0.005818418000018255,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202444800,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-12-28",
+            "target": "2017-01-05",
+            "actual": 116.610001,
+            "origin_close": 116.760002,
+            "prediction": 116.77226737591052,
+            "wall_s": 0.008096380000012005,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202448896,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2017-01-27",
+            "target": "2017-02-03",
+            "actual": 129.080002,
+            "origin_close": 121.949997,
+            "prediction": 121.97540783995183,
+            "wall_s": 0.008394508999998607,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202448896,
+            "rss_increase_bytes": 0
+          }
+        ],
+        "aggregate": {
+          "count": 10,
+          "mae": 2.4097608567153586,
+          "rmse": 3.031513113942011,
+          "smape_pct": 2.1686317592576763,
+          "mean_wall_s": 0.009145249800005218,
+          "total_wall_s": 0.09145249800005217,
+          "mean_cpu_s": 0.009999999999999964,
+          "total_cpu_s": 0.09999999999999964,
+          "peak_rss_bytes": 202448896,
+          "mae_improvement_pct": 2.399329124611349,
+          "win_rate_pct": 60.0,
+          "ties": 0,
+          "paired_bootstrap_improvement_95pct": [
+            -0.9107761622647509,
+            8.343626694102
+          ]
+        }
+      },
+      "lgb_lags": {
+        "runs": [
+          {
+            "origin": "2016-05-11",
+            "target": "2016-05-18",
+            "actual": 94.559998,
+            "origin_close": 92.510002,
+            "prediction": 88.17443963578889,
+            "wall_s": 0.016039657999982637,
+            "cpu_s": 0.010000000000000675,
+            "peak_rss_bytes": 202465280,
+            "rss_increase_bytes": 12288
+          },
+          {
+            "origin": "2016-06-09",
+            "target": "2016-06-16",
+            "actual": 97.550003,
+            "origin_close": 99.650002,
+            "prediction": 98.02599590481734,
+            "wall_s": 0.018912917000022844,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202469376,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-07-08",
+            "target": "2016-07-15",
+            "actual": 98.779999,
+            "origin_close": 96.68,
+            "prediction": 95.94267313849184,
+            "wall_s": 0.1242494080000256,
+            "cpu_s": 0.1299999999999999,
+            "peak_rss_bytes": 202477568,
+            "rss_increase_bytes": 12288
+          },
+          {
+            "origin": "2016-08-05",
+            "target": "2016-08-12",
+            "actual": 108.18,
+            "origin_close": 107.480003,
+            "prediction": 107.56604958545749,
+            "wall_s": 0.018359541999984685,
+            "cpu_s": 0.020000000000000462,
+            "peak_rss_bytes": 202493952,
+            "rss_increase_bytes": 16384
+          },
+          {
+            "origin": "2016-09-02",
+            "target": "2016-09-12",
+            "actual": 105.440002,
+            "origin_close": 107.730003,
+            "prediction": 105.70244907037124,
+            "wall_s": 0.018977696000007427,
+            "cpu_s": 0.020000000000000462,
+            "peak_rss_bytes": 202493952,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2016-10-03",
+            "target": "2016-10-10",
+            "actual": 116.050003,
+            "origin_close": 112.519997,
+            "prediction": 112.67207081341077,
+            "wall_s": 0.014996332000009716,
+            "cpu_s": 0.019999999999999574,
+            "peak_rss_bytes": 202506240,
+            "rss_increase_bytes": 16384
+          },
+          {
+            "origin": "2016-10-31",
+            "target": "2016-11-07",
+            "actual": 110.410004,
+            "origin_close": 113.540001,
+            "prediction": 113.11854924836706,
+            "wall_s": 0.02404664200000184,
+            "cpu_s": 0.019999999999999574,
+            "peak_rss_bytes": 202510336,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-11-29",
+            "target": "2016-12-06",
+            "actual": 109.949997,
+            "origin_close": 111.459999,
+            "prediction": 114.00816393055015,
+            "wall_s": 0.0229908670000043,
+            "cpu_s": 0.020000000000000462,
+            "peak_rss_bytes": 202522624,
+            "rss_increase_bytes": 16384
+          },
+          {
+            "origin": "2016-12-28",
+            "target": "2017-01-05",
+            "actual": 116.610001,
+            "origin_close": 116.760002,
+            "prediction": 116.12090063495128,
+            "wall_s": 0.029245314999997163,
+            "cpu_s": 0.03000000000000025,
+            "peak_rss_bytes": 202530816,
+            "rss_increase_bytes": 12288
+          },
+          {
+            "origin": "2017-01-27",
+            "target": "2017-02-03",
+            "actual": 129.080002,
+            "origin_close": 121.949997,
+            "prediction": 121.50819894099745,
+            "wall_s": 0.020825698000010107,
+            "cpu_s": 0.019999999999999574,
+            "peak_rss_bytes": 202530816,
+            "rss_increase_bytes": 4096
+          }
+        ],
+        "aggregate": {
+          "count": 10,
+          "mae": 2.878082240500808,
+          "rmse": 3.7720675931920784,
+          "smape_pct": 2.6672382354585906,
+          "mean_wall_s": 0.03086440750000463,
+          "total_wall_s": 0.3086440750000463,
+          "mean_cpu_s": 0.030000000000000072,
+          "total_cpu_s": 0.3000000000000007,
+          "peak_rss_bytes": 202530816,
+          "mae_improvement_pct": -16.568727857214437,
+          "win_rate_pct": 50.0,
+          "ties": 0,
+          "paired_bootstrap_improvement_95pct": [
+            -76.5563188092166,
+            26.52319522133347
+          ]
+        }
+      },
+      "lgb_technical": {
+        "runs": [
+          {
+            "origin": "2016-05-11",
+            "target": "2016-05-18",
+            "actual": 94.559998,
+            "origin_close": 92.510002,
+            "prediction": 87.83484683264012,
+            "wall_s": 0.025821002000014914,
+            "cpu_s": 0.03000000000000025,
+            "peak_rss_bytes": 202543104,
+            "rss_increase_bytes": 16384
+          },
+          {
+            "origin": "2016-06-09",
+            "target": "2016-06-16",
+            "actual": 97.550003,
+            "origin_close": 99.650002,
+            "prediction": 98.74242604770731,
+            "wall_s": 0.02720150699997248,
+            "cpu_s": 0.03000000000000025,
+            "peak_rss_bytes": 202555392,
+            "rss_increase_bytes": 16384
+          },
+          {
+            "origin": "2016-07-08",
+            "target": "2016-07-15",
+            "actual": 98.779999,
+            "origin_close": 96.68,
+            "prediction": 95.62753254244542,
+            "wall_s": 0.026995126000002756,
+            "cpu_s": 0.02999999999999936,
+            "peak_rss_bytes": 202559488,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-08-05",
+            "target": "2016-08-12",
+            "actual": 108.18,
+            "origin_close": 107.480003,
+            "prediction": 106.20850719005136,
+            "wall_s": 0.026928625000010697,
+            "cpu_s": 0.03000000000000025,
+            "peak_rss_bytes": 202563584,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-09-02",
+            "target": "2016-09-12",
+            "actual": 105.440002,
+            "origin_close": 107.730003,
+            "prediction": 103.64670233944769,
+            "wall_s": 0.05249672100001135,
+            "cpu_s": 0.04999999999999982,
+            "peak_rss_bytes": 202571776,
+            "rss_increase_bytes": 12288
+          },
+          {
+            "origin": "2016-10-03",
+            "target": "2016-10-10",
+            "actual": 116.050003,
+            "origin_close": 112.519997,
+            "prediction": 109.9323422460234,
+            "wall_s": 0.10333054500000571,
+            "cpu_s": 0.11000000000000032,
+            "peak_rss_bytes": 202575872,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-10-31",
+            "target": "2016-11-07",
+            "actual": 110.410004,
+            "origin_close": 113.540001,
+            "prediction": 109.65278150311549,
+            "wall_s": 0.05578028499999732,
+            "cpu_s": 0.05999999999999961,
+            "peak_rss_bytes": 202584064,
+            "rss_increase_bytes": 12288
+          },
+          {
+            "origin": "2016-11-29",
+            "target": "2016-12-06",
+            "actual": 109.949997,
+            "origin_close": 111.459999,
+            "prediction": 113.93574823187605,
+            "wall_s": 0.030139015000003155,
+            "cpu_s": 0.03000000000000025,
+            "peak_rss_bytes": 202592256,
+            "rss_increase_bytes": 12288
+          },
+          {
+            "origin": "2016-12-28",
+            "target": "2017-01-05",
+            "actual": 116.610001,
+            "origin_close": 116.760002,
+            "prediction": 115.27456946471051,
+            "wall_s": 0.09279632299998752,
+            "cpu_s": 0.09000000000000075,
+            "peak_rss_bytes": 202600448,
+            "rss_increase_bytes": 12288
+          },
+          {
+            "origin": "2017-01-27",
+            "target": "2017-02-03",
+            "actual": 129.080002,
+            "origin_close": 121.949997,
+            "prediction": 121.4146793781025,
+            "wall_s": 0.0773143330000039,
+            "cpu_s": 0.08000000000000007,
+            "peak_rss_bytes": 202604544,
+            "rss_increase_bytes": 8192
+          }
+        ],
+        "aggregate": {
+          "count": 10,
+          "mae": 3.469622178304688,
+          "rmse": 4.2203815403695755,
+          "smape_pct": 3.232186555394793,
+          "mean_wall_s": 0.05188034820000098,
+          "total_wall_s": 0.5188034820000098,
+          "mean_cpu_s": 0.05400000000000009,
+          "total_cpu_s": 0.5400000000000009,
+          "peak_rss_bytes": 202604544,
+          "mae_improvement_pct": -40.52741015481804,
+          "win_rate_pct": 30.0,
+          "ties": 0,
+          "paired_bootstrap_improvement_95pct": [
+            -108.3408997136479,
+            6.533466283596541
+          ]
+        }
+      }
+    },
+    "7": {
+      "naive": {
+        "runs": [
+          {
+            "origin": "2016-05-11",
+            "target": "2016-05-20",
+            "actual": 95.220001,
+            "origin_close": 92.510002,
+            "prediction": 92.510002,
+            "wall_s": 0.006838955000006308,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202600448,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-06-09",
+            "target": "2016-06-20",
+            "actual": 95.099998,
+            "origin_close": 99.650002,
+            "prediction": 99.650002,
+            "wall_s": 0.005347878000009132,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202600448,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-07-08",
+            "target": "2016-07-19",
+            "actual": 99.870003,
+            "origin_close": 96.68,
+            "prediction": 96.68,
+            "wall_s": 0.0006956910000042171,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202600448,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-08-05",
+            "target": "2016-08-16",
+            "actual": 109.379997,
+            "origin_close": 107.480003,
+            "prediction": 107.480003,
+            "wall_s": 0.003926369999987855,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202600448,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-09-02",
+            "target": "2016-09-14",
+            "actual": 111.769997,
+            "origin_close": 107.730003,
+            "prediction": 107.730003,
+            "wall_s": 0.0004037899999786987,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202604544,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-10-03",
+            "target": "2016-10-12",
+            "actual": 117.339996,
+            "origin_close": 112.519997,
+            "prediction": 112.519997,
+            "wall_s": 0.00022751400001652655,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202604544,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-10-31",
+            "target": "2016-11-09",
+            "actual": 110.879997,
+            "origin_close": 113.540001,
+            "prediction": 113.540001,
+            "wall_s": 0.00022504999998318453,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202604544,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-11-29",
+            "target": "2016-12-08",
+            "actual": 112.120003,
+            "origin_close": 111.459999,
+            "prediction": 111.459999,
+            "wall_s": 0.0008453570000028776,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202608640,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-12-28",
+            "target": "2017-01-09",
+            "actual": 118.989998,
+            "origin_close": 116.760002,
+            "prediction": 116.760002,
+            "wall_s": 0.00026064399997949295,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202612736,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2017-01-27",
+            "target": "2017-02-07",
+            "actual": 131.529999,
+            "origin_close": 121.949997,
+            "prediction": 121.949997,
+            "wall_s": 0.0004318229999853429,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202620928,
+            "rss_increase_bytes": 4096
+          }
+        ],
+        "aggregate": {
+          "count": 10,
+          "mae": 3.6339999000000005,
+          "rmse": 4.308679800590329,
+          "smape_pct": 3.2844572825655773,
+          "mean_wall_s": 0.0019203071999953636,
+          "total_wall_s": 0.019203071999953636,
+          "mean_cpu_s": 0.0009999999999999788,
+          "total_cpu_s": 0.009999999999999787,
+          "peak_rss_bytes": 202620928
+        }
+      },
+      "arima_css": {
+        "runs": [
+          {
+            "origin": "2016-05-11",
+            "target": "2016-05-20",
+            "actual": 95.220001,
+            "origin_close": 92.510002,
+            "prediction": 93.21965653884946,
+            "wall_s": 0.046606358000019554,
+            "cpu_s": 0.05000000000000071,
+            "peak_rss_bytes": 202625024,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2016-06-09",
+            "target": "2016-06-20",
+            "actual": 95.099998,
+            "origin_close": 99.650002,
+            "prediction": 99.7231545965797,
+            "wall_s": 0.02022280600002091,
+            "cpu_s": 0.019999999999999574,
+            "peak_rss_bytes": 202625024,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2016-07-08",
+            "target": "2016-07-19",
+            "actual": 99.870003,
+            "origin_close": 96.68,
+            "prediction": 96.83142058214192,
+            "wall_s": 0.00981685899998297,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202625024,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-08-05",
+            "target": "2016-08-16",
+            "actual": 109.379997,
+            "origin_close": 107.480003,
+            "prediction": 107.4503591067991,
+            "wall_s": 0.006078301000002284,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202625024,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-09-02",
+            "target": "2016-09-14",
+            "actual": 111.769997,
+            "origin_close": 107.730003,
+            "prediction": 107.62514805039096,
+            "wall_s": 0.007505025999989812,
+            "cpu_s": 0.010000000000000675,
+            "peak_rss_bytes": 202629120,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2016-10-03",
+            "target": "2016-10-12",
+            "actual": 117.339996,
+            "origin_close": 112.519997,
+            "prediction": 112.43423744880297,
+            "wall_s": 0.007728264000007812,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202629120,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-10-31",
+            "target": "2016-11-09",
+            "actual": 110.879997,
+            "origin_close": 113.540001,
+            "prediction": 113.53959149723038,
+            "wall_s": 0.008351064000009956,
+            "cpu_s": 0.010000000000000675,
+            "peak_rss_bytes": 202629120,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-11-29",
+            "target": "2016-12-08",
+            "actual": 112.120003,
+            "origin_close": 111.459999,
+            "prediction": 111.44858289645028,
+            "wall_s": 0.00591426299999398,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202633216,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-12-28",
+            "target": "2017-01-09",
+            "actual": 118.989998,
+            "origin_close": 116.760002,
+            "prediction": 116.77123814526503,
+            "wall_s": 0.004797717000002422,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202633216,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2017-01-27",
+            "target": "2017-02-07",
+            "actual": 131.529999,
+            "origin_close": 121.949997,
+            "prediction": 121.97328213572882,
+            "wall_s": 0.008636835999993764,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202637312,
+            "rss_increase_bytes": 4096
+          }
+        ],
+        "aggregate": {
+          "count": 10,
+          "mae": 3.5748820189381534,
+          "rmse": 4.2820049104180455,
+          "smape_pct": 3.217972771690571,
+          "mean_wall_s": 0.012565749400002347,
+          "total_wall_s": 0.12565749400002346,
+          "mean_cpu_s": 0.014000000000000058,
+          "total_cpu_s": 0.14000000000000057,
+          "peak_rss_bytes": 202637312,
+          "mae_improvement_pct": 1.6267991934134973,
+          "win_rate_pct": 50.0,
+          "ties": 0,
+          "paired_bootstrap_improvement_95pct": [
+            -1.2414187441597446,
+            7.075685512622842
+          ]
+        }
+      },
+      "lgb_lags": {
+        "runs": [
+          {
+            "origin": "2016-05-11",
+            "target": "2016-05-20",
+            "actual": 95.220001,
+            "origin_close": 92.510002,
+            "prediction": 87.47575407902944,
+            "wall_s": 0.015073829000016303,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202649600,
+            "rss_increase_bytes": 12288
+          },
+          {
+            "origin": "2016-06-09",
+            "target": "2016-06-20",
+            "actual": 95.099998,
+            "origin_close": 99.650002,
+            "prediction": 98.34043283170922,
+            "wall_s": 0.01179409499999906,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202657792,
+            "rss_increase_bytes": 12288
+          },
+          {
+            "origin": "2016-07-08",
+            "target": "2016-07-19",
+            "actual": 99.870003,
+            "origin_close": 96.68,
+            "prediction": 95.30839509280842,
+            "wall_s": 0.012351055999999971,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202665984,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-08-05",
+            "target": "2016-08-16",
+            "actual": 109.379997,
+            "origin_close": 107.480003,
+            "prediction": 107.12288680464913,
+            "wall_s": 0.012764681000021483,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202674176,
+            "rss_increase_bytes": 12288
+          },
+          {
+            "origin": "2016-09-02",
+            "target": "2016-09-14",
+            "actual": 111.769997,
+            "origin_close": 107.730003,
+            "prediction": 105.71065467888207,
+            "wall_s": 0.01146250399997939,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202678272,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-10-03",
+            "target": "2016-10-12",
+            "actual": 117.339996,
+            "origin_close": 112.519997,
+            "prediction": 112.3721265107859,
+            "wall_s": 0.01343847900000128,
+            "cpu_s": 0.020000000000000462,
+            "peak_rss_bytes": 202682368,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-10-31",
+            "target": "2016-11-09",
+            "actual": 110.879997,
+            "origin_close": 113.540001,
+            "prediction": 112.1745860855985,
+            "wall_s": 0.013785554000008915,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202690560,
+            "rss_increase_bytes": 12288
+          },
+          {
+            "origin": "2016-11-29",
+            "target": "2016-12-08",
+            "actual": 112.120003,
+            "origin_close": 111.459999,
+            "prediction": 112.32868169126556,
+            "wall_s": 0.01841504600000121,
+            "cpu_s": 0.019999999999999574,
+            "peak_rss_bytes": 202698752,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-12-28",
+            "target": "2017-01-09",
+            "actual": 118.989998,
+            "origin_close": 116.760002,
+            "prediction": 117.16306981296253,
+            "wall_s": 0.018301153999999542,
+            "cpu_s": 0.020000000000000462,
+            "peak_rss_bytes": 202702848,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2017-01-27",
+            "target": "2017-02-07",
+            "actual": 131.529999,
+            "origin_close": 121.949997,
+            "prediction": 121.75453094398642,
+            "wall_s": 0.020545107999993206,
+            "cpu_s": 0.019999999999999574,
+            "peak_rss_bytes": 202706944,
+            "rss_increase_bytes": 8192
+          }
+        ],
+        "aggregate": {
+          "count": 10,
+          "mae": 4.193627568546937,
+          "rmse": 5.083196809511255,
+          "smape_pct": 3.9097966428540034,
+          "mean_wall_s": 0.014793150600002036,
+          "total_wall_s": 0.14793150600002036,
+          "mean_cpu_s": 0.013999999999999879,
+          "total_cpu_s": 0.1399999999999988,
+          "peak_rss_bytes": 202706944,
+          "mae_improvement_pct": -15.399771159788322,
+          "win_rate_pct": 40.0,
+          "ties": 0,
+          "paired_bootstrap_improvement_95pct": [
+            -53.63741428777764,
+            12.535176841539952
+          ]
+        }
+      },
+      "lgb_technical": {
+        "runs": [
+          {
+            "origin": "2016-05-11",
+            "target": "2016-05-20",
+            "actual": 95.220001,
+            "origin_close": 92.510002,
+            "prediction": 87.88349963935678,
+            "wall_s": 0.031415108000004466,
+            "cpu_s": 0.040000000000000036,
+            "peak_rss_bytes": 202719232,
+            "rss_increase_bytes": 16384
+          },
+          {
+            "origin": "2016-06-09",
+            "target": "2016-06-20",
+            "actual": 95.099998,
+            "origin_close": 99.650002,
+            "prediction": 100.16202745310332,
+            "wall_s": 0.03847675299999764,
+            "cpu_s": 0.040000000000000036,
+            "peak_rss_bytes": 202731520,
+            "rss_increase_bytes": 16384
+          },
+          {
+            "origin": "2016-07-08",
+            "target": "2016-07-19",
+            "actual": 99.870003,
+            "origin_close": 96.68,
+            "prediction": 96.91294285144096,
+            "wall_s": 0.03231592299999875,
+            "cpu_s": 0.03000000000000025,
+            "peak_rss_bytes": 202747904,
+            "rss_increase_bytes": 20480
+          },
+          {
+            "origin": "2016-08-05",
+            "target": "2016-08-16",
+            "actual": 109.379997,
+            "origin_close": 107.480003,
+            "prediction": 106.3393778534979,
+            "wall_s": 0.028508816999988085,
+            "cpu_s": 0.03000000000000025,
+            "peak_rss_bytes": 202752000,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-09-02",
+            "target": "2016-09-14",
+            "actual": 111.769997,
+            "origin_close": 107.730003,
+            "prediction": 103.48009520248068,
+            "wall_s": 0.03986080499998934,
+            "cpu_s": 0.040000000000000036,
+            "peak_rss_bytes": 202756096,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-10-03",
+            "target": "2016-10-12",
+            "actual": 117.339996,
+            "origin_close": 112.519997,
+            "prediction": 108.56360416604454,
+            "wall_s": 0.033642707000012706,
+            "cpu_s": 0.03999999999999915,
+            "peak_rss_bytes": 202764288,
+            "rss_increase_bytes": 12288
+          },
+          {
+            "origin": "2016-10-31",
+            "target": "2016-11-09",
+            "actual": 110.879997,
+            "origin_close": 113.540001,
+            "prediction": 109.68222025928961,
+            "wall_s": 0.04219740299998875,
+            "cpu_s": 0.05000000000000071,
+            "peak_rss_bytes": 202772480,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-11-29",
+            "target": "2016-12-08",
+            "actual": 112.120003,
+            "origin_close": 111.459999,
+            "prediction": 112.76084380089074,
+            "wall_s": 0.03982265300001586,
+            "cpu_s": 0.02999999999999936,
+            "peak_rss_bytes": 202776576,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-12-28",
+            "target": "2017-01-09",
+            "actual": 118.989998,
+            "origin_close": 116.760002,
+            "prediction": 116.13078436526321,
+            "wall_s": 0.02420370000001526,
+            "cpu_s": 0.02000000000000135,
+            "peak_rss_bytes": 202784768,
+            "rss_increase_bytes": 12288
+          },
+          {
+            "origin": "2017-01-27",
+            "target": "2017-02-07",
+            "actual": 131.529999,
+            "origin_close": 121.949997,
+            "prediction": 122.27377733705559,
+            "wall_s": 0.04597407299999645,
+            "cpu_s": 0.049999999999998934,
+            "peak_rss_bytes": 202960896,
+            "rss_increase_bytes": 180224
+          }
+        ],
+        "aggregate": {
+          "count": 10,
+          "mae": 4.941655657956479,
+          "rmse": 5.821370779172288,
+          "smape_pct": 4.587759513686742,
+          "mean_wall_s": 0.03564179420000073,
+          "total_wall_s": 0.3564179420000073,
+          "mean_cpu_s": 0.03700000000000001,
+          "total_cpu_s": 0.3700000000000001,
+          "peak_rss_bytes": 202960896,
+          "mae_improvement_pct": -35.9839238838856,
+          "win_rate_pct": 40.0,
+          "ties": 0,
+          "paired_bootstrap_improvement_95pct": [
+            -79.25278954652087,
+            -2.827020217294586
+          ]
+        }
+      }
+    },
+    "20": {
+      "naive": {
+        "runs": [
+          {
+            "origin": "2016-04-13",
+            "target": "2016-05-11",
+            "actual": 92.510002,
+            "origin_close": 112.040001,
+            "prediction": 112.040001,
+            "wall_s": 0.0010902769999745487,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202960896,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-05-11",
+            "target": "2016-06-09",
+            "actual": 99.650002,
+            "origin_close": 92.510002,
+            "prediction": 92.510002,
+            "wall_s": 0.0005671069999948486,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202960896,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-06-09",
+            "target": "2016-07-08",
+            "actual": 96.68,
+            "origin_close": 99.650002,
+            "prediction": 99.650002,
+            "wall_s": 0.0008664540000040688,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202960896,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-07-08",
+            "target": "2016-08-05",
+            "actual": 107.480003,
+            "origin_close": 96.68,
+            "prediction": 96.68,
+            "wall_s": 0.00023443399999223402,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202960896,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-08-05",
+            "target": "2016-09-02",
+            "actual": 107.730003,
+            "origin_close": 107.480003,
+            "prediction": 107.480003,
+            "wall_s": 0.0006256689999872833,
+            "cpu_s": 0.010000000000000675,
+            "peak_rss_bytes": 202960896,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-09-02",
+            "target": "2016-10-03",
+            "actual": 112.519997,
+            "origin_close": 107.730003,
+            "prediction": 107.730003,
+            "wall_s": 0.00048352999999679014,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202969088,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-10-03",
+            "target": "2016-10-31",
+            "actual": 113.540001,
+            "origin_close": 112.519997,
+            "prediction": 112.519997,
+            "wall_s": 0.0003091970000070887,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202973184,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2016-10-31",
+            "target": "2016-11-29",
+            "actual": 111.459999,
+            "origin_close": 113.540001,
+            "prediction": 113.540001,
+            "wall_s": 0.0003326080000078946,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202973184,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-11-29",
+            "target": "2016-12-28",
+            "actual": 116.760002,
+            "origin_close": 111.459999,
+            "prediction": 111.459999,
+            "wall_s": 0.0017118460000062896,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202977280,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-12-28",
+            "target": "2017-01-27",
+            "actual": 121.949997,
+            "origin_close": 116.760002,
+            "prediction": 116.760002,
+            "wall_s": 0.0004261140000210162,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202977280,
+            "rss_increase_bytes": 0
+          }
+        ],
+        "aggregate": {
+          "count": 10,
+          "mae": 5.907000200000001,
+          "rmse": 8.00787660069824,
+          "smape_pct": 5.645859189734823,
+          "mean_wall_s": 0.0006647235999992062,
+          "total_wall_s": 0.006647235999992063,
+          "mean_cpu_s": 0.0010000000000000675,
+          "total_cpu_s": 0.010000000000000675,
+          "peak_rss_bytes": 202977280
+        }
+      },
+      "arima_css": {
+        "runs": [
+          {
+            "origin": "2016-04-13",
+            "target": "2016-05-11",
+            "actual": 92.510002,
+            "origin_close": 112.040001,
+            "prediction": 111.41478681377883,
+            "wall_s": 0.015467017000020178,
+            "cpu_s": 0.019999999999999574,
+            "peak_rss_bytes": 202981376,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2016-05-11",
+            "target": "2016-06-09",
+            "actual": 99.650002,
+            "origin_close": 92.510002,
+            "prediction": 94.00212150915225,
+            "wall_s": 0.006180174999997234,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202981376,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-06-09",
+            "target": "2016-07-08",
+            "actual": 96.68,
+            "origin_close": 99.650002,
+            "prediction": 99.81022561881123,
+            "wall_s": 0.007747928000014781,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202981376,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-07-08",
+            "target": "2016-08-05",
+            "actual": 107.480003,
+            "origin_close": 96.68,
+            "prediction": 97.0062682271342,
+            "wall_s": 0.010507025999999087,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202985472,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2016-08-05",
+            "target": "2016-09-02",
+            "actual": 107.730003,
+            "origin_close": 107.480003,
+            "prediction": 107.44998714519399,
+            "wall_s": 0.04013946000000601,
+            "cpu_s": 0.03000000000000025,
+            "peak_rss_bytes": 202989568,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2016-09-02",
+            "target": "2016-10-03",
+            "actual": 112.519997,
+            "origin_close": 107.730003,
+            "prediction": 107.61886868274378,
+            "wall_s": 0.018344790000014655,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202989568,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2016-10-03",
+            "target": "2016-10-31",
+            "actual": 113.540001,
+            "origin_close": 112.519997,
+            "prediction": 112.45734372541129,
+            "wall_s": 0.009243017000017062,
+            "cpu_s": 0.0,
+            "peak_rss_bytes": 202989568,
+            "rss_increase_bytes": 0
+          },
+          {
+            "origin": "2016-10-31",
+            "target": "2016-11-29",
+            "actual": 111.459999,
+            "origin_close": 113.540001,
+            "prediction": 113.53969966370751,
+            "wall_s": 0.0334684389999893,
+            "cpu_s": 0.03999999999999915,
+            "peak_rss_bytes": 202993664,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2016-11-29",
+            "target": "2016-12-28",
+            "actual": 116.760002,
+            "origin_close": 111.459999,
+            "prediction": 111.45174532415024,
+            "wall_s": 0.05659120599997891,
+            "cpu_s": 0.0600000000000005,
+            "peak_rss_bytes": 202997760,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-12-28",
+            "target": "2017-01-27",
+            "actual": 121.949997,
+            "origin_close": 116.760002,
+            "prediction": 116.76800258866957,
+            "wall_s": 0.007876001999989057,
+            "cpu_s": 0.009999999999999787,
+            "peak_rss_bytes": 202993664,
+            "rss_increase_bytes": 0
+          }
+        ],
+        "aggregate": {
+          "count": 10,
+          "mae": 5.699037889384225,
+          "rmse": 7.7033388846197335,
+          "smape_pct": 5.431737078051541,
+          "mean_wall_s": 0.02055650600000263,
+          "total_wall_s": 0.20556506000002628,
+          "mean_cpu_s": 0.01899999999999986,
+          "total_cpu_s": 0.18999999999999861,
+          "peak_rss_bytes": 202997760,
+          "mae_improvement_pct": 3.520607814026755,
+          "win_rate_pct": 50.0,
+          "ties": 0,
+          "paired_bootstrap_improvement_95pct": [
+            -1.1269107256039335,
+            9.004533369110217
+          ]
+        }
+      },
+      "lgb_lags": {
+        "runs": [
+          {
+            "origin": "2016-04-13",
+            "target": "2016-05-11",
+            "actual": 92.510002,
+            "origin_close": 112.040001,
+            "prediction": 112.62405687261226,
+            "wall_s": 0.01859486800000809,
+            "cpu_s": 0.019999999999999574,
+            "peak_rss_bytes": 203005952,
+            "rss_increase_bytes": 12288
+          },
+          {
+            "origin": "2016-05-11",
+            "target": "2016-06-09",
+            "actual": 99.650002,
+            "origin_close": 92.510002,
+            "prediction": 91.82490085944778,
+            "wall_s": 0.029864123999999492,
+            "cpu_s": 0.03000000000000025,
+            "peak_rss_bytes": 203014144,
+            "rss_increase_bytes": 12288
+          },
+          {
+            "origin": "2016-06-09",
+            "target": "2016-07-08",
+            "actual": 96.68,
+            "origin_close": 99.650002,
+            "prediction": 95.9827261958981,
+            "wall_s": 0.015086378999995986,
+            "cpu_s": 0.020000000000000462,
+            "peak_rss_bytes": 203022336,
+            "rss_increase_bytes": 12288
+          },
+          {
+            "origin": "2016-07-08",
+            "target": "2016-08-05",
+            "actual": 107.480003,
+            "origin_close": 96.68,
+            "prediction": 94.39712606286393,
+            "wall_s": 0.023025203999992527,
+            "cpu_s": 0.019999999999999574,
+            "peak_rss_bytes": 203030528,
+            "rss_increase_bytes": 12288
+          },
+          {
+            "origin": "2016-08-05",
+            "target": "2016-09-02",
+            "actual": 107.730003,
+            "origin_close": 107.480003,
+            "prediction": 107.13243512257289,
+            "wall_s": 0.02771867900000302,
+            "cpu_s": 0.020000000000000462,
+            "peak_rss_bytes": 203034624,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-09-02",
+            "target": "2016-10-03",
+            "actual": 112.519997,
+            "origin_close": 107.730003,
+            "prediction": 102.80105533598214,
+            "wall_s": 0.014352243000018916,
+            "cpu_s": 0.019999999999999574,
+            "peak_rss_bytes": 203038720,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-10-03",
+            "target": "2016-10-31",
+            "actual": 113.540001,
+            "origin_close": 112.519997,
+            "prediction": 116.32064334345797,
+            "wall_s": 0.02787821000001145,
+            "cpu_s": 0.03000000000000025,
+            "peak_rss_bytes": 203042816,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-10-31",
+            "target": "2016-11-29",
+            "actual": 111.459999,
+            "origin_close": 113.540001,
+            "prediction": 111.64211427930036,
+            "wall_s": 0.051773863999983405,
+            "cpu_s": 0.0600000000000005,
+            "peak_rss_bytes": 203042816,
+            "rss_increase_bytes": 4096
+          },
+          {
+            "origin": "2016-11-29",
+            "target": "2016-12-28",
+            "actual": 116.760002,
+            "origin_close": 111.459999,
+            "prediction": 109.91456958888651,
+            "wall_s": 0.02101003999999307,
+            "cpu_s": 0.019999999999999574,
+            "peak_rss_bytes": 203051008,
+            "rss_increase_bytes": 12288
+          },
+          {
+            "origin": "2016-12-28",
+            "target": "2017-01-27",
+            "actual": 121.949997,
+            "origin_close": 116.760002,
+            "prediction": 118.0793958231662,
+            "wall_s": 0.0325404669999898,
+            "cpu_s": 0.019999999999999574,
+            "peak_rss_bytes": 203059200,
+            "rss_increase_bytes": 12288
+          }
+        ],
+        "aggregate": {
+          "count": 10,
+          "mae": 6.571460750655305,
+          "rmse": 8.95475751546402,
+          "smape_pct": 6.290048487282827,
+          "mean_wall_s": 0.026184407799999577,
+          "total_wall_s": 0.26184407799999576,
+          "mean_cpu_s": 0.025999999999999978,
+          "total_cpu_s": 0.2599999999999998,
+          "peak_rss_bytes": 203059200,
+          "mae_improvement_pct": -11.248696938512115,
+          "win_rate_pct": 30.0,
+          "ties": 0,
+          "paired_bootstrap_improvement_95pct": [
+            -39.954659427760916,
+            12.65863002996165
+          ]
+        }
+      },
+      "lgb_technical": {
+        "runs": [
+          {
+            "origin": "2016-04-13",
+            "target": "2016-05-11",
+            "actual": 92.510002,
+            "origin_close": 112.040001,
+            "prediction": 112.72745680497644,
+            "wall_s": 0.049558453000003055,
+            "cpu_s": 0.05000000000000071,
+            "peak_rss_bytes": 203063296,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-05-11",
+            "target": "2016-06-09",
+            "actual": 99.650002,
+            "origin_close": 92.510002,
+            "prediction": 86.8120173242514,
+            "wall_s": 0.05358920099999409,
+            "cpu_s": 0.04999999999999982,
+            "peak_rss_bytes": 203075584,
+            "rss_increase_bytes": 16384
+          },
+          {
+            "origin": "2016-06-09",
+            "target": "2016-07-08",
+            "actual": 96.68,
+            "origin_close": 99.650002,
+            "prediction": 101.93154168395546,
+            "wall_s": 0.03348332100000562,
+            "cpu_s": 0.03999999999999915,
+            "peak_rss_bytes": 203087872,
+            "rss_increase_bytes": 16384
+          },
+          {
+            "origin": "2016-07-08",
+            "target": "2016-08-05",
+            "actual": 107.480003,
+            "origin_close": 96.68,
+            "prediction": 94.72697556343756,
+            "wall_s": 0.0324183329999812,
+            "cpu_s": 0.03000000000000025,
+            "peak_rss_bytes": 203091968,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-08-05",
+            "target": "2016-09-02",
+            "actual": 107.730003,
+            "origin_close": 107.480003,
+            "prediction": 102.61271783029268,
+            "wall_s": 0.03289421099998435,
+            "cpu_s": 0.040000000000000036,
+            "peak_rss_bytes": 203100160,
+            "rss_increase_bytes": 12288
+          },
+          {
+            "origin": "2016-09-02",
+            "target": "2016-10-03",
+            "actual": 112.519997,
+            "origin_close": 107.730003,
+            "prediction": 102.42742991442418,
+            "wall_s": 0.032118440000004966,
+            "cpu_s": 0.03000000000000025,
+            "peak_rss_bytes": 203104256,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-10-03",
+            "target": "2016-10-31",
+            "actual": 113.540001,
+            "origin_close": 112.519997,
+            "prediction": 108.31529810154835,
+            "wall_s": 0.053776765000009163,
+            "cpu_s": 0.04999999999999982,
+            "peak_rss_bytes": 203112448,
+            "rss_increase_bytes": 12288
+          },
+          {
+            "origin": "2016-10-31",
+            "target": "2016-11-29",
+            "actual": 111.459999,
+            "origin_close": 113.540001,
+            "prediction": 108.68214158333843,
+            "wall_s": 0.06167840500000921,
+            "cpu_s": 0.0600000000000005,
+            "peak_rss_bytes": 203116544,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-11-29",
+            "target": "2016-12-28",
+            "actual": 116.760002,
+            "origin_close": 111.459999,
+            "prediction": 110.61957807409033,
+            "wall_s": 0.03300365199999078,
+            "cpu_s": 0.02999999999999936,
+            "peak_rss_bytes": 203120640,
+            "rss_increase_bytes": 8192
+          },
+          {
+            "origin": "2016-12-28",
+            "target": "2017-01-27",
+            "actual": 121.949997,
+            "origin_close": 116.760002,
+            "prediction": 116.11010304151864,
+            "wall_s": 0.031476324000010436,
+            "cpu_s": 0.03000000000000025,
+            "peak_rss_bytes": 203120640,
+            "rss_increase_bytes": 4096
+          }
+        ],
+        "aggregate": {
+          "count": 10,
+          "mae": 8.62527390560303,
+          "rmse": 9.99323484016859,
+          "smape_pct": 8.31710622329888,
+          "mean_wall_s": 0.041399710499999284,
+          "total_wall_s": 0.41399710499999287,
+          "mean_cpu_s": 0.041000000000000016,
+          "total_cpu_s": 0.41000000000000014,
+          "peak_rss_bytes": 203120640,
+          "mae_improvement_pct": -46.017836694893454,
+          "win_rate_pct": 0.0,
+          "ties": 0,
+          "paired_bootstrap_improvement_95pct": [
+            -118.25514578691612,
+            -19.23693673685202
+          ]
+        }
+      }
+    }
+  },
+  "settings": {
+    "models": [
+      "naive",
+      "arima_css",
+      "lgb_lags",
+      "lgb_technical"
+    ],
+    "horizons": [
+      1,
+      5,
+      7,
+      20
+    ],
+    "min_train": 252,
+    "step": 20,
+    "origins": 10
+  },
+  "limitation": "Snapshot revisions and constituent selection can introduce hindsight. New sealed holdout required.",
+  "data_source": "existing cached legacy AAPL CSV; no new provider acquisition",
+  "data_sha256": "24c7604edfd5afe862ddb9f9535e2fd7351f43711bfc442bca52055e15e37bcd",
+  "first": "2015-02-17",
+  "last": "2017-02-16",
+  "validation_status": "implementation replay on previously used data, not a new holdout",
+  "environment": {
+    "python": "3.12.16",
+    "pandas": "2.2.3"
+  }
+}

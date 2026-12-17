@@ -1,0 +1,252 @@
+{
+  "seed": 20261215,
+  "draws": 10000,
+  "scope": "cached AAPL 2015-2017 seven-session path MAE",
+  "model_rerun": false,
+  "sha256": {
+    "naive": "8a7a7ade783be5a615ec20dc512fb17aebe032def564b19a1f07c1604f3a3706",
+    "arima": "3f1c22c706107cc38a518a84ab0ccec782b5b3c8f2572aa10bc253142a49324c",
+    "lightgbm": "1637c95b034a32c257e36bb0749cbb78200682a9260f789980d6fb6540af6d15",
+    "dlinear": "d31da207025ce2ea4c5aedbf8f6c4a4fe9c55b270c598ebf31a45d96635c7204",
+    "chronos_bolt": "31fe69c972cb03b5446ac8822f377536fe8980864bc1909b057a995b54ce67f9",
+    "simons_25m": "521a8327e123d2e870d95925ae3afdf3d26433194ae03b034070b2e40a98f340"
+  },
+  "results": {
+    "arima": {
+      "1": {
+        "origins": 20,
+        "mae": 1.9960524555461525,
+        "naive_mae": 1.9944286714285728,
+        "improvement_pct": -0.0814160035323086,
+        "win_rate_pct": 75.0,
+        "ties": 0,
+        "block_length": 1,
+        "paired_block_bootstrap_95pct": [
+          -3.2392258834979386,
+          2.82056253994487
+        ],
+        "error_gate_pass": false,
+        "production_promotion": false
+      },
+      "3": {
+        "origins": 20,
+        "mae": 1.9960524555461525,
+        "naive_mae": 1.9944286714285728,
+        "improvement_pct": -0.0814160035323086,
+        "win_rate_pct": 75.0,
+        "ties": 0,
+        "block_length": 3,
+        "paired_block_bootstrap_95pct": [
+          -1.1555235819761427,
+          1.9962131359739828
+        ],
+        "error_gate_pass": false,
+        "production_promotion": false
+      },
+      "5": {
+        "origins": 20,
+        "mae": 1.9960524555461525,
+        "naive_mae": 1.9944286714285728,
+        "improvement_pct": -0.0814160035323086,
+        "win_rate_pct": 75.0,
+        "ties": 0,
+        "block_length": 5,
+        "paired_block_bootstrap_95pct": [
+          -0.5696741119098242,
+          1.7691526249056013
+        ],
+        "error_gate_pass": false,
+        "production_promotion": false
+      }
+    },
+    "lightgbm": {
+      "1": {
+        "origins": 20,
+        "mae": 2.541022524872069,
+        "naive_mae": 1.9944286714285728,
+        "improvement_pct": -27.40603668979451,
+        "win_rate_pct": 35.0,
+        "ties": 0,
+        "block_length": 1,
+        "paired_block_bootstrap_95pct": [
+          -54.73011541790432,
+          -8.314072586555376
+        ],
+        "error_gate_pass": false,
+        "production_promotion": false
+      },
+      "3": {
+        "origins": 20,
+        "mae": 2.541022524872069,
+        "naive_mae": 1.9944286714285728,
+        "improvement_pct": -27.40603668979451,
+        "win_rate_pct": 35.0,
+        "ties": 0,
+        "block_length": 3,
+        "paired_block_bootstrap_95pct": [
+          -52.02503464597002,
+          -4.186021574375225
+        ],
+        "error_gate_pass": false,
+        "production_promotion": false
+      },
+      "5": {
+        "origins": 20,
+        "mae": 2.541022524872069,
+        "naive_mae": 1.9944286714285728,
+        "improvement_pct": -27.40603668979451,
+        "win_rate_pct": 35.0,
+        "ties": 0,
+        "block_length": 5,
+        "paired_block_bootstrap_95pct": [
+          -42.2703667838115,
+          -5.019975784337238
+        ],
+        "error_gate_pass": false,
+        "production_promotion": false
+      }
+    },
+    "dlinear": {
+      "1": {
+        "origins": 20,
+        "mae": 3.7499895408696444,
+        "naive_mae": 1.9944286714285728,
+        "improvement_pct": -88.02324668666117,
+        "win_rate_pct": 15.0,
+        "ties": 0,
+        "block_length": 1,
+        "paired_block_bootstrap_95pct": [
+          -156.01948765824648,
+          -44.341377736341244
+        ],
+        "error_gate_pass": false,
+        "production_promotion": false
+      },
+      "3": {
+        "origins": 20,
+        "mae": 3.7499895408696444,
+        "naive_mae": 1.9944286714285728,
+        "improvement_pct": -88.02324668666117,
+        "win_rate_pct": 15.0,
+        "ties": 0,
+        "block_length": 3,
+        "paired_block_bootstrap_95pct": [
+          -139.533410437152,
+          -29.760923368572005
+        ],
+        "error_gate_pass": false,
+        "production_promotion": false
+      },
+      "5": {
+        "origins": 20,
+        "mae": 3.7499895408696444,
+        "naive_mae": 1.9944286714285728,
+        "improvement_pct": -88.02324668666117,
+        "win_rate_pct": 15.0,
+        "ties": 0,
+        "block_length": 5,
+        "paired_block_bootstrap_95pct": [
+          -109.94910058426272,
+          -26.31039180032797
+        ],
+        "error_gate_pass": false,
+        "production_promotion": false
+      }
+    },
+    "chronos_bolt": {
+      "1": {
+        "origins": 20,
+        "mae": 2.0937887431954523,
+        "naive_mae": 1.9944286714285728,
+        "improvement_pct": -4.981881437540192,
+        "win_rate_pct": 45.0,
+        "ties": 0,
+        "block_length": 1,
+        "paired_block_bootstrap_95pct": [
+          -23.336038997036372,
+          10.153187553020596
+        ],
+        "error_gate_pass": false,
+        "production_promotion": false
+      },
+      "3": {
+        "origins": 20,
+        "mae": 2.0937887431954523,
+        "naive_mae": 1.9944286714285728,
+        "improvement_pct": -4.981881437540192,
+        "win_rate_pct": 45.0,
+        "ties": 0,
+        "block_length": 3,
+        "paired_block_bootstrap_95pct": [
+          -22.47988834289246,
+          7.6525134708042915
+        ],
+        "error_gate_pass": false,
+        "production_promotion": false
+      },
+      "5": {
+        "origins": 20,
+        "mae": 2.0937887431954523,
+        "naive_mae": 1.9944286714285728,
+        "improvement_pct": -4.981881437540192,
+        "win_rate_pct": 45.0,
+        "ties": 0,
+        "block_length": 5,
+        "paired_block_bootstrap_95pct": [
+          -23.87729830843299,
+          8.60000221220264
+        ],
+        "error_gate_pass": false,
+        "production_promotion": false
+      }
+    },
+    "simons_25m": {
+      "1": {
+        "origins": 20,
+        "mae": 1.9350732138113842,
+        "naive_mae": 1.9944286714285728,
+        "improvement_pct": 2.976063193810452,
+        "win_rate_pct": 65.0,
+        "ties": 0,
+        "block_length": 1,
+        "paired_block_bootstrap_95pct": [
+          0.5701682935777062,
+          5.9613765022742085
+        ],
+        "error_gate_pass": false,
+        "production_promotion": false
+      },
+      "3": {
+        "origins": 20,
+        "mae": 1.9350732138113842,
+        "naive_mae": 1.9944286714285728,
+        "improvement_pct": 2.976063193810452,
+        "win_rate_pct": 65.0,
+        "ties": 0,
+        "block_length": 3,
+        "paired_block_bootstrap_95pct": [
+          0.6699811897778085,
+          4.775835546725369
+        ],
+        "error_gate_pass": false,
+        "production_promotion": false
+      },
+      "5": {
+        "origins": 20,
+        "mae": 1.9350732138113842,
+        "naive_mae": 1.9944286714285728,
+        "improvement_pct": 2.976063193810452,
+        "win_rate_pct": 65.0,
+        "ties": 0,
+        "block_length": 5,
+        "paired_block_bootstrap_95pct": [
+          1.7203457044079808,
+          4.438985748716186
+        ],
+        "error_gate_pass": false,
+        "production_promotion": false
+      }
+    }
+  },
+  "limitation": "Post-hoc analysis of 20 windows; no new holdout, multi-asset evidence or pretraining-overlap clearance."
+}

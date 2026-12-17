@@ -60,3 +60,7 @@
 *.tar
 *.tar.gz
 *.tgz
+
+# Private provider snapshots and full research replay output
+research_snapshots/
+research_outputs/
