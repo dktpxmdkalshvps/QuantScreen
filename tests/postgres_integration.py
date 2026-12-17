@@ -144,28 +144,20 @@ def api(engine):
         with engine.connect() as conn:
             keys = conn.execute(text("select distinct theme_key from theme_snapshots order by 1")).scalars().all()
         for key in keys:
-            snapshots = get(f"/api/themes/{key}/snapshots/latest")
             theme = wrapped(f"/theme/{key}")
-            require(bool(snapshots) and theme["theme"] == key, "Theme missing")
-            require(theme["totalCount"] == theme["filteredCount"] == len(snapshots), "Theme count mismatch")
-            require([s["ticker"] for s in theme["stocks"]] == [s["ticker"] for s in snapshots],
-                    "Theme response does not match DB snapshots")
-            require(all(s["source"] == "portfolio_seed" for s in theme["stocks"]), "Theme fallback detected")
+            require(theme["stocks"] == [] and theme["dataStatus"] == "unavailable",
+                    "Seed theme must not be published")
         banner = wrapped("/market/banner")
-        require(bool(banner["indices"]) and bool(banner["exchangeRates"]), "Banner missing")
-        calendar = wrapped("/market/calendar?days=10")
-        require(len(calendar) == 10 and all(e["type"] in {"earnings", "economic", "holiday", "fomc"}
-                and e["importance"] in {"low", "medium", "high"} for e in calendar), "Calendar contract failed")
-        detail = wrapped("/stocks/NVDA?period=1y")
-        require(detail["ticker"] == "NVDA" and detail["name"] == "NVIDIA Corporation"
-                and bool(detail["chartData"]), "Stock detail contract failed")
-        technical = wrapped("/analysis/NVDA/technical?period=1y")
-        require(technical["ticker"] == "NVDA" and bool(technical["data"]), "Technical contract failed")
-        forecast = wrapped("/analysis/NVDA/forecast?model=both&days=7")
-        for model in ("prophet", "arima"):
-            require(len(forecast[model]["forecast"]) == 7, "Forecast sample shape mismatch")
-        require(client.get("/analysis/NVDA/forecast?days=0").status_code == 422, "Invalid horizon accepted")
-    print("FastAPI contract checks passed (sample forecast only)")
+        require(banner["indices"] == [] and banner["lastUpdated"] is None,
+                "Fabricated banner or timestamp")
+        require(wrapped("/market/calendar?days=10") == [], "Seed calendar published")
+        for path in ("/stocks/NVDA?period=1y", "/analysis/NVDA/technical?period=1y",
+                     "/analysis/NVDA/forecast?model=both&days=7"):
+            require(client.get(path).status_code == 503, "Unverified data published")
+        require(client.get("/analysis/NVDA/forecast?days=0").status_code == 422,
+                "Invalid horizon accepted")
+    print("FastAPI contracts passed: seed data excluded from public endpoints")
+
 
 
 def main():
