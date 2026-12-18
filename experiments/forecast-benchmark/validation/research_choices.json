@@ -18,5 +18,7 @@
   "power_status": "NOT_CALIBRATED_FOR_CANDIDATE_MODELS",
   "next_gate": "deploy and verify runtime containment; calibrate daily paired candidate losses and supplier sensitivity; freeze protocol before a new final holdout",
   "pilot_summary": "validation/daily_pilot_summary.json",
-  "provider_equivalence": "UNTESTED; Tiingo key unavailable"
+  "provider_equivalence": "UNTESTED; Tiingo key unavailable",
+  "next_pilot_panel": "QQQ/AAPL/MSFT/NVDA/KO; KO is an external NYSE consumer-staples comparator",
+  "next_pilot_status": "CONFIGURED_NOT_ACQUIRED_OR_EVALUATED"
 }
