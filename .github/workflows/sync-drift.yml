@@ -1,0 +1,37 @@
+name: Sync drift
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 21 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: QuantScreen
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: dktpxmdkalshvps/QS_front
+          ref: main
+          path: QS_front
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: dktpxmdkalshvps/QS_render
+          ref: main
+          path: QS_render
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare committed snapshots without applying changes
+        working-directory: QuantScreen
+        run: python scripts/check_sync_drift.py --format github

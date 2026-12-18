@@ -4,7 +4,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import re
 import subprocess
 import tempfile
 
@@ -62,16 +61,18 @@ def sha(data): return hashlib.sha256(data).hexdigest()
 def content_sha(data): return hashlib.sha256(data.replace(b'\r\n',b'\n')).hexdigest()
 
 
-def committed_files(root):
+def committed_files(root, area=None, include=included, strict=True):
     files={}
-    for entry in git(root,'ls-tree','-rz','HEAD').split(b'\0'):
+    paths=('--',area) if area else ()
+    for entry in git(root,'ls-tree','-rz','--full-tree','HEAD',*paths).split(b'\0'):
         if not entry: continue
         metadata,name=entry.split(b'\t',1)
         mode,kind,blob=metadata.decode().split()
         name=name.decode()
-        if not included(name): continue
+        if not include(name): continue
         if mode not in {'100644','100755'} or kind!='blob':
-            raise ValueError('Unsupported symlink/submodule entry')
+            if strict: raise ValueError('Unsupported symlink/submodule entry')
+            continue
         files[name]=(mode,git(root,'cat-file','blob',blob))
     return files
 
@@ -169,3 +170,4 @@ def main():
     print(json.dumps({'mode':'apply' if a.apply else 'dry-run','plan':plan},indent=2))
 
 if __name__=='__main__': main()
+

@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from sync_snapshot import committed_files, identity, load_allow  # noqa: E402
+from sync_snapshot import committed_files, identity, load_allow, git  # noqa: E402
 
 AREAS = (
     ('frontend', 'QS_front', 'QS_FRONT_PATH'),
@@ -42,28 +42,12 @@ def normalize(data: bytes) -> bytes:
 
 
 def tracked_files(root: Path, area: str) -> dict[str, bytes]:
-    listing = subprocess.check_output(
-        ['git', '-C', str(root), 'ls-tree', '-r', '-z', '--full-tree', 'HEAD', '--', area],
-        stderr=subprocess.DEVNULL,
-    )
-    files: dict[str, bytes] = {}
-    for entry in listing.split(b'\0'):
-        if not entry:
-            continue
-        meta, name = entry.split(b'\t', 1)
-        mode, kind, blob = meta.decode().split()
-        if mode not in {'100644', '100755'} or kind != 'blob':
-            continue
-        files[name.decode()] = subprocess.check_output(
-            ['git', '-C', str(root), 'cat-file', 'blob', blob], stderr=subprocess.DEVNULL
-        )
-    return files
+    return {name: data for name, (_, data) in
+            committed_files(root, area, include=lambda _: True, strict=False).items()}
 
 
 def all_tracked(root: Path) -> list[str]:
-    listing = subprocess.check_output(
-        ['git', '-C', str(root), 'ls-tree', '-r', '-z', '--name-only', 'HEAD'], stderr=subprocess.DEVNULL)
-    return [name.decode() for name in listing.split(b'\0') if name]
+    return git(root, 'ls-tree', '-r', '-z', '--name-only', 'HEAD').decode().split('\0')[:-1]
 
 
 def nested_duplicates(root: Path) -> list[str]:
@@ -72,9 +56,7 @@ def nested_duplicates(root: Path) -> list[str]:
 
 
 def head_sha(root: Path) -> str:
-    return subprocess.check_output(
-        ['git', '-C', str(root), 'rev-parse', '--short=7', 'HEAD'], stderr=subprocess.DEVNULL
-    ).decode().strip()
+    return git(root, 'rev-parse', '--short=7', 'HEAD').decode().strip()
 
 
 def compare(root: Path, allow_path: Path = ALLOW_FILE) -> dict:
@@ -195,3 +177,4 @@ def main() -> int:
 
 if __name__ == '__main__':
     sys.exit(main())
+

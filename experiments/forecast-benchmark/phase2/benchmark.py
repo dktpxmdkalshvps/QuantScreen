@@ -6,13 +6,13 @@ import argparse
 import hashlib
 import json
 import sys
-import threading
-import time
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from measurement import measure
 
 import numpy as np
 import pandas as pd
-import psutil
 from pandas.tseries.holiday import (
     AbstractHolidayCalendar, Easter, Holiday, MO, TH, nearest_workday,
     sunday_to_monday,
@@ -212,32 +212,10 @@ def predict(model: str, data: pd.DataFrame, features: pd.DataFrame,
 
 def measured_prediction(model: str, data: pd.DataFrame, features: pd.DataFrame,
                         origin_position: int, horizon: int) -> dict:
-    process = psutil.Process()
-    baseline = process.memory_info().rss
-    peak = [baseline]
-    stop = threading.Event()
-
-    def sample() -> None:
-        while not stop.wait(0.01):
-            peak[0] = max(peak[0], process.memory_info().rss)
-
-    monitor = threading.Thread(target=sample, daemon=True)
-    cpu_before = process.cpu_times()
-    start = time.perf_counter()
-    monitor.start()
-    try:
-        prediction = predict(model, data, features, origin_position, horizon)
-    finally:
-        stop.set()
-        monitor.join()
-    wall = time.perf_counter() - start
-    cpu_after = process.cpu_times()
-    peak[0] = max(peak[0], process.memory_info().rss)
+    prediction, resources = measure(predict, model, data, features, origin_position, horizon)
     if not np.isfinite(prediction) or prediction <= 0:
         raise ValueError(f"{model}: invalid prediction")
-    return {"prediction": prediction, "wall_s": wall,
-            "cpu_s": (cpu_after.user + cpu_after.system) - (cpu_before.user + cpu_before.system),
-            "peak_rss_bytes": peak[0], "rss_increase_bytes": max(0, peak[0] - baseline)}
+    return {"prediction": prediction, **resources}
 
 
 def summarize(rows: list[dict], naive: list[dict] | None, seed: int) -> dict:
@@ -330,3 +308,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
