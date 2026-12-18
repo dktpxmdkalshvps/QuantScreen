@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import pandas_market_calendars as mcal
 from design import daily_pairs, eligible_origins, ridge_predict
-SYMBOLS=('QQQ','AAPL','MSFT','NVDA','KO')
+SYMBOLS=('SPY','IWM','AAPL','MSFT','NVDA','KO')
 HORIZONS=(1,5,7,20)
 
 

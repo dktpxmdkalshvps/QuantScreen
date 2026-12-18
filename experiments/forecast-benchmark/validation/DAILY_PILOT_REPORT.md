@@ -64,3 +64,7 @@ python experiments/forecast-benchmark/validation/provider_check.py \
 ## 7종목 확장 재실행 완료 — 2026-12-18
 
 위 5종목 구성 제안 이후 사용자가 1~4차 전체 재실행을 요청해 SPY·QQQ·IWM·AAPL·MSFT·NVDA·KO 7종목으로 확대 실행했다. 일별 파일럿도 같은 7종목으로 완료했으며 기존 4종목 결과는 유지했다. 새 결과와 데이터 vintage 차이는 [통합 재실험 보고서](../../rerun-2026-12-18/REPORT.md), 집계는 [pilot/summary.json](../../rerun-2026-12-18/pilot/summary.json)을 확인한다.
+
+## 현재 실험군: QQQ 제외 6종목 재실행 완료 — 2026-12-18
+
+사용자 지시에 따라 QQQ를 제외하고 SPY·IWM·AAPL·MSFT·NVDA·KO 6종목으로 1~4차 및 일별 파일럿을 모두 다시 실행했다. 새 기본 파일럿 패널도 이 6종목이다. 이전 7종목 기록은 보존했다. [새 통합 보고서](../../rerun-2026-12-18-no-qqq/REPORT.md), [새 일별 집계](../../rerun-2026-12-18-no-qqq/pilot/summary.json)를 확인한다.

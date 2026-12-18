@@ -1,0 +1,113 @@
+{
+  "phase1_original_naive.json": {
+    "runs": 20,
+    "max_mae_difference": 0.0
+  },
+  "phase1_expanded_naive.json": {
+    "runs": 120,
+    "max_mae_difference": 0.0
+  },
+  "phase1_original_arima.json": {
+    "runs": 20,
+    "max_mae_difference": 0.0
+  },
+  "phase1_expanded_arima.json": {
+    "runs": 120,
+    "max_mae_difference": 0.0
+  },
+  "phase1_original_lightgbm.json": {
+    "runs": 20,
+    "max_mae_difference": 0.0
+  },
+  "phase1_expanded_lightgbm.json": {
+    "runs": 120,
+    "max_mae_difference": 0.0
+  },
+  "phase2_naive.json": {
+    "asset_horizon_cells": 24,
+    "max_prediction_difference": 0.0
+  },
+  "phase2_drift.json": {
+    "asset_horizon_cells": 24,
+    "max_prediction_difference": 0.0
+  },
+  "phase2_arima_css.json": {
+    "asset_horizon_cells": 24,
+    "max_prediction_difference": 0.0
+  },
+  "phase2_lgb_lags.json": {
+    "asset_horizon_cells": 24,
+    "max_prediction_difference": 0.0
+  },
+  "phase2_lgb_technical.json": {
+    "asset_horizon_cells": 24,
+    "max_prediction_difference": 0.0
+  },
+  "phase3": {
+    "max_prediction_difference": 0.0,
+    "pooled_asset_count": 6
+  },
+  "phase4_original_naive.json": {
+    "runs": 20,
+    "max_mae_difference": 0.0
+  },
+  "phase4_expanded_naive.json": {
+    "runs": 120,
+    "max_mae_difference": 0.0
+  },
+  "phase4_original_arima.json": {
+    "runs": 20,
+    "max_mae_difference": 0.0
+  },
+  "phase4_expanded_arima.json": {
+    "runs": 120,
+    "max_mae_difference": 0.0
+  },
+  "phase4_original_lightgbm.json": {
+    "runs": 20,
+    "max_mae_difference": 0.0
+  },
+  "phase4_expanded_lightgbm.json": {
+    "runs": 120,
+    "max_mae_difference": 0.0
+  },
+  "phase4_original_dlinear.json": {
+    "runs": 20,
+    "max_mae_difference": 0.0
+  },
+  "phase4_expanded_dlinear.json": {
+    "runs": 120,
+    "max_mae_difference": 0.0
+  },
+  "phase4_original_chronos_bolt.json": {
+    "runs": 20,
+    "max_mae_difference": 0.0
+  },
+  "phase4_expanded_chronos_bolt.json": {
+    "runs": 120,
+    "max_mae_difference": 0.0
+  },
+  "phase4_original_simons_25m.json": {
+    "runs": 20,
+    "max_mae_difference": 0.0
+  },
+  "phase4_expanded_simons_25m.json": {
+    "runs": 120,
+    "max_mae_difference": 0.0
+  },
+  "daily_pilot": {
+    "symbols": [
+      "AAPL",
+      "IWM",
+      "KO",
+      "MSFT",
+      "NVDA",
+      "SPY"
+    ],
+    "origins_per_contrast": 1699,
+    "modes": [
+      "operational",
+      "controlled_history"
+    ]
+  }
+}

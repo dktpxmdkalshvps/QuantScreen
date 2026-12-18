@@ -1,0 +1,49 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "3.1.2",
+    "scipy": "1.17.0",
+    "lightgbm": "4.7.0",
+    "torch": "2.16.0+cpu",
+    "chronos-forecasting": "2.3.2",
+    "simons-forecasting": "0.1.3.post3",
+    "transformers": "5.27.1",
+    "pandas-market-calendars": "5.7.2",
+    "pyarrow": "26.0.1"
+  },
+  "cpu_threads": 1,
+  "checkpoints": {
+    "amazon/chronos-bolt-tiny": {
+      "revision": "b2a474ce261ca45f27a2113e01fc731cf34f9095",
+      "sha256": {
+        "config.json": "278f0086733031635fb1c861cb01c1bad6477420c7fcb19381a2993e335785e0",
+        "model.safetensors": "75068728d376d2bec670379eeef4bfb4d24c0cfe24d957451f8d19b447030a32",
+        "README.md": "be46960db01cff807f64d37c2c79b74ec18358f48e15948866e024ea92fc3040",
+        "revision.txt": "d79f9f029840cef2d8b79ad8c73b5515ae03cf76cda72185662f4ba9389f8cbe"
+      },
+      "original_matches": {
+        "config.json": true,
+        "model.safetensors": true,
+        "README.md": false,
+        "revision.txt": false
+      }
+    },
+    "abel-lab/Simons-25M": {
+      "revision": "fe2d94f7c609d98a42a599f72a4456c040e79eee",
+      "sha256": {
+        "config.json": "974534a583e475157c61979c440b04a8bca563be785487d1fdd0f80db6af8f8b",
+        "model.safetensors": "294b7ea09321f8634c8c8a942c8a34ba8992c4c0ff12b1a690c1eeb65652c8a9",
+        "README.md": "e02418fc5d3325dc097bc8b2f82ebaba4575f3c04ebf36900cc8f7ae6179ccc7",
+        "revision.txt": "8db7e31389841d49f8d8704489f0dde2c88134bd03271b3a5062d94bfc79fe3e"
+      },
+      "original_matches": {
+        "config.json": false,
+        "model.safetensors": true,
+        "README.md": true,
+        "revision.txt": false
+      }
+    }
+  }
+}
