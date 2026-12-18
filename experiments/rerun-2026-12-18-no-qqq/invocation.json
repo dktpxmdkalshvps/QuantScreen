@@ -1,0 +1,15 @@
+{
+  "executed_script": "scratch bootstrap of reproduce.py with absolute repository ROOT; all other code identical",
+  "reproduce_script": "experiments/rerun-2026-12-18-no-qqq/reproduce.py",
+  "archive_sha256": "e1e8c9b2223e1253e593884ab57aef9045fba5f56a214c7fe5ac169768c4a799",
+  "execution_output_directory": "experiments/rerun-2026-12-18-no-qqq-results",
+  "stored_output_directory": "experiments/rerun-2026-12-18-no-qqq",
+  "symbols": [
+    "SPY",
+    "IWM",
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "KO"
+  ]
+}

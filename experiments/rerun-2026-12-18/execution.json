@@ -1,0 +1,246 @@
+[
+  {
+    "name": "phase1_original_naive",
+    "returncode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "experiments/forecast-benchmark/benchmark.py",
+      "--csv",
+      "experiments/forecast-benchmark/data/raw/finance-charts-apple.csv",
+      "--date-column",
+      "Date",
+      "--value-column",
+      "AAPL.Close",
+      "--horizon",
+      "7",
+      "--origins",
+      "20",
+      "--min-train",
+      "120",
+      "--models",
+      "naive",
+      "--output",
+      "experiments/rerun-2026-12-18/phase1_original_naive.json"
+    ]
+  },
+  {
+    "name": "phase1_expanded_naive",
+    "returncode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "experiments/forecast-benchmark/benchmark.py",
+      "--csv",
+      "experiments/rerun-2026-12-18/data/panel.csv",
+      "--date-column",
+      "date",
+      "--value-column",
+      "close",
+      "--series-column",
+      "symbol",
+      "--horizon",
+      "7",
+      "--origins",
+      "20",
+      "--min-train",
+      "120",
+      "--models",
+      "naive",
+      "--output",
+      "experiments/rerun-2026-12-18/phase1_expanded_naive.json"
+    ]
+  },
+  {
+    "name": "phase1_original_arima",
+    "returncode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "experiments/forecast-benchmark/benchmark.py",
+      "--csv",
+      "experiments/forecast-benchmark/data/raw/finance-charts-apple.csv",
+      "--date-column",
+      "Date",
+      "--value-column",
+      "AAPL.Close",
+      "--horizon",
+      "7",
+      "--origins",
+      "20",
+      "--min-train",
+      "120",
+      "--models",
+      "arima",
+      "--output",
+      "experiments/rerun-2026-12-18/phase1_original_arima.json"
+    ]
+  },
+  {
+    "name": "phase1_expanded_arima",
+    "returncode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "experiments/forecast-benchmark/benchmark.py",
+      "--csv",
+      "experiments/rerun-2026-12-18/data/panel.csv",
+      "--date-column",
+      "date",
+      "--value-column",
+      "close",
+      "--series-column",
+      "symbol",
+      "--horizon",
+      "7",
+      "--origins",
+      "20",
+      "--min-train",
+      "120",
+      "--models",
+      "arima",
+      "--output",
+      "experiments/rerun-2026-12-18/phase1_expanded_arima.json"
+    ]
+  },
+  {
+    "name": "phase1_original_lightgbm",
+    "returncode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "experiments/forecast-benchmark/benchmark.py",
+      "--csv",
+      "experiments/forecast-benchmark/data/raw/finance-charts-apple.csv",
+      "--date-column",
+      "Date",
+      "--value-column",
+      "AAPL.Close",
+      "--horizon",
+      "7",
+      "--origins",
+      "20",
+      "--min-train",
+      "120",
+      "--models",
+      "lightgbm",
+      "--output",
+      "experiments/rerun-2026-12-18/phase1_original_lightgbm.json"
+    ]
+  },
+  {
+    "name": "phase1_expanded_lightgbm",
+    "returncode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "experiments/forecast-benchmark/benchmark.py",
+      "--csv",
+      "experiments/rerun-2026-12-18/data/panel.csv",
+      "--date-column",
+      "date",
+      "--value-column",
+      "close",
+      "--series-column",
+      "symbol",
+      "--horizon",
+      "7",
+      "--origins",
+      "20",
+      "--min-train",
+      "120",
+      "--models",
+      "lightgbm",
+      "--output",
+      "experiments/rerun-2026-12-18/phase1_expanded_lightgbm.json"
+    ]
+  },
+  {
+    "name": "phase2_naive",
+    "returncode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "experiments/forecast-benchmark/phase2/benchmark.py",
+      "--manifest",
+      "experiments/rerun-2026-12-18/manifest.json",
+      "--tickers",
+      "SPY,QQQ,IWM,AAPL,MSFT,NVDA,KO",
+      "--models",
+      "naive",
+      "--output",
+      "experiments/rerun-2026-12-18/phase2_naive.json"
+    ]
+  },
+  {
+    "name": "phase2_drift",
+    "returncode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "experiments/forecast-benchmark/phase2/benchmark.py",
+      "--manifest",
+      "experiments/rerun-2026-12-18/manifest.json",
+      "--tickers",
+      "SPY,QQQ,IWM,AAPL,MSFT,NVDA,KO",
+      "--models",
+      "drift",
+      "--output",
+      "experiments/rerun-2026-12-18/phase2_drift.json"
+    ]
+  },
+  {
+    "name": "phase2_arima_css",
+    "returncode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "experiments/forecast-benchmark/phase2/benchmark.py",
+      "--manifest",
+      "experiments/rerun-2026-12-18/manifest.json",
+      "--tickers",
+      "SPY,QQQ,IWM,AAPL,MSFT,NVDA,KO",
+      "--models",
+      "arima_css",
+      "--output",
+      "experiments/rerun-2026-12-18/phase2_arima_css.json"
+    ]
+  },
+  {
+    "name": "phase2_lgb_lags",
+    "returncode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "experiments/forecast-benchmark/phase2/benchmark.py",
+      "--manifest",
+      "experiments/rerun-2026-12-18/manifest.json",
+      "--tickers",
+      "SPY,QQQ,IWM,AAPL,MSFT,NVDA,KO",
+      "--models",
+      "lgb_lags",
+      "--output",
+      "experiments/rerun-2026-12-18/phase2_lgb_lags.json"
+    ]
+  },
+  {
+    "name": "phase2_lgb_technical",
+    "returncode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "experiments/forecast-benchmark/phase2/benchmark.py",
+      "--manifest",
+      "experiments/rerun-2026-12-18/manifest.json",
+      "--tickers",
+      "SPY,QQQ,IWM,AAPL,MSFT,NVDA,KO",
+      "--models",
+      "lgb_technical",
+      "--output",
+      "experiments/rerun-2026-12-18/phase2_lgb_technical.json"
+    ]
+  },
+  {
+    "name": "phase3",
+    "returncode": 1,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "experiments/risk-benchmark/phase3/benchmark.py",
+      "--manifest",
+      "experiments/rerun-2026-12-18/manifest.json",
+      "--tickers",
+      "SPY,QQQ,IWM,AAPL,MSFT,NVDA,KO",
+      "--output",
+      "experiments/rerun-2026-12-18/phase3/results.json"
+    ]
+  }
+]

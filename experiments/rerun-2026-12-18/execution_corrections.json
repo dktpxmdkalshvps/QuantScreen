@@ -1,0 +1,15 @@
+{
+  "phase3": {
+    "initial_status": "failed before output: NameError in expanded pooled_comparison",
+    "fix": "derive pooled symbols from result results keys",
+    "rerun_returncode": 0,
+    "output": "phase3/results.json",
+    "summary_rows": 400
+  },
+  "daily_pilot": {
+    "status": "completed",
+    "symbols": 7,
+    "daily_origins_per_contrast": 1699,
+    "output": "pilot/summary.json"
+  }
+}

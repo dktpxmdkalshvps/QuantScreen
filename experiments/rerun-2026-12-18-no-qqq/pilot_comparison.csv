@@ -1,0 +1,17 @@
+mode,horizon,candidate,improvement_vs_zero_pct,daily_origins
+operational,1,drift,0.1810614574589094,1699
+operational,1,ridge,-0.7551066762178805,1699
+operational,5,drift,0.8312437622189853,1699
+operational,5,ridge,-0.9525484606838077,1699
+operational,7,drift,1.191582303957273,1699
+operational,7,ridge,-0.999129016015876,1699
+operational,20,drift,2.175484511622445,1699
+operational,20,ridge,-0.08739249729456118,1699
+controlled_history,1,drift,0.18486949977486966,1699
+controlled_history,1,ridge,-1.052135427803595,1699
+controlled_history,5,drift,0.7612391865885333,1699
+controlled_history,5,ridge,-0.9979859675362409,1699
+controlled_history,7,drift,1.189296452527064,1699
+controlled_history,7,ridge,-1.1167189349091402,1699
+controlled_history,20,drift,2.175484511622445,1699
+controlled_history,20,ridge,-0.08739249729456118,1699

@@ -1,0 +1,5 @@
+data/
+logs/
+pilot/*_ledger.csv
+pilot/operational_*.csv
+pilot/controlled_history_*.csv
