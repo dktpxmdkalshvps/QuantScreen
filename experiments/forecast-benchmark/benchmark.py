@@ -9,9 +9,11 @@ import math
 import os
 import pickle
 import sys
-import threading
 import time
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from measurement import measure
 
 import numpy as np
 import pandas as pd
@@ -140,27 +142,9 @@ def forecast(model, train, horizon, checkpoint):
 
 
 def measured_call(model, train, test, checkpoint):
-    process = psutil.Process()
-    baseline = process.memory_info().rss
-    peak = [baseline]
-    stop = threading.Event()
-    def sample():
-        while not stop.wait(0.01):
-            peak[0] = max(peak[0], process.memory_info().rss)
-    monitor = threading.Thread(target=sample, daemon=True)
     forecast.target_dates = test.index
-    cpu_before = process.cpu_times()
-    start = time.perf_counter()
-    monitor.start()
-    try:
-        predicted, model_size, fit_s = forecast(model, train, len(test), checkpoint)
-    finally:
-        stop.set()
-        monitor.join()
-    elapsed = time.perf_counter() - start
-    cpu_after = process.cpu_times()
-    peak[0] = max(peak[0], process.memory_info().rss)
-    cpu_s = (cpu_after.user + cpu_after.system) - (cpu_before.user + cpu_before.system)
+    (predicted, model_size, fit_s), resources = measure(forecast, model, train, len(test), checkpoint)
+    elapsed, cpu_s = resources['wall_s'], resources['cpu_s']
     if len(predicted) != len(test) or not np.isfinite(predicted).all():
         raise ValueError("Model returned nonfinite predictions or wrong horizon")
     truth = test.to_numpy(dtype=float)
@@ -174,8 +158,8 @@ def measured_call(model, train, test, checkpoint):
         "inference_s": max(0.0, elapsed - fit_s),
         "cpu_s": cpu_s,
         "cpu_pct_one_core": 100 * cpu_s / elapsed if elapsed else 0,
-        "peak_rss_bytes": peak[0],
-        "incremental_peak_rss_bytes": max(0, peak[0] - baseline),
+        "peak_rss_bytes": resources["peak_rss_bytes"],
+        "incremental_peak_rss_bytes": resources["rss_increase_bytes"],
         "model_bytes": model_size,
     }
 
@@ -244,3 +228,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

@@ -11,6 +11,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_safe_sync.py -v
+      - run: python -m unittest discover -s tests -p test_sync_drift.py -v
+      - run: python -m unittest discover -s tests -p test_secret_scan.py -v
   read-only-runtime:
     runs-on: ubuntu-latest
     steps:
@@ -21,3 +23,4 @@ jobs:
       - run: pip install -r backend/requirements.txt httpx==0.28.1
       - run: python -m unittest discover -s tests -p test_read_only_runtime.py -v
       - run: python -m unittest discover -s tests -p test_schema_check.py -v
+

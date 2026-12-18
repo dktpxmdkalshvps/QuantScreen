@@ -6,13 +6,14 @@ import csv
 import importlib.util
 import json
 import math
-import threading
-import time
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from measurement import measure
 
 import numpy as np
 import pandas as pd
-import psutil
 
 ROOT = Path(__file__).resolve().parent
 PHASE2 = ROOT.parents[1] / "forecast-benchmark" / "phase2"
@@ -142,25 +143,8 @@ def predict(model: str, target: str, data: pd.DataFrame, x: pd.DataFrame,
 
 
 def measured_prediction(*args) -> tuple[float, float, float, int]:
-    process = psutil.Process()
-    peak = [process.memory_info().rss]
-    stop = threading.Event()
-
-    def sample():
-        while not stop.wait(0.01):
-            peak[0] = max(peak[0], process.memory_info().rss)
-
-    monitor = threading.Thread(target=sample, daemon=True)
-    cpu0 = process.cpu_times()
-    wall0 = time.perf_counter()
-    monitor.start()
-    try:
-        value = predict(*args)
-    finally:
-        stop.set()
-        monitor.join()
-    cpu1 = process.cpu_times()
-    return value, time.perf_counter() - wall0, cpu1.user + cpu1.system - cpu0.user - cpu0.system, max(peak[0], process.memory_info().rss)
+    value, resources = measure(predict, *args)
+    return value, resources['wall_s'], resources['cpu_s'], resources['peak_rss_bytes']
 
 
 def origins_for(data: pd.DataFrame, horizon: int) -> list[int]:
@@ -298,3 +282,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
