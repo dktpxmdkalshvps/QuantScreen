@@ -19,6 +19,7 @@
   "next_gate": "deploy and verify runtime containment; calibrate daily paired candidate losses and supplier sensitivity; freeze protocol before a new final holdout",
   "pilot_summary": "validation/daily_pilot_summary.json",
   "provider_equivalence": "UNTESTED; Tiingo key unavailable",
-  "next_pilot_panel": "QQQ/AAPL/MSFT/NVDA/KO; KO is an external NYSE consumer-staples comparator",
-  "next_pilot_status": "CONFIGURED_NOT_ACQUIRED_OR_EVALUATED"
+  "next_pilot_panel": "SPY/QQQ/IWM/AAPL/MSFT/NVDA/KO; KO is an external NYSE consumer-staples comparator",
+  "next_pilot_status": "COMPLETED_EXPLORATORY_2026_12_18",
+  "latest_pilot_summary": "experiments/rerun-2026-12-18/pilot/summary.json"
 }

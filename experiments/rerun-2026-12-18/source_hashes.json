@@ -1,0 +1,8 @@
+{
+  "experiments/forecast-benchmark/benchmark.py": "d1732147a27d047997426c6cf42ff33b02a021c2feec876a33a731a017648a83",
+  "experiments/forecast-benchmark/phase2/benchmark.py": "acb122ad30bd904ab11246ce72cf5b217d07dd7514dc3640f573d9ea3d0fd0c3",
+  "experiments/risk-benchmark/phase3/benchmark.py": "61b7f299483650f2892b71486639ffa3bf6eab2c85dadd10184c949be626e37f",
+  "experiments/forecast-benchmark/phase4/run.py": "510dd954f37941bcee5b8bed1180c056327afb8c5560052059f7f04e3b2ff86b",
+  "experiments/forecast-benchmark/validation/daily_pilot.py": "c0e89535a16705b50b6e2f302b28737c5dc4663433fc5d8f46b93e054e082068",
+  "experiments/forecast-benchmark/validation/design.py": "9cddb7ed524a01c26648bd0944c283ac5143d25ef39cae3af9e98e32547306d5"
+}

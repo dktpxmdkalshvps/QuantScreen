@@ -60,3 +60,7 @@ python experiments/forecast-benchmark/validation/provider_check.py \
 위 표와 집계 JSON은 기존 4종목 실행 결과이며 KO 결과가 아니다. 5종목 결과는 아직 취득·평가하지 않았다. 새 snapshot과 output 경로로 전 종목을 다시 수집·평가해야 하며, 기존 snapshot·ledger·집계는 덮어쓰지 않는다. 기존 4종목 snapshot은 변경된 고정 패널 검사에서 거부된다. 같은 기간의 NYSE/NASDAQ 거래일 목록이 일치하는지 확인하고 불일치 시 자동 교집합 처리 없이 중단한다.
 
 종목 추가로 날짜별 동일가중 평균의 구성이 바뀌므로 과거 4종목 집계와 새 5종목 집계의 차이를 모델 개선으로 해석하지 않는다. KO별 오차는 새 ledger에서 별도로 비교한다. 소비재 1종목 추가만으로 업종 대표성이나 NASDAQ-100 전체 일반화가 확보되지는 않는다.
+
+## 7종목 확장 재실행 완료 — 2026-12-18
+
+위 5종목 구성 제안 이후 사용자가 1~4차 전체 재실행을 요청해 SPY·QQQ·IWM·AAPL·MSFT·NVDA·KO 7종목으로 확대 실행했다. 일별 파일럿도 같은 7종목으로 완료했으며 기존 4종목 결과는 유지했다. 새 결과와 데이터 vintage 차이는 [통합 재실험 보고서](../../rerun-2026-12-18/REPORT.md), 집계는 [pilot/summary.json](../../rerun-2026-12-18/pilot/summary.json)을 확인한다.

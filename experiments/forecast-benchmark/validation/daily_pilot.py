@@ -81,24 +81,24 @@ def describe(dates,pairs,horizon,draws=400):
             'annual_sd':{str(y):float(np.std(d[year==y],ddof=1)) for y in sorted(set(year)) if (year==y).sum()>20}}
 
 
-def run(frame,manifest,output):
+def run(frame,manifest,output,symbols=SYMBOLS):
     output.mkdir(parents=True,exist_ok=False)
-    if list(frame.columns)!=list(SYMBOLS) or frame.isna().any().any() or not np.isfinite(frame.to_numpy()).all() or not (frame>0).all().all():
+    if list(frame.columns)!=list(symbols) or frame.isna().any().any() or not np.isfinite(frame.to_numpy()).all() or not (frame>0).all().all():
         raise ValueError('Complete positive fixed panel required')
     origins=np.arange(20+252+max(HORIZONS),len(frame)-max(HORIZONS));dates=frame.index[origins]
     summary={'status':'EXPLORATORY_DAILY_DEVELOPMENT_PILOT','source':manifest,'first_origin':str(dates[0]),'last_origin':str(dates[-1]),'primary_horizon':None,
        'not_for':['final holdout','horizon post-hoc justification','candidate-model power','provider equivalence','NASDAQ-100 generalization'],
-       'limitations':['Fixed surviving convenience panel: QQQ/AAPL/MSFT/NVDA plus NYSE consumer-staples comparator KO; not a representative universe','Current revised Yahoo vintage; adjustment not independently audited',
+       'limitations':['Fixed surviving convenience panel; KO is an external NYSE consumer-staples comparator; not a representative universe','Current revised Yahoo vintage; adjustment not independently audited',
                       'Historical observability after close assumed; NOT point-in-time feed replay','Block SD intervals are exploratory sensitivity, not calibrated coverage',
                       'Variance is model/contrast-specific and cannot be transferred to future candidates'],
-       'settings':{'horizons':list(HORIZONS),'minimum_training_rows':252,'ridge_penalty':1.,'features':['return1','return5','return20','volatility20'],
+       'settings':{'symbols':list(symbols),'horizons':list(HORIZONS),'minimum_training_rows':252,'ridge_penalty':1.,'features':['return1','return5','return20','volatility20'],
                    'scaling':'training-only','tuning':'none','loss':'absolute split-adjusted log-return error','cross_section':'equal symbols within date FIRST'},'modes':{}}
     for mode in ('operational','controlled_history'):
         ledger=[];results=[]
         for h in HORIZONS:
-            panel=np.stack([forecasts(np.log(frame[s].to_numpy()),h,origins,mode) for s in SYMBOLS],axis=1)
+            panel=np.stack([forecasts(np.log(frame[s].to_numpy()),h,origins,mode) for s in symbols],axis=1)
             for i,origin in enumerate(origins):
-                for j,symbol in enumerate(SYMBOLS):
+                for j,symbol in enumerate(symbols):
                     values=panel[i,j];ledger.append(dict(date=str(frame.index[origin]),target_date=str(frame.index[origin+h]),symbol=symbol,horizon=h,
                                                        **dict(zip(('actual','zero','drift','ridge'),values))))
             for b,c in ((1,2),(1,3),(2,3)):

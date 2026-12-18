@@ -277,7 +277,11 @@ def main() -> None:
     parser.add_argument("--min-train", type=int, default=252)
     parser.add_argument("--step", type=int, default=40)
     parser.add_argument("--evaluation-start", default="2019-01-01")
+    parser.add_argument("--tickers", default=",".join(TICKERS))
     args = parser.parse_args()
+    tickers = tuple(args.tickers.split(","))
+    if not tickers or len(set(tickers)) != len(tickers) or any(not t.isalnum() for t in tickers):
+        parser.error("tickers must be unique nonempty alphanumeric symbols")
     selected = [name.strip() for name in args.models.split(",")]
     if not selected or len(selected) != len(set(selected)) or any(name not in MODELS for name in selected):
         parser.error(f"models must be unique members of {MODELS}")
@@ -286,7 +290,7 @@ def main() -> None:
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     assets = {}
     audits = {}
-    for ticker in TICKERS:
+    for ticker in tickers:
         spec = manifest["assets"][ticker]
         path = args.manifest.parent / spec["path"]
         if sha256(path) != spec["sha256"]:
