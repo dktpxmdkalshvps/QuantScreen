@@ -52,3 +52,11 @@ python experiments/forecast-benchmark/validation/provider_check.py \
 ```
 
 집계 JSON의 provider 원본 SHA·close hash·script/design hash·환경 버전과 mode별 ledger hash가 이번 실행 증거다. 주 horizon·독립 최종 holdout·최종 block 길이는 여전히 미등록이다.
+
+## 소비재 비교군 추가 — 2026-12-18
+
+다음 실행의 고정 패널에 코카콜라(KO)를 추가한다: QQQ·AAPL·MSFT·NVDA·KO. 기존 개별 종목 패널에는 소비재 기업이 없었다. 사용자의 최종 선택에 따라 COST 대신 KO를 추가한다. KO는 NYSE 상장사이며 NASDAQ-100 구성 종목 실험과 구분하는 외부 소비재 비교 대상이다. QQQ는 유지한다.
+
+위 표와 집계 JSON은 기존 4종목 실행 결과이며 KO 결과가 아니다. 5종목 결과는 아직 취득·평가하지 않았다. 새 snapshot과 output 경로로 전 종목을 다시 수집·평가해야 하며, 기존 snapshot·ledger·집계는 덮어쓰지 않는다. 기존 4종목 snapshot은 변경된 고정 패널 검사에서 거부된다. 같은 기간의 NYSE/NASDAQ 거래일 목록이 일치하는지 확인하고 불일치 시 자동 교집합 처리 없이 중단한다.
+
+종목 추가로 날짜별 동일가중 평균의 구성이 바뀌므로 과거 4종목 집계와 새 5종목 집계의 차이를 모델 개선으로 해석하지 않는다. KO별 오차는 새 ledger에서 별도로 비교한다. 소비재 1종목 추가만으로 업종 대표성이나 NASDAQ-100 전체 일반화가 확보되지는 않는다.
