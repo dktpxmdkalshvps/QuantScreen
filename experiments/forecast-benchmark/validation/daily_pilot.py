@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import pandas_market_calendars as mcal
 from design import daily_pairs, eligible_origins, ridge_predict
-SYMBOLS=('QQQ','AAPL','MSFT','NVDA')
+SYMBOLS=('QQQ','AAPL','MSFT','NVDA','KO')
 HORIZONS=(1,5,7,20)
 
 
@@ -27,6 +27,9 @@ def normalize(payload, expected):
 def acquire(folder):
     folder.mkdir(parents=True,exist_ok=False)
     dates=mcal.get_calendar('NASDAQ').schedule(start_date='2018-01-01',end_date='2025-12-31').index.strftime('%Y-%m-%d').tolist()
+    nyse_dates=mcal.get_calendar('NYSE').schedule(start_date='2018-01-01',end_date='2025-12-31').index.strftime('%Y-%m-%d').tolist()
+    if dates!=nyse_dates:
+        raise ValueError('NASDAQ/NYSE session mismatch; mixed-exchange panel requires explicit alignment')
     manifest={'provider':'Yahoo chart','fetched_at':datetime.now(timezone.utc).isoformat(),
               'convention':'Yahoo close assumed split-adjusted, no dividend reinvestment; NOT independently verified',
               'vintage':'Current revised history, NOT historical point-in-time vintage','files':{}}
@@ -85,7 +88,7 @@ def run(frame,manifest,output):
     origins=np.arange(20+252+max(HORIZONS),len(frame)-max(HORIZONS));dates=frame.index[origins]
     summary={'status':'EXPLORATORY_DAILY_DEVELOPMENT_PILOT','source':manifest,'first_origin':str(dates[0]),'last_origin':str(dates[-1]),'primary_horizon':None,
        'not_for':['final holdout','horizon post-hoc justification','candidate-model power','provider equivalence','NASDAQ-100 generalization'],
-       'limitations':['Four surviving large-growth exposures; fixed convenience panel','Current revised Yahoo vintage; adjustment not independently audited',
+       'limitations':['Fixed surviving convenience panel: QQQ/AAPL/MSFT/NVDA plus NYSE consumer-staples comparator KO; not a representative universe','Current revised Yahoo vintage; adjustment not independently audited',
                       'Historical observability after close assumed; NOT point-in-time feed replay','Block SD intervals are exploratory sensitivity, not calibrated coverage',
                       'Variance is model/contrast-specific and cannot be transferred to future candidates'],
        'settings':{'horizons':list(HORIZONS),'minimum_training_rows':252,'ridge_penalty':1.,'features':['return1','return5','return20','volatility20'],
