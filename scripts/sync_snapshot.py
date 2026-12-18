@@ -4,11 +4,26 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import re
 import subprocess
 import tempfile
 
 EXCLUDED={'.git','node_modules','.next','.vercel','__pycache__','.venv','venv'}
+ALLOW_FILE=Path(__file__).resolve().parent/'sync_drift_allow.txt'
+
+
+def load_allow(path=None):
+    """Read the intentional-divergence list shared with check_sync_drift.py."""
+    allow={'extra':{},'missing':{}}
+    path=Path(ALLOW_FILE if path is None else path)
+    if not path.exists(): return allow
+    for number,line in enumerate(path.read_text(encoding='utf-8').splitlines(),1):
+        stripped=line.strip()
+        if not stripped or stripped.startswith('#'): continue
+        parts=stripped.split(None,2)
+        if len(parts)<2 or parts[0] not in allow:
+            raise ValueError(f'{path.name}:{number}: expected "<extra|missing> <path> [reason]"')
+        allow[parts[0]][parts[1]]=parts[2] if len(parts)>2 else ''
+    return allow
 
 
 def git(root,*args):
@@ -43,24 +58,28 @@ def no_symlink(root,relative):
 
 
 def sha(data): return hashlib.sha256(data).hexdigest()
+def content_sha(data): return hashlib.sha256(data.replace(b'\r\n',b'\n')).hexdigest()
 
 
-def committed_files(root):
+def committed_files(root, area=None, include=included, strict=True):
     files={}
-    for entry in git(root,'ls-tree','-rz','HEAD').split(b'\0'):
+    paths=('--',area) if area else ()
+    for entry in git(root,'ls-tree','-rz','--full-tree','HEAD',*paths).split(b'\0'):
         if not entry: continue
         metadata,name=entry.split(b'\t',1)
         mode,kind,blob=metadata.decode().split()
         name=name.decode()
-        if not included(name): continue
+        if not include(name): continue
         if mode not in {'100644','100755'} or kind!='blob':
-            raise ValueError('Unsupported symlink/submodule entry')
+            if strict: raise ValueError('Unsupported symlink/submodule entry')
+            continue
         files[name]=(mode,git(root,'cat-file','blob',blob))
     return files
 
 
 def make_plan(root,front,back):
     root=identity(root,'QuantScreen')
+    allow=load_allow()
     entries=[]; sources={}; blobs={}
     for area,source,expected in [('frontend',front,'QS_front'),('backend',back,'QS_render')]:
         source=identity(source,expected)
@@ -73,19 +92,21 @@ def make_plan(root,front,back):
         expected_names=set()
         for name,(mode,data) in files.items():
             target_name=area+'/'+name
+            # An allowed divergence is neither created nor deleted here.
+            expected_names.add(target_name)
+            if target_name in allow['missing']: continue
             no_symlink(root,target_name)
             target=root/target_name
             if target.exists() and not target.is_file(): raise ValueError('Target path is not a file')
-            before=sha(target.read_bytes()) if target.exists() else None
-            after=sha(data)
-            expected_names.add(target_name)
+            before=content_sha(target.read_bytes()) if target.exists() else None
+            after=content_sha(data)
             if before!=after:
                 entries.append({'path':target_name,'action':'create' if before is None else 'update',
                                 'before':before,'after':after,'mode':mode})
                 blobs[target_name]=(mode,data)
         tracked=git(root,'ls-files','-z','--',area).decode().split('\0')
         for name in tracked:
-            if name and included(name) and name not in expected_names:
+            if name and included(name) and name not in expected_names and name not in allow['extra']:
                 no_symlink(root,name)
                 entries.append({'path':name,'action':'would_delete_but_apply_is_blocked'})
     plan={'target':str(root),'target_commit':git(root,'rev-parse','HEAD').decode().strip(),
@@ -149,3 +170,4 @@ def main():
     print(json.dumps({'mode':'apply' if a.apply else 'dry-run','plan':plan},indent=2))
 
 if __name__=='__main__': main()
+

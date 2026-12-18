@@ -1,0 +1,20 @@
+# Paths where the monorepo and the deployment repositories intentionally differ.
+#
+# side = extra    a tracked file of the monorepo that QS_front/QS_render do not have
+# side = missing  a file of QS_front/QS_render that the monorepo deliberately does not mirror
+#
+# `scripts/check_sync_drift.py` skips these paths, and `scripts/sync_snapshot.py`
+# uses the same file so a plan never proposes to create or delete them.
+# Every line needs a reason; keep the list short and delete entries once they no longer hold.
+#
+# side   path                                                    reason
+extra    backend/alembic/versions/202612130001_session_prices.py  integration/CI migration; the production database stays at 202605150001
+extra    backend/alembic/versions/202612130002_history.py         integration/CI migration; same reason
+missing  backend/tests/test_public_data.py                        monorepo runs the path-adapted copy in tests/
+missing  backend/tests/test_read_only_runtime.py                  monorepo runs the path-adapted copy in tests/
+missing  backend/tests/test_schema_check.py                       monorepo runs the path-adapted copy in tests/
+missing  backend/.github/workflows/data-integrity.yml             consolidated into .github/workflows/verify.yml at the repository root
+missing  frontend/.github/workflows/data-integrity.yml            consolidated into .github/workflows/verify.yml at the repository root
+missing  backend/docs/data-integrity.md                           monorepo keeps the same text at docs/changes/data-integrity/README.md
+missing  frontend/docs/data-integrity.md                          monorepo keeps the same text at docs/changes/data-integrity/README.md
+missing  frontend/.env.example                                     monorepo documents the live Render origin; QS_front still carries the dead qs-backend.onrender.com example -> drop this line once QS_front is fixed
