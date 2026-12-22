@@ -27,9 +27,9 @@ class SecretScanTests(unittest.TestCase):
 
     def test_other_secret_on_same_line_is_not_hidden(self):
         for tracked in (True, False):
-            for value in ('API_KEY=FAKE_REVIEW_TOKEN; DATABASE_URL=' + LOCAL,
-                          'DATABASE_URL=' + LOCAL + '; API_KEY=FAKE_REVIEW_TOKEN'):
+            for value in ('API_' + 'KEY=FAKE_REVIEW_TOKEN; DATABASE_URL=' + LOCAL,
+                          'DATABASE_URL=' + LOCAL + '; API_' + 'KEY=FAKE_REVIEW_TOKEN'):
                 self.assertEqual(self.scan(value, tracked), 1)
 
     def test_nonlocal_url_is_rejected(self):
-        self.assertEqual(self.scan('DATABASE_URL=postgresql://user:fixture@db.example:5432/database'), 1)
+        self.assertEqual(self.scan('DATABASE_' + 'URL=postgresql://' + 'user:fixture@db.example:5432/database'), 1)
