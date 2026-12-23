@@ -1,0 +1,116 @@
+{
+  "start": "2018-01-01",
+  "end": "2025-12-31",
+  "source": {
+    "url": "https://github.com/Johnbrick123/sp500-data/releases/download/data/prices.parquet",
+    "sha256": "e1e8c9b2223e1253e593884ab57aef9045fba5f56a214c7fe5ac169768c4a799",
+    "original_sha256": "fb846e89dc6cd128411f145bd4f79900c20334a6dd504f33d776cd87d46f560b",
+    "note": "Current revised public archive, not point-in-time data. Original snapshot unavailable."
+  },
+  "assets": {
+    "SPY": {
+      "path": "data/SPY.csv",
+      "sha256": "e297789ed2d69842bdfa4020703c0581700c0d82a8a1dcf858242a303fa4990a",
+      "audit": {
+        "rows": 2011,
+        "first": "2018-01-02",
+        "last": "2025-12-31",
+        "expected_sessions": 2011,
+        "missing_sessions": [],
+        "unexpected_sessions": [],
+        "close_jumps_over_40pct": []
+      },
+      "matches_original_extracted": false,
+      "split_events": []
+    },
+    "IWM": {
+      "path": "data/IWM.csv",
+      "sha256": "a6af2893364beaffe6a01d11f2bfccf66e8c9ea78df0d4357c79a27d392be90b",
+      "audit": {
+        "rows": 2011,
+        "first": "2018-01-02",
+        "last": "2025-12-31",
+        "expected_sessions": 2011,
+        "missing_sessions": [],
+        "unexpected_sessions": [],
+        "close_jumps_over_40pct": []
+      },
+      "matches_original_extracted": false,
+      "split_events": []
+    },
+    "AAPL": {
+      "path": "data/AAPL.csv",
+      "sha256": "3644ace6ae4acd347417bdf2ed843c260a8e51afbba07a8a713bf5abd0ebc0df",
+      "audit": {
+        "rows": 2011,
+        "first": "2018-01-02",
+        "last": "2025-12-31",
+        "expected_sessions": 2011,
+        "missing_sessions": [],
+        "unexpected_sessions": [],
+        "close_jumps_over_40pct": []
+      },
+      "matches_original_extracted": false,
+      "split_events": [
+        {
+          "date": "2020-08-31",
+          "stock_splits": "4.0"
+        }
+      ]
+    },
+    "MSFT": {
+      "path": "data/MSFT.csv",
+      "sha256": "d5ff57e32576a64f9a73a63fb6575c625630fb81bfdd69e376015568c9af1fc2",
+      "audit": {
+        "rows": 2011,
+        "first": "2018-01-02",
+        "last": "2025-12-31",
+        "expected_sessions": 2011,
+        "missing_sessions": [],
+        "unexpected_sessions": [],
+        "close_jumps_over_40pct": []
+      },
+      "matches_original_extracted": false,
+      "split_events": []
+    },
+    "NVDA": {
+      "path": "data/NVDA.csv",
+      "sha256": "8a348414b11be754ac3ce7515083e4a4c34fafd3de0898251b8b50fc035ab6c3",
+      "audit": {
+        "rows": 2011,
+        "first": "2018-01-02",
+        "last": "2025-12-31",
+        "expected_sessions": 2011,
+        "missing_sessions": [],
+        "unexpected_sessions": [],
+        "close_jumps_over_40pct": []
+      },
+      "matches_original_extracted": false,
+      "split_events": [
+        {
+          "date": "2021-07-20",
+          "stock_splits": "4.0"
+        },
+        {
+          "date": "2024-06-10",
+          "stock_splits": "10.0"
+        }
+      ]
+    },
+    "KO": {
+      "path": "data/KO.csv",
+      "sha256": "7aae4fc448b7b5df818f73ca6818a286b269fa0a369ce25a55b715ac0f7b0f1f",
+      "audit": {
+        "rows": 2011,
+        "first": "2018-01-02",
+        "last": "2025-12-31",
+        "expected_sessions": 2011,
+        "missing_sessions": [],
+        "unexpected_sessions": [],
+        "close_jumps_over_40pct": []
+      },
+      "matches_original_extracted": false,
+      "split_events": []
+    }
+  }
+}

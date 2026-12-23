@@ -18,5 +18,8 @@
   "power_status": "NOT_CALIBRATED_FOR_CANDIDATE_MODELS",
   "next_gate": "deploy and verify runtime containment; calibrate daily paired candidate losses and supplier sensitivity; freeze protocol before a new final holdout",
   "pilot_summary": "validation/daily_pilot_summary.json",
-  "provider_equivalence": "UNTESTED; Tiingo key unavailable"
+  "provider_equivalence": "UNTESTED; Tiingo key unavailable",
+  "next_pilot_panel": "SPY/IWM/AAPL/MSFT/NVDA/KO; QQQ excluded by user; KO is an external NYSE consumer-staples comparator",
+  "next_pilot_status": "COMPLETED_EXPLORATORY_NO_QQQ_2026_12_18",
+  "latest_pilot_summary": "experiments/rerun-2026-12-18-no-qqq/pilot/summary.json"
 }

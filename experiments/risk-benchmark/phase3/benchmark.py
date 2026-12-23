@@ -161,7 +161,7 @@ def paired_interval(baseline_errors: np.ndarray, model_errors: np.ndarray, seed:
     return [float(v) for v in np.quantile(100 * (1 - m / b), [0.025, 0.975])]
 
 
-def evaluate(manifest_path: Path = MANIFEST) -> tuple[dict, list[dict]]:
+def evaluate(manifest_path: Path = MANIFEST, tickers: tuple[str, ...] = TICKERS) -> tuple[dict, list[dict]]:
     result = {"phase": 3, "manifest": str(manifest_path), "settings": {
         "horizons": HORIZONS, "origin_step_sessions": 20, "min_history_sessions": 252,
         "validation_origin_dates": "2019-01-01 through 2023-12-31",
@@ -169,7 +169,7 @@ def evaluate(manifest_path: Path = MANIFEST) -> tuple[dict, list[dict]]:
         "seed": SEED, "annualization_sessions": ANNUAL_DAYS,
         "regime": "high if trailing 63-session RMS annualized volatility >= 0.20"}, "data_audit": {}, "results": {}}
     summary = []
-    for ticker in TICKERS:
+    for ticker in tickers:
         data, audit = load_verified(ticker, manifest_path)
         result["data_audit"][ticker] = audit
         x = features(data)
@@ -235,7 +235,8 @@ def evaluate(manifest_path: Path = MANIFEST) -> tuple[dict, list[dict]]:
 
 
 def pooled_comparison(result: dict) -> dict:
-    """Resample common origin dates, keeping four asset errors together."""
+    """Resample common origin dates, keeping all selected asset errors together."""
+    tickers = tuple(result["results"])
     output = {}
     for split in ("validation", "holdout"):
         output[split] = {}
@@ -244,7 +245,7 @@ def pooled_comparison(result: dict) -> dict:
             for target in TARGETS:
                 baseline = "historical_volatility" if target == "volatility" else "historical_drawdown"
                 paired = []
-                for ticker in TICKERS:
+                for ticker in tickers:
                     group = result["results"][ticker][str(horizon)][target]
                     b, m = group[baseline][split], group["lightgbm"][split]
                     if [(v["origin"], v["actual"]) for v in b] != [(v["origin"], v["actual"]) for v in m]:
@@ -258,7 +259,7 @@ def pooled_comparison(result: dict) -> dict:
                 model_error = np.array([[abs(v["prediction"] - v["actual"]) for v in m]
                                         for _, m in paired]).mean(axis=0)
                 output[split][str(horizon)][target] = {
-                    "origin_dates": dates, "asset_count": len(TICKERS),
+                    "origin_dates": dates, "asset_count": len(tickers),
                     "baseline_mae": float(base_error.mean()),
                     "lightgbm_mae": float(model_error.mean()),
                     "improvement_pct": float(100 * (1 - model_error.mean() / base_error.mean())),
@@ -270,8 +271,12 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--manifest", type=Path, default=MANIFEST)
     parser.add_argument("--output", type=Path, default=ROOT / "results.json")
+    parser.add_argument("--tickers", default=",".join(TICKERS))
     args = parser.parse_args()
-    result, summary = evaluate(args.manifest)
+    tickers = tuple(args.tickers.split(","))
+    if not tickers or len(set(tickers)) != len(tickers) or any(not t.isalnum() for t in tickers):
+        parser.error("tickers must be unique nonempty alphanumeric symbols")
+    result, summary = evaluate(args.manifest, tickers)
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False), encoding="utf-8")
     with (args.output.parent / "summary.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(summary[0]))
