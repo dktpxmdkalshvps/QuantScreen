@@ -39,3 +39,10 @@ GitHub Actions runs synthetic tests on PostgreSQL 16 and 18 using temporary
 tables in disposable services. Set `QS_TEST_POSTGRES_DSN` to the documented
 local CI database to run that integration test locally. Without it the
 PostgreSQL test is skipped. The test does not exercise the production schema.
+
+## Reference provenance
+
+Record the QS roster revision and exchange calendar source alongside the
+reference file before using coverage results. A matching reference establishes
+coverage of that snapshot only. It does not establish official historical index
+membership or verify the prices.
