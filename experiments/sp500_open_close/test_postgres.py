@@ -22,8 +22,8 @@ class PostgresImportTests(unittest.TestCase):
             raise ValueError("Only the disposable local CI database is permitted")
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "input.csv"
-            path.write_text("date,ticker,company,open,close\\n"
-                            "2026-12-18,AAA,Example,10.25,11.50\\n", encoding="utf-8")
+            path.write_text("date,ticker,company,open,close\n"
+                            "2026-12-18,AAA,Example,10.25,11.50\n", encoding="utf-8")
             rows = read_rows(path)
         with psycopg.connect(dsn) as db:
             db.execute("""CREATE TEMP TABLE open_close_test (
