@@ -20,3 +20,22 @@ low, volume and adjusted close cannot be inferred from the input.
 The actual CSV is deliberately kept outside this public repository. Use the
 local file supplied by the data owner. No deployment or production migration
 is included.
+
+## Coverage checks
+
+Supply an independently prepared JSON reference with `sessions` and
+`tickers` arrays to check every expected date/ticker pair. For example,
+`{"sessions":["2026-12-18","2026-12-21"],"tickers":["AAA","BBB"]}`.
+Use a dated exchange calendar and the QS universe snapshot. This assumes
+a fixed universe over the requested period. Exclude holidays from sessions.
+Weekends are rejected even without a reference. Without a reference,
+coverage and exchange holidays remain unverified.
+
+```bash
+python experiments/sp500_open_close/importer.py /path/to/input.csv --reference /path/to/reference.json
+```
+
+GitHub Actions runs synthetic tests on PostgreSQL 16 and 18 using temporary
+tables in disposable services. Set `QS_TEST_POSTGRES_DSN` to the documented
+local CI database to run that integration test locally. Without it the
+PostgreSQL test is skipped. The test does not exercise the production schema.
