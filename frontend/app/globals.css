@@ -206,3 +206,46 @@ body::before {
 @media (max-width: 768px) {
   .qs-page .card-dark { border-radius: 20px; }
 }
+
+.qs-page .qs-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 20px;
+}
+.qs-page .qs-kpi {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 96px;
+  padding: 18px 20px;
+  border: 1px solid rgba(255,255,255,.82);
+  border-radius: 22px;
+  background: rgba(255,255,255,.80);
+  box-shadow: 0 8px 24px rgba(57,78,93,.07);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.qs-page .qs-kpi > span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 50%;
+  color: #28a954;
+  background: linear-gradient(145deg, rgba(230,255,199,.90), rgba(191,243,217,.72));
+  font-size: 24px;
+}
+.qs-page .qs-kpi p { color: #62717c; font-size: 13px; }
+.qs-page .qs-kpi strong { display: block; margin-top: 4px; color: #17232d; font-size: 25px; }
+@media (max-width: 900px) {
+  .qs-page .qs-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .qs-page .qs-kpi-grid { gap: 8px; }
+  .qs-page .qs-kpi { min-height: 76px; padding: 12px; gap: 8px; border-radius: 18px; }
+  .qs-page .qs-kpi > span { width: 34px; height: 34px; flex-basis: 34px; font-size: 19px; }
+  .qs-page .qs-kpi strong { font-size: 19px; }
+  .qs-page .qs-kpi p { font-size: 11px; }
+}
