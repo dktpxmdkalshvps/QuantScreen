@@ -198,7 +198,7 @@ export default function Sp500Scanner() {
     dollarM: b.dollarVolume / 1e6,
   }));
   return (
-    <div className="min-h-screen bg-[#10171e] text-slate-100">
+    <div className="qs-page min-h-screen">
       <header className="px-5 md:px-8 py-6 border-b border-slate-700/60 flex flex-wrap justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-semibold">
@@ -379,8 +379,8 @@ export default function Sp500Scanner() {
                 누락 {Object.keys(shown.errors).length}개.
               </div>
             )}
-            <section className="card-dark p-5">
-              <h2 className="font-semibold">스캔 종목 5일 성과 분석</h2>
+            <section className="card-dark p-5 qs-market-card">
+              <h2 className="font-semibold">시장 흐름 · 5일 성과 분석</h2>
               <p className="text-xs text-slate-400 mt-2">
                 조건에 맞았던 최근 252세션 종목-일 ·{" "}
                 {shown?.historyStart || "—"}~{shown?.asof || "—"} · 사후 평가
@@ -399,7 +399,7 @@ export default function Sp500Scanner() {
                 ].map(([label, value]) => (
                   <div key={label}>
                     <p className="text-xs text-slate-400">{label}</p>
-                    <p className="mt-3 text-xl md:text-2xl font-semibold">
+                    <p className="mt-3 text-xl md:text-2xl font-semibold dot-matrix">
                       {value}
                     </p>
                   </div>
@@ -410,9 +410,9 @@ export default function Sp500Scanner() {
                 · 미성숙·결측 결과를 0으로 채우지 않습니다.
               </p>
             </section>
-            <section className="card-dark p-5">
+            <section className="card-dark p-5 qs-signal-card">
               <h2 className="font-semibold">
-                조건 구간별 발생 건수·5일 초과수익률
+                신호 강도 · 구간별 발생 건수·5일 초과수익률
               </h2>
               <p className="text-xs text-slate-400 mt-2">
                 서로 겹치지 않는 구간 · 모든 Z/거래대금 구간 탐색 · 가격 $5·추세
@@ -500,7 +500,7 @@ export default function Sp500Scanner() {
                             </span>
                           </button>
                         </td>
-                        <td className="p-3">{r.z20.toFixed(2)}</td>
+                        <td className="p-3 dot-matrix">{r.z20.toFixed(2)}</td>
                         <td className="p-3">{r.volumeRatio.toFixed(2)}×</td>
                         <td className="p-3">{usd(r.adv20)}</td>
                         <td className="p-3">{pct(r.excess5NetPct)}</td>
