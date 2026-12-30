@@ -232,6 +232,19 @@ export default function Sp500Scanner() {
           성과는 사후 기술통계입니다. 기관·외국인 수급 대신 종가×거래량으로
           근사한 평균 거래대금을 사용합니다.
         </div>
+                <section className="qs-kpi-grid" aria-label="주요 스캔 지표">
+          {[
+            ["스캔 종목", shown ? String(shown.rows.length) : "—"],
+            ["평균 Z-score", shown?.rows.length ? (shown.rows.reduce((sum, row) => sum + row.z20, 0) / shown.rows.length).toFixed(2) : "—"],
+            ["평균 거래대금", shown?.rows.length ? usd(shown.rows.reduce((sum, row) => sum + row.adv20, 0) / shown.rows.length) : "—"],
+            ["5일 초과수익", pct(shown?.stats.meanExcess5Pct)],
+          ].map(([label, value], index) => (
+            <article className="qs-kpi" key={label}>
+              <span aria-hidden="true">{["▥", "↗", "◉", "↗"][index]}</span>
+              <div><p>{label}</p><strong className={index < 2 ? "dot-matrix" : ""}>{value}</strong></div>
+            </article>
+          ))}
+        </section>
         <div className="grid gap-5 xl:grid-cols-[280px_minmax(0,1fr)_minmax(300px,0.9fr)]">
           <aside className="space-y-5">
             <section className="card-dark p-5 space-y-6">
