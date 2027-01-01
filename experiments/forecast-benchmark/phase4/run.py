@@ -1,12 +1,11 @@
 """CPU comparison using Phase 1's exact origins; no tuning on evaluation targets."""
-import importlib.util, json, os, sys, time
+import argparse, importlib.util, json, os, sys, time
 from pathlib import Path
 import numpy as np
 import pandas as pd
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('baseline', ROOT/'benchmark.py')
 b=importlib.util.module_from_spec(spec); spec.loader.exec_module(b)
-MODEL=sys.argv[1]
 PIPE=None
 
 def candidate(model, train, horizon, checkpoint):
@@ -61,13 +60,31 @@ def candidate(model, train, horizon, checkpoint):
     with torch.inference_mode(): pred=net(z[-length:][None,:])[0].numpy()*scale+mean
     return pred,sum(p.numel()*p.element_size() for p in net.parameters()),fit
 original=b.forecast; b.forecast=candidate
-csv=ROOT/'data/raw/finance-charts-apple.csv'
-f=pd.read_csv(csv); series=pd.Series(f['AAPL.Close'].to_numpy(),index=pd.to_datetime(f.Date))
-rows=[]
-for origin in range(20,0,-1):
-    end=len(series)-origin*7
-    row=b.measured_call(MODEL,series.iloc[:end],series.iloc[end:end+7],ROOT/'phase4/checkpoint')
-    rows.append({'origin':origin,'train_end':str(series.index[end-1]),**row})
-result={'model':MODEL,'runs':rows,'aggregate':{k:float(np.mean([r[k] for r in rows])) for k in ['mae','rmse','wall_s','cpu_s','fit_or_load_s']},'peak_rss_mib':max(r['peak_rss_bytes'] for r in rows)/2**20}
-(ROOT/'phase4'/f'{MODEL}.json').write_text(json.dumps(result,indent=2))
-print(json.dumps({k:v for k,v in result.items() if k!='runs'}))
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('model',choices=('naive','arima','lightgbm','dlinear','chronos_bolt','simons_25m'))
+    parser.add_argument('--csv',type=Path,default=ROOT/'data/raw/finance-charts-apple.csv')
+    parser.add_argument('--date-column',default='Date')
+    parser.add_argument('--value-column',default='AAPL.Close')
+    parser.add_argument('--series-column')
+    parser.add_argument('--output',type=Path,required=True)
+    args=parser.parse_args()
+    if args.output.exists(): raise FileExistsError(args.output)
+    args.synthetic=False
+    data=b.load_series(args)
+    rows=[]
+    for symbol,series in data.items():
+        if len(series)<260: raise ValueError(f'{symbol}: insufficient history')
+        for origin in range(20,0,-1):
+            end=len(series)-origin*7
+            row=b.measured_call(args.model,series.iloc[:end],series.iloc[end:end+7],ROOT/'phase4/checkpoint')
+            rows.append({'symbol':symbol,'origin':origin,'train_end':str(series.index[end-1]),**row})
+            print(f'{args.model} {symbol} origin={origin}',flush=True)
+    result={'model':args.model,'source':str(args.csv),'target':'7-session price path','runs':rows,
+            'aggregate':{k:float(np.mean([r[k] for r in rows])) for k in ['mae','rmse','wall_s','cpu_s','fit_or_load_s']},
+            'peak_rss_mib':max(r['peak_rss_bytes'] for r in rows)/2**20}
+    args.output.parent.mkdir(parents=True,exist_ok=True)
+    args.output.write_text(json.dumps(result,indent=2,allow_nan=False))
+    print(json.dumps({k:v for k,v in result.items() if k!='runs'}))
+
+if __name__=='__main__': main()

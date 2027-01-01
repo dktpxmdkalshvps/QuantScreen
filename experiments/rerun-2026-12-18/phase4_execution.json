@@ -1,0 +1,182 @@
+[
+  {
+    "name": "phase4_original_naive",
+    "returncode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "experiments/forecast-benchmark/phase4/run.py",
+      "naive",
+      "--output",
+      "experiments/rerun-2026-12-18/phase4_original_naive.json"
+    ]
+  },
+  {
+    "name": "phase4_expanded_naive",
+    "returncode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "experiments/forecast-benchmark/phase4/run.py",
+      "naive",
+      "--output",
+      "experiments/rerun-2026-12-18/phase4_expanded_naive.json",
+      "--csv",
+      "experiments/rerun-2026-12-18/data/panel.csv",
+      "--date-column",
+      "date",
+      "--value-column",
+      "close",
+      "--series-column",
+      "symbol"
+    ]
+  },
+  {
+    "name": "phase4_original_arima",
+    "returncode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "experiments/forecast-benchmark/phase4/run.py",
+      "arima",
+      "--output",
+      "experiments/rerun-2026-12-18/phase4_original_arima.json"
+    ]
+  },
+  {
+    "name": "phase4_expanded_arima",
+    "returncode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "experiments/forecast-benchmark/phase4/run.py",
+      "arima",
+      "--output",
+      "experiments/rerun-2026-12-18/phase4_expanded_arima.json",
+      "--csv",
+      "experiments/rerun-2026-12-18/data/panel.csv",
+      "--date-column",
+      "date",
+      "--value-column",
+      "close",
+      "--series-column",
+      "symbol"
+    ]
+  },
+  {
+    "name": "phase4_original_lightgbm",
+    "returncode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "experiments/forecast-benchmark/phase4/run.py",
+      "lightgbm",
+      "--output",
+      "experiments/rerun-2026-12-18/phase4_original_lightgbm.json"
+    ]
+  },
+  {
+    "name": "phase4_expanded_lightgbm",
+    "returncode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "experiments/forecast-benchmark/phase4/run.py",
+      "lightgbm",
+      "--output",
+      "experiments/rerun-2026-12-18/phase4_expanded_lightgbm.json",
+      "--csv",
+      "experiments/rerun-2026-12-18/data/panel.csv",
+      "--date-column",
+      "date",
+      "--value-column",
+      "close",
+      "--series-column",
+      "symbol"
+    ]
+  },
+  {
+    "name": "phase4_original_dlinear",
+    "returncode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "experiments/forecast-benchmark/phase4/run.py",
+      "dlinear",
+      "--output",
+      "experiments/rerun-2026-12-18/phase4_original_dlinear.json"
+    ]
+  },
+  {
+    "name": "phase4_expanded_dlinear",
+    "returncode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "experiments/forecast-benchmark/phase4/run.py",
+      "dlinear",
+      "--output",
+      "experiments/rerun-2026-12-18/phase4_expanded_dlinear.json",
+      "--csv",
+      "experiments/rerun-2026-12-18/data/panel.csv",
+      "--date-column",
+      "date",
+      "--value-column",
+      "close",
+      "--series-column",
+      "symbol"
+    ]
+  },
+  {
+    "name": "phase4_original_chronos_bolt",
+    "returncode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "experiments/forecast-benchmark/phase4/run.py",
+      "chronos_bolt",
+      "--output",
+      "experiments/rerun-2026-12-18/phase4_original_chronos_bolt.json"
+    ]
+  },
+  {
+    "name": "phase4_expanded_chronos_bolt",
+    "returncode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "experiments/forecast-benchmark/phase4/run.py",
+      "chronos_bolt",
+      "--output",
+      "experiments/rerun-2026-12-18/phase4_expanded_chronos_bolt.json",
+      "--csv",
+      "experiments/rerun-2026-12-18/data/panel.csv",
+      "--date-column",
+      "date",
+      "--value-column",
+      "close",
+      "--series-column",
+      "symbol"
+    ]
+  },
+  {
+    "name": "phase4_original_simons_25m",
+    "returncode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "experiments/forecast-benchmark/phase4/run.py",
+      "simons_25m",
+      "--output",
+      "experiments/rerun-2026-12-18/phase4_original_simons_25m.json"
+    ]
+  },
+  {
+    "name": "phase4_expanded_simons_25m",
+    "returncode": 0,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "experiments/forecast-benchmark/phase4/run.py",
+      "simons_25m",
+      "--output",
+      "experiments/rerun-2026-12-18/phase4_expanded_simons_25m.json",
+      "--csv",
+      "experiments/rerun-2026-12-18/data/panel.csv",
+      "--date-column",
+      "date",
+      "--value-column",
+      "close",
+      "--series-column",
+      "symbol"
+    ]
+  }
+]

@@ -1,0 +1,74 @@
+{
+  "SPY": {
+    "1": {
+      "paired_origins": 44,
+      "max_target_close_difference": 0.0
+    },
+    "5": {
+      "paired_origins": 44,
+      "max_target_close_difference": 0.0
+    },
+    "7": {
+      "paired_origins": 44,
+      "max_target_close_difference": 0.0
+    },
+    "20": {
+      "paired_origins": 44,
+      "max_target_close_difference": 0.0
+    }
+  },
+  "QQQ": {
+    "1": {
+      "paired_origins": 44,
+      "max_target_close_difference": 0.0
+    },
+    "5": {
+      "paired_origins": 44,
+      "max_target_close_difference": 0.0
+    },
+    "7": {
+      "paired_origins": 44,
+      "max_target_close_difference": 0.0
+    },
+    "20": {
+      "paired_origins": 44,
+      "max_target_close_difference": 0.0
+    }
+  },
+  "IWM": {
+    "1": {
+      "paired_origins": 44,
+      "max_target_close_difference": 0.0
+    },
+    "5": {
+      "paired_origins": 44,
+      "max_target_close_difference": 0.0
+    },
+    "7": {
+      "paired_origins": 44,
+      "max_target_close_difference": 0.0
+    },
+    "20": {
+      "paired_origins": 44,
+      "max_target_close_difference": 0.0
+    }
+  },
+  "AAPL": {
+    "1": {
+      "paired_origins": 44,
+      "max_target_close_difference": 0.0
+    },
+    "5": {
+      "paired_origins": 44,
+      "max_target_close_difference": 0.0
+    },
+    "7": {
+      "paired_origins": 44,
+      "max_target_close_difference": 0.0
+    },
+    "20": {
+      "paired_origins": 44,
+      "max_target_close_difference": 0.0
+    }
+  }
+}

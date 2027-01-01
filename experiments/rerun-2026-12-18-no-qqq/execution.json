@@ -1,0 +1,402 @@
+[
+  {
+    "name": "phase1_original_naive",
+    "returncode": 0,
+    "command": [
+      "experiments/forecast-benchmark/benchmark.py",
+      "--csv",
+      "experiments/forecast-benchmark/data/raw/finance-charts-apple.csv",
+      "--date-column",
+      "Date",
+      "--value-column",
+      "AAPL.Close",
+      "--horizon",
+      "7",
+      "--origins",
+      "20",
+      "--min-train",
+      "120",
+      "--models",
+      "naive",
+      "--output",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/phase1_original_naive.json"
+    ]
+  },
+  {
+    "name": "phase1_expanded_naive",
+    "returncode": 0,
+    "command": [
+      "experiments/forecast-benchmark/benchmark.py",
+      "--csv",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/data/panel.csv",
+      "--date-column",
+      "date",
+      "--value-column",
+      "close",
+      "--series-column",
+      "symbol",
+      "--horizon",
+      "7",
+      "--origins",
+      "20",
+      "--min-train",
+      "120",
+      "--models",
+      "naive",
+      "--output",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/phase1_expanded_naive.json"
+    ]
+  },
+  {
+    "name": "phase1_original_arima",
+    "returncode": 0,
+    "command": [
+      "experiments/forecast-benchmark/benchmark.py",
+      "--csv",
+      "experiments/forecast-benchmark/data/raw/finance-charts-apple.csv",
+      "--date-column",
+      "Date",
+      "--value-column",
+      "AAPL.Close",
+      "--horizon",
+      "7",
+      "--origins",
+      "20",
+      "--min-train",
+      "120",
+      "--models",
+      "arima",
+      "--output",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/phase1_original_arima.json"
+    ]
+  },
+  {
+    "name": "phase1_expanded_arima",
+    "returncode": 0,
+    "command": [
+      "experiments/forecast-benchmark/benchmark.py",
+      "--csv",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/data/panel.csv",
+      "--date-column",
+      "date",
+      "--value-column",
+      "close",
+      "--series-column",
+      "symbol",
+      "--horizon",
+      "7",
+      "--origins",
+      "20",
+      "--min-train",
+      "120",
+      "--models",
+      "arima",
+      "--output",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/phase1_expanded_arima.json"
+    ]
+  },
+  {
+    "name": "phase1_original_lightgbm",
+    "returncode": 0,
+    "command": [
+      "experiments/forecast-benchmark/benchmark.py",
+      "--csv",
+      "experiments/forecast-benchmark/data/raw/finance-charts-apple.csv",
+      "--date-column",
+      "Date",
+      "--value-column",
+      "AAPL.Close",
+      "--horizon",
+      "7",
+      "--origins",
+      "20",
+      "--min-train",
+      "120",
+      "--models",
+      "lightgbm",
+      "--output",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/phase1_original_lightgbm.json"
+    ]
+  },
+  {
+    "name": "phase1_expanded_lightgbm",
+    "returncode": 0,
+    "command": [
+      "experiments/forecast-benchmark/benchmark.py",
+      "--csv",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/data/panel.csv",
+      "--date-column",
+      "date",
+      "--value-column",
+      "close",
+      "--series-column",
+      "symbol",
+      "--horizon",
+      "7",
+      "--origins",
+      "20",
+      "--min-train",
+      "120",
+      "--models",
+      "lightgbm",
+      "--output",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/phase1_expanded_lightgbm.json"
+    ]
+  },
+  {
+    "name": "phase2_naive",
+    "returncode": 0,
+    "command": [
+      "experiments/forecast-benchmark/phase2/benchmark.py",
+      "--manifest",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/manifest.json",
+      "--tickers",
+      "SPY,IWM,AAPL,MSFT,NVDA,KO",
+      "--models",
+      "naive",
+      "--output",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/phase2_naive.json"
+    ]
+  },
+  {
+    "name": "phase2_drift",
+    "returncode": 0,
+    "command": [
+      "experiments/forecast-benchmark/phase2/benchmark.py",
+      "--manifest",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/manifest.json",
+      "--tickers",
+      "SPY,IWM,AAPL,MSFT,NVDA,KO",
+      "--models",
+      "drift",
+      "--output",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/phase2_drift.json"
+    ]
+  },
+  {
+    "name": "phase2_arima_css",
+    "returncode": 0,
+    "command": [
+      "experiments/forecast-benchmark/phase2/benchmark.py",
+      "--manifest",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/manifest.json",
+      "--tickers",
+      "SPY,IWM,AAPL,MSFT,NVDA,KO",
+      "--models",
+      "arima_css",
+      "--output",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/phase2_arima_css.json"
+    ]
+  },
+  {
+    "name": "phase2_lgb_lags",
+    "returncode": 0,
+    "command": [
+      "experiments/forecast-benchmark/phase2/benchmark.py",
+      "--manifest",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/manifest.json",
+      "--tickers",
+      "SPY,IWM,AAPL,MSFT,NVDA,KO",
+      "--models",
+      "lgb_lags",
+      "--output",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/phase2_lgb_lags.json"
+    ]
+  },
+  {
+    "name": "phase2_lgb_technical",
+    "returncode": 0,
+    "command": [
+      "experiments/forecast-benchmark/phase2/benchmark.py",
+      "--manifest",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/manifest.json",
+      "--tickers",
+      "SPY,IWM,AAPL,MSFT,NVDA,KO",
+      "--models",
+      "lgb_technical",
+      "--output",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/phase2_lgb_technical.json"
+    ]
+  },
+  {
+    "name": "phase3",
+    "returncode": 0,
+    "command": [
+      "experiments/risk-benchmark/phase3/benchmark.py",
+      "--manifest",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/manifest.json",
+      "--tickers",
+      "SPY,IWM,AAPL,MSFT,NVDA,KO",
+      "--output",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/phase3/results.json"
+    ]
+  },
+  {
+    "name": "phase4_original_naive",
+    "returncode": 0,
+    "command": [
+      "experiments/forecast-benchmark/phase4/run.py",
+      "naive",
+      "--output",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/phase4_original_naive.json"
+    ]
+  },
+  {
+    "name": "phase4_expanded_naive",
+    "returncode": 0,
+    "command": [
+      "experiments/forecast-benchmark/phase4/run.py",
+      "naive",
+      "--csv",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/data/panel.csv",
+      "--date-column",
+      "date",
+      "--value-column",
+      "close",
+      "--series-column",
+      "symbol",
+      "--output",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/phase4_expanded_naive.json"
+    ]
+  },
+  {
+    "name": "phase4_original_arima",
+    "returncode": 0,
+    "command": [
+      "experiments/forecast-benchmark/phase4/run.py",
+      "arima",
+      "--output",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/phase4_original_arima.json"
+    ]
+  },
+  {
+    "name": "phase4_expanded_arima",
+    "returncode": 0,
+    "command": [
+      "experiments/forecast-benchmark/phase4/run.py",
+      "arima",
+      "--csv",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/data/panel.csv",
+      "--date-column",
+      "date",
+      "--value-column",
+      "close",
+      "--series-column",
+      "symbol",
+      "--output",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/phase4_expanded_arima.json"
+    ]
+  },
+  {
+    "name": "phase4_original_lightgbm",
+    "returncode": 0,
+    "command": [
+      "experiments/forecast-benchmark/phase4/run.py",
+      "lightgbm",
+      "--output",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/phase4_original_lightgbm.json"
+    ]
+  },
+  {
+    "name": "phase4_expanded_lightgbm",
+    "returncode": 0,
+    "command": [
+      "experiments/forecast-benchmark/phase4/run.py",
+      "lightgbm",
+      "--csv",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/data/panel.csv",
+      "--date-column",
+      "date",
+      "--value-column",
+      "close",
+      "--series-column",
+      "symbol",
+      "--output",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/phase4_expanded_lightgbm.json"
+    ]
+  },
+  {
+    "name": "phase4_original_dlinear",
+    "returncode": 0,
+    "command": [
+      "experiments/forecast-benchmark/phase4/run.py",
+      "dlinear",
+      "--output",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/phase4_original_dlinear.json"
+    ]
+  },
+  {
+    "name": "phase4_expanded_dlinear",
+    "returncode": 0,
+    "command": [
+      "experiments/forecast-benchmark/phase4/run.py",
+      "dlinear",
+      "--csv",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/data/panel.csv",
+      "--date-column",
+      "date",
+      "--value-column",
+      "close",
+      "--series-column",
+      "symbol",
+      "--output",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/phase4_expanded_dlinear.json"
+    ]
+  },
+  {
+    "name": "phase4_original_chronos_bolt",
+    "returncode": 0,
+    "command": [
+      "experiments/forecast-benchmark/phase4/run.py",
+      "chronos_bolt",
+      "--output",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/phase4_original_chronos_bolt.json"
+    ]
+  },
+  {
+    "name": "phase4_expanded_chronos_bolt",
+    "returncode": 0,
+    "command": [
+      "experiments/forecast-benchmark/phase4/run.py",
+      "chronos_bolt",
+      "--csv",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/data/panel.csv",
+      "--date-column",
+      "date",
+      "--value-column",
+      "close",
+      "--series-column",
+      "symbol",
+      "--output",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/phase4_expanded_chronos_bolt.json"
+    ]
+  },
+  {
+    "name": "phase4_original_simons_25m",
+    "returncode": 0,
+    "command": [
+      "experiments/forecast-benchmark/phase4/run.py",
+      "simons_25m",
+      "--output",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/phase4_original_simons_25m.json"
+    ]
+  },
+  {
+    "name": "phase4_expanded_simons_25m",
+    "returncode": 0,
+    "command": [
+      "experiments/forecast-benchmark/phase4/run.py",
+      "simons_25m",
+      "--csv",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/data/panel.csv",
+      "--date-column",
+      "date",
+      "--value-column",
+      "close",
+      "--series-column",
+      "symbol",
+      "--output",
+      "/workspace/scratch/7939aacf770a/qs-work/experiments/rerun-2026-12-18-no-qqq-results/phase4_expanded_simons_25m.json"
+    ]
+  }
+]
